@@ -1,6 +1,9 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
-<head><meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic" />
+<head>
+<meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KareemMovies-Free</title>
@@ -93,12 +96,20 @@ section h2 {
 }
 
 .poster {
-  height: 190px;
+  height: 210px;
+  width: 100%;
   background: linear-gradient(145deg,#380909,#111827);
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 45px;
+  overflow: hidden;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .movie h3 {
@@ -112,15 +123,36 @@ section h2 {
   font-size: 12px;
 }
 
-.movie a {
-  display: inline-block;
-  background: #e50914;
-  color: white;
-  padding: 9px 12px;
-  margin-left: 10px;
-  border-radius: 5px;
+.movie-buttons {
+  display: flex;
+  gap: 7px;
+  padding: 0 10px;
+}
+
+.movie-buttons a {
+  flex: 1;
+  padding: 10px 5px;
+  border-radius: 6px;
   text-decoration: none;
-  font-size: 12px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  font-size: 11px;
+}
+
+.watch-btn {
+  background: #e50914;
+}
+
+.download-btn {
+  background: #16803c;
+}
+
+.status {
+  text-align: center;
+  color: #bbb;
+  padding: 25px;
+  grid-column: 1 / -1;
 }
 
 footer {
@@ -133,28 +165,7 @@ footer {
 </style>
 </head>
 
-<body><body>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-// Shyira Firebase Config yawe hano
-const firebaseConfig = {
-  // Amakuru ya Firebase yawe
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-const moviesRef = collection(db, "movies");
-const snapshot = await getDocs(moviesRef);
-
-snapshot.forEach((doc) => {
-  console.log(doc.id, doc.data());
-});
-</script>
+<body>
 
 <header>
   <div class="logo">🎬 KAREEM MOVIES</div>
@@ -168,117 +179,19 @@ snapshot.forEach((doc) => {
 <div class="hero">
   <h1>Welcome to <span>KareemMovies</span></h1>
   <p>Your entertainment starts here!</p>
-  <input class="search" id="search"
-  placeholder="Search your favorite movie...">
+
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="Search your favorite movie..."
+  >
 </div>
 
 <section id="movies">
   <h2>Latest Movies</h2>
-
   <div class="movies" id="movieList">
-
-    <div class="movie">
-      <div class="poster">🎬</div>
-      <h3>Movie One</h3>
-      <p>Action | HD</p>
-      <a href="#" onclick="alert('Add your authorized movie link here')">Watch Now</a><div class="movie-buttons">
-  <a href="#" class="watch-btn">▶ WATCH NOW</a>
-  <a href="#" class="download-btn" download>⬇ DOWNLOAD</a>
-</div>
-
-<style>
-.movie-buttons {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-.movie-buttons a {
-  padding: 12px;
-  border-radius: 8px;
-  text-decoration: none;
-  color: white;
-  font-weight: bold;
-  text-align: center;
-}
-.watch-btn {
-  background: #e50914;
-}
-.download-btn {
-  background: #16803c;
-}
-</style>
-
-HTML
-    </div>
-
-    <div class="movie">
-      <div class="poster">🎥</div>
-      <h3>Movie Two</h3>
-      <p>Drama | HD</p>
-      <a href="#" onclick="alert('Add your authorized movie link here')">Watch Now</a><div class="movie-buttons">
-  <a href="#" class="watch-btn">▶ WATCH NOW</a>
-  <a href="#" class="download-btn" download>⬇ DOWNLOAD</a>
-</div>
-
-<style>
-.movie-buttons {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-.movie-buttons a {
-  padding: 12px;
-  border-radius: 8px;
-  text-decoration: none;
-  color: white;
-  font-weight: bold;
-  text-align: center;
-}
-.watch-btn {
-  background: #e50914;
-}
-.download-btn {
-  background: #16803c;
-}
-</style>
-
-HTML
-    </div>
-
-    <div class="movie">
-      <div class="poster">🍿</div>
-      <h3>Movie Three</h3>
-      <p>Comedy | HD</p>
-      <a href="#" onclick="alert('Add your authorized movie link here')">Watch Now</a><div class="movie-buttons">
-  <a href="#" class="watch-btn">▶ WATCH NOW</a>
-  <a href="#" class="download-btn" download>⬇ DOWNLOAD</a>
-</div>
-
-<style>
-.movie-buttons {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-.movie-buttons a {
-  padding: 12px;
-  border-radius: 8px;
-  text-decoration: none;
-  color: white;
-  font-weight: bold;
-  text-align: center;
-}
-.watch-btn {
-  background: #e50914;
-}
-.download-btn {
-  background: #16803c;
-}
-</style>
-
-HTML
-    </div>
-
+    <p class="status">Loading movies...</p>
   </div>
 </section>
 
@@ -295,20 +208,206 @@ HTML
   <p>Created with ❤️ by Kareem</p>
 </footer>
 
-<script>
-document.getElementById("search").addEventListener("input", function() {
-  let value = this.value.toLowerCase();
+<script type="module">
 
-  document.querySelectorAll(".movie").forEach(function(movie) {
-    movie.style.display =
-      movie.innerText.toLowerCase().includes(value)
-      ? "block" : "none";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// FIREBASE CONFIG
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
+  authDomain: "kareemmovies-304b4.firebaseapp.com",
+  projectId: "kareemmovies-304b4",
+  storageBucket: "kareemmovies-304b4.firebasestorage.app",
+  messagingSenderId: "786503354959",
+  appId: "1:786503354959:web:0435064bce805b59d6383a"
+};
+
+// INITIALIZE FIREBASE
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const movieList = document.getElementById("movieList");
+const searchInput = document.getElementById("search");
+
+let allMovies = [];
+
+// CHECK SAFE URL
+
+function safeUrl(url) {
+  if (typeof url !== "string" || !url.trim()) return "";
+
+  try {
+    const parsed = new URL(url);
+
+    if (parsed.protocol === "https:" ||
+        parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch (error) {}
+
+  return "";
+}
+
+// DISPLAY MOVIES
+
+function displayMovies(movies) {
+
+  movieList.innerHTML = "";
+
+  if (movies.length === 0) {
+    movieList.innerHTML =
+      '<p class="status">No movies found.</p>';
+    return;
+  }
+
+  movies.forEach((movie) => {
+
+    const card = document.createElement("div");
+    card.className = "movie";
+
+    // Movie information
+    const title = movie.title || "Untitled Movie";
+    const category = movie.category || "Movie";
+    const description = movie.description || "HD";
+    const imageUrl = safeUrl(movie.imageUrl);
+
+    const videoUrl = safeUrl(
+      movie.videoUrl || movie.watchUrl
+    );
+
+    const downloadUrl = safeUrl(
+      movie.downloadUrl || movie.videoUrl
+    );
+
+    // Poster
+    const poster = document.createElement("div");
+    poster.className = "poster";
+
+    if (imageUrl) {
+      const img = document.createElement("img");
+      img.src = imageUrl;
+      img.alt = title;
+      img.loading = "lazy";
+
+      img.onerror = () => {
+        poster.textContent = "🎬";
+      };
+
+      poster.appendChild(img);
+    } else {
+      poster.textContent = "🎬";
+    }
+
+    // Title
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    // Description
+    const info = document.createElement("p");
+    info.textContent = category + " | " + description;
+
+    // Buttons
+    const buttons = document.createElement("div");
+    buttons.className = "movie-buttons";
+
+    if (videoUrl) {
+      const watch = document.createElement("a");
+      watch.href = videoUrl;
+      watch.target = "_blank";
+      watch.rel = "noopener noreferrer";
+      watch.className = "watch-btn";
+      watch.textContent = "▶ WATCH NOW";
+      buttons.appendChild(watch);
+    }
+
+    if (downloadUrl) {
+      const download = document.createElement("a");
+      download.href = downloadUrl;
+      download.target = "_blank";
+      download.rel = "noopener noreferrer";
+      download.className = "download-btn";
+      download.textContent = "⬇ DOWNLOAD";
+      buttons.appendChild(download);
+    }
+
+    card.appendChild(poster);
+    card.appendChild(heading);
+    card.appendChild(info);
+    card.appendChild(buttons);
+
+    movieList.appendChild(card);
+
   });
+
+}
+
+// LOAD MOVIES FROM FIRESTORE
+
+async function loadMovies() {
+
+  movieList.innerHTML =
+    '<p class="status">Loading movies...</p>';
+
+  try {
+
+    const moviesRef = collection(db, "movies");
+    const snapshot = await getDocs(moviesRef);
+
+    allMovies = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    displayMovies(allMovies);
+
+  } catch (error) {
+
+    console.error("Firebase Error:", error);
+
+    movieList.innerHTML =
+      '<p class="status">Unable to load movies. Check your Firebase Firestore settings and internet connection.</p>';
+
+  }
+
+}
+
+// SEARCH MOVIES
+
+searchInput.addEventListener("input", function() {
+
+  const value = this.value.toLowerCase().trim();
+
+  const filteredMovies = allMovies.filter(movie => {
+
+    const title = (movie.title || "").toLowerCase();
+    const category = (movie.category || "").toLowerCase();
+    const description = (movie.description || "").toLowerCase();
+
+    return title.includes(value) ||
+           category.includes(value) ||
+           description.includes(value);
+
+  });
+
+  displayMovies(filteredMovies);
+
 });
+
+// START
+
+loadMovies();
+
 </script>
 
 </body>
-</html><!-- KareemMovies -->
-
-HTML
-<meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic" />
+</html>
