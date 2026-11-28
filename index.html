@@ -138,7 +138,22 @@ footer {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// Shyira Firebase Config yawe hano
+const firebaseConfig = {
+  // Amakuru ya Firebase yawe
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const moviesRef = collection(db, "movies");
+const snapshot = await getDocs(moviesRef);
+
+snapshot.forEach((doc) => {
+  console.log(doc.id, doc.data());
+});
 </script>
 
 <header>
