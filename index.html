@@ -407,20 +407,77 @@ searchInput.addEventListener("input", function() {
 loadMovies();
 
 </script>
+
 <body>
 
-<!-- Admin Login -->
+<!-- ADMIN LOGIN -->
 <div id="adminPanel">
   <h2>Admin Login</h2>
-  <input type="email" id="adminEmail" placeholder="Admin Email">
-  <input type="password" id="adminPassword" placeholder="Password">
+
+  <input
+    type="email"
+    id="adminEmail"
+    placeholder="Admin Email"
+  >
+
+  <input
+    type="password"
+    id="adminPassword"
+    placeholder="Password"
+  >
+
   <button id="loginBtn">LOGIN</button>
+
   <p id="loginMessage"></p>
 </div>
 
 <script type="module">
-  // JavaScript code ya Firebase
+  import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  // SHYIRAMO FIREBASE CONFIG YAWE
+  const firebaseConfig = {
+    // Koporora firebaseConfig yawe yose
+    // uyikuye muri Firebase Console
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const loginBtn = document.getElementById("loginBtn");
+  const message = document.getElementById("loginMessage");
+
+  loginBtn.addEventListener("click", async () => {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    if (!email || !password) {
+      message.textContent = "Shyiramo email na password!";
+      return;
+    }
+
+    loginBtn.disabled = true;
+    message.textContent = "Birimo kugenzurwa...";
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+
+      message.textContent = "Login successful! Murakaza neza.";
+
+    } catch (error) {
+      message.textContent = "Login yanze: " + error.message;
+    }
+
+    loginBtn.disabled = false;
+  });
 </script>
+</body>
+
 
 </body>
 </html>
