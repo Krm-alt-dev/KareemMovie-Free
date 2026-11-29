@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -148,50 +149,68 @@ section h2 {
   background: #16803c;
 }
 
-.status {
-  text-align: center;
-  color: #bbb;
-  padding: 25px;
-  grid-column: 1 / -1;
-}
+/* ADMIN */
 
-#adminPanel {
-  max-width: 420px;
+#adminPanel,
+#adminDashboard {
+  max-width: 500px;
   margin: 35px auto;
   padding: 25px;
   background: #151c29;
   border-radius: 12px;
 }
 
-#adminPanel h2 {
+#adminPanel h2,
+#adminDashboard h2 {
   margin-bottom: 20px;
   color: #ff3131;
 }
 
-#adminPanel input {
+#adminPanel input,
+#adminDashboard input {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   margin-bottom: 12px;
   border: none;
   border-radius: 7px;
   outline: none;
+  font-size: 15px;
 }
 
-#loginBtn {
+#adminPanel button,
+#adminDashboard button {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   background: #e50914;
   border: none;
   border-radius: 7px;
   color: white;
   font-weight: bold;
   cursor: pointer;
+  margin-bottom: 10px;
+  font-size: 15px;
 }
 
-#loginMessage {
-  margin-top: 15px;
+#adminDashboard {
+  display: none;
+}
+
+#logoutBtn {
+  background: #555 !important;
+}
+
+#loginMessage,
+#addMessage {
+  margin-top: 12px;
   color: #ddd;
   overflow-wrap: anywhere;
+}
+
+.status {
+  text-align: center;
+  color: #bbb;
+  padding: 25px;
+  grid-column: 1 / -1;
 }
 
 footer {
@@ -248,6 +267,7 @@ footer {
 <!-- ADMIN LOGIN -->
 
 <section id="adminPanel">
+
   <h2>🔐 Admin Login</h2>
 
   <input
@@ -267,6 +287,75 @@ footer {
   <button id="loginBtn">LOGIN</button>
 
   <p id="loginMessage"></p>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="adminDashboard">
+
+  <h2>🎬 Admin Dashboard</h2>
+
+  <p style="margin-bottom:20px;color:#aaa;">
+    Welcome Admin! Add a new movie below.
+  </p>
+
+  <form id="movieForm">
+
+    <input
+      type="text"
+      id="movieTitle"
+      placeholder="Movie Title"
+      required
+    >
+
+    <input
+      type="text"
+      id="movieCategory"
+      placeholder="Movie Category (Action, Drama...)"
+      required
+    >
+
+    <input
+      type="text"
+      id="movieDescription"
+      placeholder="Movie Description or Quality (HD)"
+    >
+
+    <input
+      type="url"
+      id="movieImage"
+      placeholder="Movie Poster Image URL"
+      required
+    >
+
+    <input
+      type="url"
+      id="movieVideo"
+      placeholder="Movie Video URL"
+      required
+    >
+
+    <input
+      type="url"
+      id="movieDownload"
+      placeholder="Download URL (Optional)"
+    >
+
+    <button type="submit" id="addMovieBtn">
+      ➕ ADD MOVIE
+    </button>
+
+  </form>
+
+  <p id="addMessage"></p>
+
+  <br>
+
+  <button id="logoutBtn">
+    LOGOUT
+  </button>
+
 </section>
 
 <footer>
@@ -278,21 +367,24 @@ footer {
 
 // FIREBASE IMPORTS
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
   getFirestore,
   collection,
-  getDocs
-}
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  getDocs,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 import {
   getAuth,
-  signInWithEmailAndPassword
-}
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 // FIREBASE CONFIG
 
@@ -305,7 +397,7 @@ const firebaseConfig = {
   appId: "1:786503354959:web:0435064bce805b59d6383a"
 };
 
-// INITIALIZE FIREBASE ONCE
+// INITIALIZE FIREBASE
 
 const app = initializeApp(firebaseConfig);
 
@@ -323,16 +415,30 @@ const loginBtn = document.getElementById("loginBtn");
 
 const loginMessage = document.getElementById("loginMessage");
 
+const adminPanel = document.getElementById("adminPanel");
+
+const adminDashboard = document.getElementById("adminDashboard");
+
+const movieForm = document.getElementById("movieForm");
+
+const addMovieBtn = document.getElementById("addMovieBtn");
+
+const addMessage = document.getElementById("addMessage");
+
+const logoutBtn = document.getElementById("logoutBtn");
+
 let allMovies = [];
 
 // SAFE URL
 
 function safeUrl(url) {
+
   if (typeof url !== "string" || !url.trim()) {
     return "";
   }
 
   try {
+
     const parsed = new URL(url);
 
     if (
@@ -354,8 +460,10 @@ function displayMovies(movies) {
   movieList.innerHTML = "";
 
   if (movies.length === 0) {
+
     movieList.innerHTML =
       '<p class="status">No movies found.</p>';
+
     return;
   }
 
@@ -380,8 +488,6 @@ function displayMovies(movies) {
     const downloadUrl = safeUrl(
       movie.downloadUrl || movie.videoUrl
     );
-
-    // POSTER
 
     const poster = document.createElement("div");
 
@@ -409,19 +515,13 @@ function displayMovies(movies) {
 
     }
 
-    // TITLE
-
     const heading = document.createElement("h3");
 
     heading.textContent = title;
 
-    // DESCRIPTION
-
     const info = document.createElement("p");
 
     info.textContent = category + " | " + description;
-
-    // BUTTONS
 
     const buttons = document.createElement("div");
 
@@ -534,6 +634,29 @@ searchInput.addEventListener("input", function() {
 
 });
 
+// AUTHENTICATION STATE
+
+onAuthStateChanged(auth, (user) => {
+
+  if (user) {
+
+    adminPanel.style.display = "none";
+
+    adminDashboard.style.display = "block";
+
+    addMessage.textContent =
+      "Murakaza neza! Ushobora kongeramo filime.";
+
+  } else {
+
+    adminPanel.style.display = "block";
+
+    adminDashboard.style.display = "none";
+
+  }
+
+});
+
 // ADMIN LOGIN
 
 loginBtn.addEventListener("click", async () => {
@@ -562,20 +685,14 @@ loginBtn.addEventListener("click", async () => {
 
   try {
 
-    const userCredential =
-      await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
 
     loginMessage.textContent =
-      "Login successful! Murakaza neza, Admin.";
-
-    console.log(
-      "Admin logged in:",
-      userCredential.user.uid
-    );
+      "Login successful!";
 
   } catch (error) {
 
@@ -587,6 +704,142 @@ loginBtn.addEventListener("click", async () => {
   } finally {
 
     loginBtn.disabled = false;
+
+  }
+
+});
+
+// ADD MOVIE TO FIRESTORE
+
+movieForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  if (!auth.currentUser) {
+
+    addMessage.textContent =
+      "Ugomba kubanza kwinjira nka Admin.";
+
+    return;
+
+  }
+
+  const title = document
+    .getElementById("movieTitle")
+    .value.trim();
+
+  const category = document
+    .getElementById("movieCategory")
+    .value.trim();
+
+  const description = document
+    .getElementById("movieDescription")
+    .value.trim() || "HD";
+
+  const imageUrl = safeUrl(
+    document.getElementById("movieImage").value.trim()
+  );
+
+  const videoUrl = safeUrl(
+    document.getElementById("movieVideo").value.trim()
+  );
+
+  const downloadInput = document
+    .getElementById("movieDownload")
+    .value.trim();
+
+  const downloadUrl = downloadInput
+    ? safeUrl(downloadInput)
+    : "";
+
+  if (!title || !category || !imageUrl || !videoUrl) {
+
+    addMessage.textContent =
+      "Reba neza amakuru yose asabwa na URL zawe.";
+
+    return;
+
+  }
+
+  if (downloadInput && !downloadUrl) {
+
+    addMessage.textContent =
+      "Download URL ntabwo ari yo.";
+
+    return;
+
+  }
+
+  addMovieBtn.disabled = true;
+
+  addMovieBtn.textContent = "ADDING MOVIE...";
+
+  addMessage.textContent =
+    "Birimo kubika filime muri Firebase...";
+
+  try {
+
+    await addDoc(collection(db, "movies"), {
+
+      title: title,
+
+      category: category,
+
+      description: description,
+
+      imageUrl: imageUrl,
+
+      videoUrl: videoUrl,
+
+      downloadUrl: downloadUrl,
+
+      createdAt: serverTimestamp()
+
+    });
+
+    addMessage.textContent =
+      "✅ Movie added successfully!";
+
+    movieForm.reset();
+
+    await loadMovies();
+
+  } catch (error) {
+
+    console.error("Add Movie Error:", error);
+
+    addMessage.textContent =
+      "Ntibyakunze kubika filime: " + error.message;
+
+  } finally {
+
+    addMovieBtn.disabled = false;
+
+    addMovieBtn.textContent = "➕ ADD MOVIE";
+
+  }
+
+});
+
+// LOGOUT
+
+logoutBtn.addEventListener("click", async () => {
+
+  try {
+
+    await signOut(auth);
+
+    movieForm.reset();
+
+    loginMessage.textContent =
+      "Wasohotse neza.";
+
+  } catch (error) {
+
+    console.error("Logout Error:", error);
+
+    addMessage.textContent =
+      "Logout failed: " + error.message;
 
   }
 
