@@ -2,9 +2,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
+
 <title>KareemMovies-Free</title>
 
 <style>
@@ -154,6 +155,45 @@ section h2 {
   grid-column: 1 / -1;
 }
 
+#adminPanel {
+  max-width: 420px;
+  margin: 35px auto;
+  padding: 25px;
+  background: #151c29;
+  border-radius: 12px;
+}
+
+#adminPanel h2 {
+  margin-bottom: 20px;
+  color: #ff3131;
+}
+
+#adminPanel input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 7px;
+  outline: none;
+}
+
+#loginBtn {
+  width: 100%;
+  padding: 13px;
+  background: #e50914;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#loginMessage {
+  margin-top: 15px;
+  color: #ddd;
+  overflow-wrap: anywhere;
+}
+
 footer {
   background: #111827;
   text-align: center;
@@ -168,10 +208,12 @@ footer {
 
 <header>
   <div class="logo">🎬 KAREEM MOVIES</div>
+
   <nav>
     <a href="#">Home</a>
     <a href="#movies">Movies</a>
     <a href="#about">About</a>
+    <a href="#adminPanel">Admin</a>
   </nav>
 </header>
 
@@ -189,6 +231,7 @@ footer {
 
 <section id="movies">
   <h2>Latest Movies</h2>
+
   <div class="movies" id="movieList">
     <p class="status">Loading movies...</p>
   </div>
@@ -202,6 +245,30 @@ footer {
   </p>
 </section>
 
+<!-- ADMIN LOGIN -->
+
+<section id="adminPanel">
+  <h2>🔐 Admin Login</h2>
+
+  <input
+    type="email"
+    id="adminEmail"
+    placeholder="Admin Email"
+    autocomplete="username"
+  >
+
+  <input
+    type="password"
+    id="adminPassword"
+    placeholder="Password"
+    autocomplete="current-password"
+  >
+
+  <button id="loginBtn">LOGIN</button>
+
+  <p id="loginMessage"></p>
+</section>
+
 <footer>
   <p>© 2026 KareemMovies-Free</p>
   <p>Created with ❤️ by Kareem</p>
@@ -209,15 +276,23 @@ footer {
 
 <script type="module">
 
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+// FIREBASE IMPORTS
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
   getFirestore,
   collection,
   getDocs
-} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 // FIREBASE CONFIG
 
@@ -230,28 +305,43 @@ const firebaseConfig = {
   appId: "1:786503354959:web:0435064bce805b59d6383a"
 };
 
-// INITIALIZE FIREBASE
+// INITIALIZE FIREBASE ONCE
 
 const app = initializeApp(firebaseConfig);
+
 const db = getFirestore(app);
 
+const auth = getAuth(app);
+
+// ELEMENTS
+
 const movieList = document.getElementById("movieList");
+
 const searchInput = document.getElementById("search");
+
+const loginBtn = document.getElementById("loginBtn");
+
+const loginMessage = document.getElementById("loginMessage");
 
 let allMovies = [];
 
-// CHECK SAFE URL
+// SAFE URL
 
 function safeUrl(url) {
-  if (typeof url !== "string" || !url.trim()) return "";
+  if (typeof url !== "string" || !url.trim()) {
+    return "";
+  }
 
   try {
     const parsed = new URL(url);
 
-    if (parsed.protocol === "https:" ||
-        parsed.protocol === "http:") {
+    if (
+      parsed.protocol === "https:" ||
+      parsed.protocol === "http:"
+    ) {
       return parsed.href;
     }
+
   } catch (error) {}
 
   return "";
@@ -272,12 +362,15 @@ function displayMovies(movies) {
   movies.forEach((movie) => {
 
     const card = document.createElement("div");
+
     card.className = "movie";
 
-    // Movie information
     const title = movie.title || "Untitled Movie";
+
     const category = movie.category || "Movie";
+
     const description = movie.description || "HD";
+
     const imageUrl = safeUrl(movie.imageUrl);
 
     const videoUrl = safeUrl(
@@ -288,14 +381,20 @@ function displayMovies(movies) {
       movie.downloadUrl || movie.videoUrl
     );
 
-    // Poster
+    // POSTER
+
     const poster = document.createElement("div");
+
     poster.className = "poster";
 
     if (imageUrl) {
+
       const img = document.createElement("img");
+
       img.src = imageUrl;
+
       img.alt = title;
+
       img.loading = "lazy";
 
       img.onerror = () => {
@@ -303,45 +402,73 @@ function displayMovies(movies) {
       };
 
       poster.appendChild(img);
+
     } else {
+
       poster.textContent = "🎬";
+
     }
 
-    // Title
+    // TITLE
+
     const heading = document.createElement("h3");
+
     heading.textContent = title;
 
-    // Description
+    // DESCRIPTION
+
     const info = document.createElement("p");
+
     info.textContent = category + " | " + description;
 
-    // Buttons
+    // BUTTONS
+
     const buttons = document.createElement("div");
+
     buttons.className = "movie-buttons";
 
     if (videoUrl) {
+
       const watch = document.createElement("a");
+
       watch.href = videoUrl;
+
       watch.target = "_blank";
+
       watch.rel = "noopener noreferrer";
+
       watch.className = "watch-btn";
+
       watch.textContent = "▶ WATCH NOW";
+
       buttons.appendChild(watch);
+
     }
 
     if (downloadUrl) {
+
       const download = document.createElement("a");
+
       download.href = downloadUrl;
+
       download.target = "_blank";
+
       download.rel = "noopener noreferrer";
+
       download.className = "download-btn";
+
       download.textContent = "⬇ DOWNLOAD";
+
       buttons.appendChild(download);
+
     }
 
     card.appendChild(poster);
+
     card.appendChild(heading);
+
     card.appendChild(info);
+
     card.appendChild(buttons);
 
     movieList.appendChild(card);
@@ -350,7 +477,7 @@ function displayMovies(movies) {
 
 }
 
-// LOAD MOVIES FROM FIRESTORE
+// LOAD MOVIES
 
 async function loadMovies() {
 
@@ -360,6 +487,7 @@ async function loadMovies() {
   try {
 
     const moviesRef = collection(db, "movies");
+
     const snapshot = await getDocs(moviesRef);
 
     allMovies = snapshot.docs.map(doc => ({
@@ -374,13 +502,13 @@ async function loadMovies() {
     console.error("Firebase Error:", error);
 
     movieList.innerHTML =
-      '<p class="status">Unable to load movies. Check your Firebase Firestore settings and internet connection.</p>';
+      '<p class="status">Unable to load movies. Check Firebase settings and internet connection.</p>';
 
   }
 
 }
 
-// SEARCH MOVIES
+// SEARCH
 
 searchInput.addEventListener("input", function() {
 
@@ -389,12 +517,16 @@ searchInput.addEventListener("input", function() {
   const filteredMovies = allMovies.filter(movie => {
 
     const title = (movie.title || "").toLowerCase();
+
     const category = (movie.category || "").toLowerCase();
+
     const description = (movie.description || "").toLowerCase();
 
-    return title.includes(value) ||
-           category.includes(value) ||
-           description.includes(value);
+    return (
+      title.includes(value) ||
+      category.includes(value) ||
+      description.includes(value)
+    );
 
   });
 
@@ -402,82 +534,70 @@ searchInput.addEventListener("input", function() {
 
 });
 
-// START
+// ADMIN LOGIN
+
+loginBtn.addEventListener("click", async () => {
+
+  const email = document
+    .getElementById("adminEmail")
+    .value.trim();
+
+  const password = document
+    .getElementById("adminPassword")
+    .value;
+
+  if (!email || !password) {
+
+    loginMessage.textContent =
+      "Shyiramo email na password!";
+
+    return;
+
+  }
+
+  loginBtn.disabled = true;
+
+  loginMessage.textContent =
+    "Birimo kugenzurwa...";
+
+  try {
+
+    const userCredential =
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+    loginMessage.textContent =
+      "Login successful! Murakaza neza, Admin.";
+
+    console.log(
+      "Admin logged in:",
+      userCredential.user.uid
+    );
+
+  } catch (error) {
+
+    console.error("Login Error:", error);
+
+    loginMessage.textContent =
+      "Login yanze: " + error.message;
+
+  } finally {
+
+    loginBtn.disabled = false;
+
+  }
+
+});
+
+// START WEBSITE
 
 loadMovies();
 
 </script>
 
-<body>
-
-<!-- ADMIN LOGIN -->
-<div id="adminPanel">
-  <h2>Admin Login</h2>
-
-  <input
-    type="email"
-    id="adminEmail"
-    placeholder="Admin Email"
-  >
-
-  <input
-    type="password"
-    id="adminPassword"
-    placeholder="Password"
-  >
-
-  <button id="loginBtn">LOGIN</button>
-
-  <p id="loginMessage"></p>
-</div>
-
-<script type="module">
-  import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-  import {
-    getAuth,
-    signInWithEmailAndPassword
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-  // SHYIRAMO FIREBASE CONFIG YAWE
-  const firebaseConfig = {
-    // Koporora firebaseConfig yawe yose
-    // uyikuye muri Firebase Console
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-
-  const loginBtn = document.getElementById("loginBtn");
-  const message = document.getElementById("loginMessage");
-
-  loginBtn.addEventListener("click", async () => {
-    const email = document.getElementById("adminEmail").value.trim();
-    const password = document.getElementById("adminPassword").value;
-
-    if (!email || !password) {
-      message.textContent = "Shyiramo email na password!";
-      return;
-    }
-
-    loginBtn.disabled = true;
-    message.textContent = "Birimo kugenzurwa...";
-
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-
-      message.textContent = "Login successful! Murakaza neza.";
-
-    } catch (error) {
-      message.textContent = "Login yanze: " + error.message;
-    }
-
-    loginBtn.disabled = false;
-  });
-</script>
-</body>
-
-
 </body>
 </html>
+
