@@ -1,13 +1,13 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
 
-<title>KareemMovies-Free</title>
+<title>KareemMovies-Free | Watch Movies</title>
 
 <style>
 * {
@@ -24,34 +24,49 @@ body {
 
 header {
   background: #111827;
-  padding: 20px;
+  padding: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 12px;
 }
 
 .logo {
   color: #ff3131;
-  font-size: 23px;
+  font-size: 22px;
   font-weight: bold;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin: 8px;
+  margin: 7px;
+  font-size: 14px;
 }
 
+nav a:hover {
+  color: red;
+}
+
+/* HOME BANNER */
+
 .hero {
-  padding: 65px 20px;
+  min-height: 390px;
+  padding: 35px 15px;
   text-align: center;
-  background: linear-gradient(120deg,#240000,#111827,#000);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),
+    url("https://res.cloudinary.com/iiz1z4uq/image/upload/v1795948065/IMG_7d997530-1d9e-44ce-b952-e5011d4de4fa.jpg")
+    center/cover no-repeat;
 }
 
 .hero h1 {
-  font-size: 35px;
+  font-size: 36px;
   margin-bottom: 15px;
 }
 
@@ -60,8 +75,8 @@ nav a {
 }
 
 .hero p {
-  color: #ccc;
-  margin-bottom: 22px;
+  color: #eee;
+  margin-bottom: 20px;
 }
 
 .search {
@@ -71,7 +86,10 @@ nav a {
   border: none;
   border-radius: 8px;
   outline: none;
+  font-size: 15px;
 }
+
+/* MOVIES */
 
 section {
   padding: 25px 18px;
@@ -97,7 +115,7 @@ section h2 {
 }
 
 .poster {
-  height: 210px;
+  height: 220px;
   width: 100%;
   background: linear-gradient(145deg,#380909,#111827);
   display: flex;
@@ -147,6 +165,13 @@ section h2 {
 
 .download-btn {
   background: #16803c;
+}
+
+.status {
+  text-align: center;
+  color: #bbb;
+  padding: 25px;
+  grid-column: 1/-1;
 }
 
 /* ADMIN */
@@ -206,11 +231,9 @@ section h2 {
   overflow-wrap: anywhere;
 }
 
-.status {
-  text-align: center;
-  color: #bbb;
-  padding: 25px;
-  grid-column: 1 / -1;
+#about {
+  color: #ccc;
+  line-height: 1.7;
 }
 
 footer {
@@ -219,6 +242,26 @@ footer {
   padding: 25px;
   color: #aaa;
   margin-top: 30px;
+  line-height: 1.8;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .hero {
+    min-height: 340px;
+  }
 }
 </style>
 </head>
@@ -236,8 +279,12 @@ footer {
   </nav>
 </header>
 
+<!-- HOME -->
+
 <div class="hero">
+
   <h1>Welcome to <span>KareemMovies</span></h1>
+
   <p>Your entertainment starts here!</p>
 
   <input
@@ -246,22 +293,35 @@ footer {
     type="search"
     placeholder="Search your favorite movie..."
   >
+
 </div>
 
+<!-- MOVIES -->
+
 <section id="movies">
+
   <h2>Latest Movies</h2>
 
   <div class="movies" id="movieList">
+
     <p class="status">Loading movies...</p>
+
   </div>
+
 </section>
 
+<!-- ABOUT -->
+
 <section id="about">
+
   <h2>About Us</h2>
+
   <p>
     KareemMovies is your entertainment platform.
     Discover movies, trailers and exciting stories.
+    Enjoy watching your favorite movies!
   </p>
+
 </section>
 
 <!-- ADMIN LOGIN -->
@@ -359,8 +419,11 @@ footer {
 </section>
 
 <footer>
+
   <p>© 2026 KareemMovies-Free</p>
+
   <p>Created with ❤️ by Kareem</p>
+
 </footer>
 
 <script type="module">
@@ -504,6 +567,7 @@ function displayMovies(movies) {
       img.loading = "lazy";
 
       img.onerror = () => {
+        img.remove();
         poster.textContent = "🎬";
       };
 
@@ -608,7 +672,7 @@ async function loadMovies() {
 
 }
 
-// SEARCH
+// SEARCH MOVIES
 
 searchInput.addEventListener("input", function() {
 
@@ -853,4 +917,3 @@ loadMovies();
 
 </body>
 </html>
-
