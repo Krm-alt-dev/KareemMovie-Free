@@ -5,297 +5,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
-
 <title>KareemMovies-Free | Watch Movies</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #080b12;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #111827;
-  padding: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  color: #ff3131;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 7px;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: red;
-}
-
-.hero {
-  min-height: 390px;
-  padding: 35px 15px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background:
-    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),
-    url("https://res.cloudinary.com/iiz1z4uq/image/upload/v1795948065/IMG_7d997530-1d9e-44ce-b952-e5011d4de4fa.jpg")
-    center/cover no-repeat;
-}
-
-.hero h1 {
-  font-size: 36px;
-  margin-bottom: 15px;
-}
-
-.hero span {
-  color: #ff3131;
-}
-
-.hero p {
-  color: #eee;
-  margin-bottom: 20px;
-}
-
-.search {
-  width: 90%;
-  max-width: 450px;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  outline: none;
-  font-size: 15px;
-}
-
-section {
-  padding: 25px 18px;
-}
-
-section h2 {
-  margin-bottom: 20px;
-  border-left: 4px solid red;
-  padding-left: 10px;
-}
-
-.movies {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-  gap: 15px;
-}
-
-.movie {
-  background: #151c29;
-  border-radius: 10px;
-  overflow: hidden;
-  padding-bottom: 15px;
-}
-
-.poster {
-  height: 220px;
-  width: 100%;
-  background: linear-gradient(145deg,#380909,#111827);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 45px;
-  overflow: hidden;
-}
-
-.poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.movie h3 {
-  padding: 12px 10px 5px;
-  font-size: 16px;
-}
-
-.movie p {
-  color: #aaa;
-  padding: 0 10px 10px;
-  font-size: 12px;
-}
-
-.movie-buttons {
-  display: flex;
-  gap: 7px;
-  padding: 0 10px;
-}
-
-.movie-buttons a,
-.movie-buttons button {
-  flex: 1;
-  padding: 10px 5px;
-  border-radius: 6px;
-  text-decoration: none;
-  color: white;
-  font-weight: bold;
-  text-align: center;
-  font-size: 11px;
-  border: none;
-  cursor: pointer;
-}
-
-.watch-btn {
-  background: #e50914;
-}
-
-.download-btn {
-  background: #16803c;
-}
-
-.status {
-  text-align: center;
-  color: #bbb;
-  padding: 25px;
-  grid-column: 1/-1;
-}
-
-/* VIDEO PLAYER */
-
-#videoPlayerSection {
-  display: none;
-  background: #111827;
-  margin: 20px;
-  padding: 18px;
-  border-radius: 12px;
-}
-
-#videoPlayerSection h2 {
-  margin-bottom: 15px;
-}
-
-#movieFrame {
-  width: 100%;
-  height: 450px;
-  border: none;
-  border-radius: 8px;
-  background: black;
-}
-
-.close-player {
-  margin-top: 15px;
-  padding: 12px 20px;
-  background: #e50914;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-/* ADMIN */
-
-#adminPanel,
-#adminDashboard {
-  max-width: 500px;
-  margin: 35px auto;
-  padding: 25px;
-  background: #151c29;
-  border-radius: 12px;
-}
-
-#adminPanel h2,
-#adminDashboard h2 {
-  margin-bottom: 20px;
-  color: #ff3131;
-}
-
-#adminPanel input,
-#adminDashboard input {
-  width: 100%;
-  padding: 14px;
-  margin-bottom: 12px;
-  border: none;
-  border-radius: 7px;
-  outline: none;
-  font-size: 15px;
-}
-
-#adminPanel button,
-#adminDashboard button {
-  width: 100%;
-  padding: 14px;
-  background: #e50914;
-  border: none;
-  border-radius: 7px;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  margin-bottom: 10px;
-  font-size: 15px;
-}
-
-#adminDashboard {
-  display: none;
-}
-
-#logoutBtn {
-  background: #555 !important;
-}
-
-#loginMessage,
-#addMessage {
-  margin-top: 12px;
-  color: #ddd;
-  overflow-wrap: anywhere;
-}
-
-#about {
-  color: #ccc;
-  line-height: 1.7;
-}
-
-footer {
-  background: #111827;
-  text-align: center;
-  padding: 25px;
-  color: #aaa;
-  margin-top: 30px;
-  line-height: 1.8;
-}
-
-@media(max-width:600px) {
-  header {
-    justify-content: center;
-    text-align: center;
-  }
-
-  nav {
-    width: 100%;
-  }
-
-  .hero h1 {
-    font-size: 29px;
-  }
-
-  .hero {
-    min-height: 340px;
-  }
-
-  #movieFrame {
-    height: 260px;
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080b12;color:white;font-family:Arial,sans-serif}
+header{background:#111827;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{color:#ff3131;font-size:22px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:7px;font-size:14px}
+.hero{min-height:350px;padding:35px 15px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),url("https://res.cloudinary.com/iiz1z4uq/image/upload/v1795948065/IMG_7d997530-1d9e-44ce-b952-e5011d4de4fa.jpg") center/cover}
+.hero h1{font-size:32px;margin-bottom:15px}
+.hero span{color:#ff3131}
+.hero p{margin-bottom:20px}
+.search{width:90%;max-width:450px;padding:14px;border:0;border-radius:8px;font-size:15px}
+section{padding:25px 18px}
+section h2{margin-bottom:20px;border-left:4px solid red;padding-left:10px}
+.movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.movie{background:#151c29;border-radius:10px;overflow:hidden;padding-bottom:15px}
+.poster{height:220px;width:100%;background:#25121b;display:flex;justify-content:center;align-items:center;overflow:hidden;font-size:45px}
+.poster img{width:100%;height:100%;object-fit:cover}
+.movie h3{padding:12px 10px 5px;font-size:16px}
+.movie p{color:#aaa;padding:0 10px 10px;font-size:12px}
+.movie-buttons{display:flex;gap:7px;padding:0 10px}
+.movie-buttons a,.movie-buttons button{flex:1;padding:10px 5px;border-radius:6px;text-decoration:none;color:white;font-weight:bold;text-align:center;font-size:11px;border:0;cursor:pointer}
+.watch-btn{background:#e50914}
+.download-btn{background:#16803c}
+.status{text-align:center;color:#bbb;padding:25px;grid-column:1/-1}
+#videoPlayerSection{display:none;background:#111827;margin:20px;padding:18px;border-radius:12px}
+#movieVideo{width:100%;max-height:500px;background:black;border-radius:8px}
+.close-player{margin-top:15px;padding:12px 20px;background:#e50914;color:white;border:0;border-radius:6px}
+#adminPanel,#adminDashboard{max-width:500px;margin:35px auto;padding:25px;background:#151c29;border-radius:12px}
+#adminPanel h2,#adminDashboard h2{margin-bottom:20px;color:#ff3131}
+#adminPanel input,#adminDashboard input{width:100%;padding:14px;margin-bottom:12px;border:0;border-radius:7px;font-size:15px}
+#adminPanel button,#adminDashboard button{width:100%;padding:14px;background:#e50914;border:0;border-radius:7px;color:white;font-weight:bold;margin-bottom:10px}
+#adminDashboard{display:none}
+#logoutBtn{background:#555!important}
+#loginMessage,#addMessage{margin-top:12px;color:#ddd;overflow-wrap:anywhere}
+#about{color:#ccc;line-height:1.7}
+footer{background:#111827;text-align:center;padding:25px;color:#aaa;margin-top:30px;line-height:1.8}
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{width:100%}
+.hero h1{font-size:27px}
+#movieVideo{max-height:300px}
 }
 </style>
 </head>
@@ -303,566 +55,362 @@ footer {
 <body>
 
 <header>
-  <div class="logo">🎬 KAREEM MOVIES</div>
-
-  <nav>
-    <a href="#">Home</a>
-    <a href="#movies">Movies</a>
-    <a href="#about">About</a>
-    <a href="#adminPanel">Admin</a>
-  </nav>
+<div class="logo">🎬 KAREEM MOVIES</div>
+<nav>
+<a href="#">Home</a>
+<a href="#movies">Movies</a>
+<a href="#about">About</a>
+<a href="#adminPanel">Admin</a>
+</nav>
 </header>
 
 <div class="hero">
-  <h1>Welcome to <span>KareemMovies</span></h1>
-  <p>Your entertainment starts here!</p>
-
-  <input
-    class="search"
-    id="search"
-    type="search"
-    placeholder="Search your favorite movie..."
-  >
+<h1>Welcome to <span>KareemMovies</span></h1>
+<p>Your entertainment starts here!</p>
+<input class="search" id="search" type="search" placeholder="Search your favorite movie...">
 </div>
 
-<!-- VIDEO PLAYER -->
-
 <section id="videoPlayerSection">
-  <h2 id="playingTitle">Now Playing</h2>
-
-  <iframe
-    id="movieFrame"
-    src=""
-    allow="autoplay; fullscreen"
-    allowfullscreen>
-  </iframe>
-
-  <button class="close-player" id="closePlayer">
-    ✖ CLOSE PLAYER
-  </button>
+<h2 id="playingTitle">Now Playing</h2>
+<video id="movieVideo" controls playsinline preload="metadata"></video>
+<button class="close-player" id="closePlayer">✖ CLOSE PLAYER</button>
 </section>
-
-<!-- MOVIES -->
 
 <section id="movies">
-  <h2>Latest Movies</h2>
-
-  <div class="movies" id="movieList">
-    <p class="status">Loading movies...</p>
-  </div>
+<h2>Latest Movies</h2>
+<div class="movies" id="movieList">
+<p class="status">Loading movies...</p>
+</div>
 </section>
-
-<!-- ABOUT -->
 
 <section id="about">
-  <h2>About Us</h2>
-
-  <p>
-    KareemMovies is your entertainment platform.
-    Discover movies, trailers and exciting stories.
-    Enjoy watching your favorite movies!
-  </p>
+<h2>About Us</h2>
+<p>KareemMovies is your entertainment platform. Discover movies, trailers and exciting stories. Enjoy watching your favorite movies!</p>
 </section>
-
-<!-- ADMIN LOGIN -->
 
 <section id="adminPanel">
-  <h2>🔐 Admin Login</h2>
-
-  <input type="email" id="adminEmail"
-    placeholder="Admin Email" autocomplete="username">
-
-  <input type="password" id="adminPassword"
-    placeholder="Password" autocomplete="current-password">
-
-  <button id="loginBtn">LOGIN</button>
-
-  <p id="loginMessage"></p>
+<h2>🔐 Admin Login</h2>
+<input type="email" id="adminEmail" placeholder="Admin Email">
+<input type="password" id="adminPassword" placeholder="Password">
+<button id="loginBtn">LOGIN</button>
+<p id="loginMessage"></p>
 </section>
 
-<!-- ADMIN DASHBOARD -->
-
 <section id="adminDashboard">
-  <h2>🎬 Admin Dashboard</h2>
+<h2>🎬 Admin Dashboard</h2>
+<p style="margin-bottom:20px;color:#aaa">Welcome Admin! Add a new movie below.</p>
 
-  <p style="margin-bottom:20px;color:#aaa;">
-    Welcome Admin! Add a new movie below.
-  </p>
+<form id="movieForm">
+<input type="text" id="movieTitle" placeholder="Movie Title" required>
+<input type="text" id="movieCategory" placeholder="Movie Category" required>
+<input type="text" id="movieDescription" placeholder="Movie Description or Quality">
+<input type="url" id="movieImage" placeholder="Movie Poster Image URL" required>
+<input type="url" id="movieVideo" placeholder="Direct Video URL" required>
+<input type="url" id="movieDownload" placeholder="Download URL (Optional)">
+<button type="submit" id="addMovieBtn">➕ ADD MOVIE</button>
+</form>
 
-  <form id="movieForm">
-
-    <input type="text" id="movieTitle"
-      placeholder="Movie Title" required>
-
-    <input type="text" id="movieCategory"
-      placeholder="Movie Category (Action, Drama...)" required>
-
-    <input type="text" id="movieDescription"
-      placeholder="Movie Description or Quality (HD)">
-
-    <input type="url" id="movieImage"
-      placeholder="Movie Poster Image URL" required>
-
-    <input type="url" id="movieVideo"
-      placeholder="Movie Video URL" required>
-
-    <input type="url" id="movieDownload"
-      placeholder="Download URL (Optional)">
-
-    <button type="submit" id="addMovieBtn">
-      ➕ ADD MOVIE
-    </button>
-
-  </form>
-
-  <p id="addMessage"></p>
-
-  <br>
-
-  <button id="logoutBtn">LOGOUT</button>
+<p id="addMessage"></p>
+<br>
+<button id="logoutBtn">LOGOUT</button>
 </section>
 
 <footer>
-  <p>© 2026 KareemMovies-Free</p>
-  <p>Created with ❤️ by Kareem</p>
+<p>© 2026 KareemMovies-Free</p>
+<p>Created with ❤️ by Kareem</p>
 </footer>
 
 <script type="module">
 
-import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
-  getFirestore,
-  collection,
-  getDocs,
-  addDoc,
-  serverTimestamp
+getFirestore,collection,getDocs,addDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
+getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// FIREBASE CONFIG
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
-  authDomain: "kareemmovies-304b4.firebaseapp.com",
-  projectId: "kareemmovies-304b4",
-  storageBucket: "kareemmovies-304b4.firebasestorage.app",
-  messagingSenderId: "786503354959",
-  appId: "1:786503354959:web:0435064bce805b59d6383a"
+const firebaseConfig={
+apiKey:"AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
+authDomain:"kareemmovies-304b4.firebaseapp.com",
+projectId:"kareemmovies-304b4",
+storageBucket:"kareemmovies-304b4.firebasestorage.app",
+messagingSenderId:"786503354959",
+appId:"1:786503354959:web:0435064bce805b59d6383a"
 };
 
-// INITIALIZE FIREBASE
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
+const movieList=document.getElementById("movieList");
+const searchInput=document.getElementById("search");
+const loginBtn=document.getElementById("loginBtn");
+const loginMessage=document.getElementById("loginMessage");
+const adminPanel=document.getElementById("adminPanel");
+const adminDashboard=document.getElementById("adminDashboard");
+const movieForm=document.getElementById("movieForm");
+const addMovieBtn=document.getElementById("addMovieBtn");
+const addMessage=document.getElementById("addMessage");
+const logoutBtn=document.getElementById("logoutBtn");
 
-// ELEMENTS
+const videoPlayerSection=document.getElementById("videoPlayerSection");
+const movieVideo=document.getElementById("movieVideo");
+const playingTitle=document.getElementById("playingTitle");
+const closePlayer=document.getElementById("closePlayer");
 
-const movieList = document.getElementById("movieList");
-const searchInput = document.getElementById("search");
-const loginBtn = document.getElementById("loginBtn");
-const loginMessage = document.getElementById("loginMessage");
-const adminPanel = document.getElementById("adminPanel");
-const adminDashboard = document.getElementById("adminDashboard");
-const movieForm = document.getElementById("movieForm");
-const addMovieBtn = document.getElementById("addMovieBtn");
-const addMessage = document.getElementById("addMessage");
-const logoutBtn = document.getElementById("logoutBtn");
+let allMovies=[];
 
-const videoPlayerSection =
-  document.getElementById("videoPlayerSection");
+// FEATURED MOVIE
+// Iyi link ni iya MP4. Koresha gusa niba ufite uburenganzira bwo kuyisangiza abandi.
 
-const movieFrame =
-  document.getElementById("movieFrame");
-
-const playingTitle =
-  document.getElementById("playingTitle");
-
-const closePlayer =
-  document.getElementById("closePlayer");
-
-let allMovies = [];
-
-// FEATURED WAY OF THE WARRIOR KID MOVIE
-
-const featuredMovie = {
-  id: "way-of-the-warrior-kid_202611",
-  title: "WAY OF THE WARRIOR KID",
-  category: "Drama",
-  description: "2026 | MP4",
-
-  imageUrl: "https://www.apple.com/tv-pr/originals/way-of-the-warrior-kid/",
-
-  videoUrl: "https://archive.org/embed/way-of-the-warrior-kid_202611",
-
-  downloadUrl: "https://archive.org/download/way-of-the-warrior-kid_202611/"
+const featuredMovie={
+id:"way-of-the-warrior-kid_202611",
+title:"WAY OF THE WARRIOR KID",
+category:"Drama",
+description:"MP4",
+imageUrl:"https://res.cloudinary.com/iiz1z4uq/image/upload/v1795948065/IMG_7d997530-1d9e-44ce-b952-e5011d4de4fa.jpg",
+videoUrl:"https://archive.org/download/way-of-the-warrior-kid_202611/Way%20Of%20The%20Warrior%20Kid.mp4",
+downloadUrl:"https://archive.org/download/way-of-the-warrior-kid_202611/Way%20Of%20The%20Warrior%20Kid.mp4"
 };
 
-// SAFE URL
-
-function safeUrl(url) {
-  if (typeof url !== "string" || !url.trim()) {
-    return "";
-  }
-
-  try {
-    const parsed = new URL(url);
-
-    if (
-      parsed.protocol === "https:" ||
-      parsed.protocol === "http:"
-    ) {
-      return parsed.href;
-    }
-  } catch (error) {}
-
-  return "";
+function safeUrl(url){
+if(typeof url!=="string"||!url.trim())return "";
+try{
+const parsed=new URL(url);
+if(parsed.protocol==="https:"||parsed.protocol==="http:")return parsed.href;
+}catch(e){}
+return "";
 }
 
-// OPEN VIDEO PLAYER
-
-function playMovie(movie) {
-  const videoUrl = safeUrl(movie.videoUrl || movie.watchUrl);
-
-  if (!videoUrl) {
-    alert("Video link ntabwo ari yo.");
-    return;
-  }
-
-  // Internet Archive Embed Player
-
-  if (videoUrl.includes("archive.org")) {
-    movieFrame.src = videoUrl;
-  } else {
-    movieFrame.src = videoUrl;
-  }
-
-  playingTitle.textContent =
-    "▶ " + (movie.title || "Now Playing");
-
-  videoPlayerSection.style.display = "block";
-
-  videoPlayerSection.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+// PLAY MOVIE
+function playMovie(movie){
+const url=safeUrl(movie.videoUrl||movie.watchUrl);
+if(!url){
+alert("Video link ntabwo ari yo.");
+return;
 }
 
-// CLOSE VIDEO PLAYER
+movieVideo.pause();
+movieVideo.src=url;
+movieVideo.load();
 
-closePlayer.addEventListener("click", () => {
-  movieFrame.src = "";
-  videoPlayerSection.style.display = "none";
+playingTitle.textContent="▶ "+(movie.title||"Now Playing");
+videoPlayerSection.style.display="block";
+
+videoPlayerSection.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+movieVideo.play().catch(()=>{
+alert("Kanda kuri Play kugira ngo utangire kureba film. Reba niba link ya video ari MP4 ikora.");
+});
+}
+
+// CLOSE PLAYER
+closePlayer.addEventListener("click",()=>{
+movieVideo.pause();
+movieVideo.removeAttribute("src");
+movieVideo.load();
+videoPlayerSection.style.display="none";
 });
 
 // DISPLAY MOVIES
+function displayMovies(movies){
+movieList.innerHTML="";
 
-function displayMovies(movies) {
-  movieList.innerHTML = "";
+if(!movies.length){
+movieList.innerHTML='<p class="status">No movies found.</p>';
+return;
+}
 
-  if (movies.length === 0) {
-    movieList.innerHTML =
-      '<p class="status">No movies found.</p>';
-    return;
-  }
+movies.forEach(movie=>{
+const card=document.createElement("div");
+card.className="movie";
 
-  movies.forEach((movie) => {
-    const card = document.createElement("div");
-    card.className = "movie";
+const title=movie.title||"Untitled Movie";
+const category=movie.category||"Movie";
+const description=movie.description||"HD";
 
-    const title = movie.title || "Untitled Movie";
-    const category = movie.category || "Movie";
-    const description = movie.description || "HD";
+const poster=document.createElement("div");
+poster.className="poster";
 
-    const imageUrl = safeUrl(movie.imageUrl);
+const imageUrl=safeUrl(movie.imageUrl);
+if(imageUrl){
+const img=document.createElement("img");
+img.src=imageUrl;
+img.alt=title;
+img.loading="lazy";
+img.onerror=()=>{img.remove();poster.textContent="🎬"};
+poster.appendChild(img);
+}else{
+poster.textContent="🎬";
+}
 
-    const poster = document.createElement("div");
-    poster.className = "poster";
+const heading=document.createElement("h3");
+heading.textContent=title;
 
-    if (imageUrl) {
-      const img = document.createElement("img");
-      img.src = imageUrl;
-      img.alt = title;
-      img.loading = "lazy";
+const info=document.createElement("p");
+info.textContent=category+" | "+description;
 
-      img.onerror = () => {
-        img.remove();
-        poster.textContent = "🎬";
-      };
+const buttons=document.createElement("div");
+buttons.className="movie-buttons";
 
-      poster.appendChild(img);
-    } else {
-      poster.textContent = "🎬";
-    }
+const watch=document.createElement("button");
+watch.className="watch-btn";
+watch.textContent="▶ WATCH NOW";
+watch.addEventListener("click",()=>playMovie(movie));
+buttons.appendChild(watch);
 
-    const heading = document.createElement("h3");
-    heading.textContent = title;
+const downloadUrl=safeUrl(movie.downloadUrl||movie.videoUrl);
+if(downloadUrl){
+const download=document.createElement("a");
+download.href=downloadUrl;
+download.target="_blank";
+download.rel="noopener noreferrer";
+download.className="download-btn";
+download.textContent="⬇ DOWNLOAD";
+buttons.appendChild(download);
+}
 
-    const info = document.createElement("p");
-    info.textContent = category + " | " + description;
-
-    const buttons = document.createElement("div");
-    buttons.className = "movie-buttons";
-
-    // WATCH BUTTON
-
-    const watch = document.createElement("button");
-    watch.className = "watch-btn";
-    watch.textContent = "▶ WATCH NOW";
-
-    watch.addEventListener("click", () => {
-      playMovie(movie);
-    });
-
-    buttons.appendChild(watch);
-
-    // DOWNLOAD BUTTON
-
-    const downloadUrl = safeUrl(movie.downloadUrl);
-
-    if (downloadUrl) {
-      const download = document.createElement("a");
-
-      download.href = downloadUrl;
-      download.target = "_blank";
-      download.rel = "noopener noreferrer";
-      download.className = "download-btn";
-      download.textContent = "⬇ DOWNLOAD";
-
-      buttons.appendChild(download);
-    }
-
-    card.appendChild(poster);
-    card.appendChild(heading);
-    card.appendChild(info);
-    card.appendChild(buttons);
-
-    movieList.appendChild(card);
-  });
+card.append(poster,heading,info,buttons);
+movieList.appendChild(card);
+});
 }
 
 // LOAD MOVIES
+async function loadMovies(){
+movieList.innerHTML='<p class="status">Loading movies...</p>';
+try{
+const snapshot=await getDocs(collection(db,"movies"));
+const firebaseMovies=snapshot.docs.map(doc=>({
+id:doc.id,...doc.data()
+}));
 
-async function loadMovies() {
-  movieList.innerHTML =
-    '<p class="status">Loading movies...</p>';
-
-  try {
-    const moviesRef = collection(db, "movies");
-    const snapshot = await getDocs(moviesRef);
-
-    const firebaseMovies = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
-
-    allMovies = [
-      featuredMovie,
-      ...firebaseMovies
-    ];
-
-    displayMovies(allMovies);
-
-  } catch (error) {
-    console.error("Firebase Error:", error);
-
-    allMovies = [featuredMovie];
-
-    displayMovies(allMovies);
-  }
+allMovies=[
+featuredMovie,
+...firebaseMovies.filter(m=>m.id!==featuredMovie.id)
+];
+displayMovies(allMovies);
+}catch(error){
+console.error(error);
+allMovies=[featuredMovie];
+displayMovies(allMovies);
+}
 }
 
-// SEARCH MOVIES
-
-searchInput.addEventListener("input", function() {
-  const value = this.value.toLowerCase().trim();
-
-  const filteredMovies = allMovies.filter(movie => {
-    const title = (movie.title || "").toLowerCase();
-    const category = (movie.category || "").toLowerCase();
-    const description = (movie.description || "").toLowerCase();
-
-    return (
-      title.includes(value) ||
-      category.includes(value) ||
-      description.includes(value)
-    );
-  });
-
-  displayMovies(filteredMovies);
+// SEARCH
+searchInput.addEventListener("input",function(){
+const value=this.value.toLowerCase().trim();
+displayMovies(allMovies.filter(movie=>
+(movie.title||"").toLowerCase().includes(value)||
+(movie.category||"").toLowerCase().includes(value)||
+(movie.description||"").toLowerCase().includes(value)
+));
 });
 
-// AUTHENTICATION STATE
-
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    adminPanel.style.display = "none";
-    adminDashboard.style.display = "block";
-
-    addMessage.textContent =
-      "Murakaza neza! Ushobora kongeramo filime.";
-
-  } else {
-    adminPanel.style.display = "block";
-    adminDashboard.style.display = "none";
-  }
+// AUTH STATE
+onAuthStateChanged(auth,user=>{
+if(user){
+adminPanel.style.display="none";
+adminDashboard.style.display="block";
+addMessage.textContent="Murakaza neza! Ushobora kongeramo filime.";
+}else{
+adminPanel.style.display="block";
+adminDashboard.style.display="none";
+}
 });
 
-// ADMIN LOGIN
+// LOGIN
+loginBtn.addEventListener("click",async()=>{
+const email=document.getElementById("adminEmail").value.trim();
+const password=document.getElementById("adminPassword").value;
 
-loginBtn.addEventListener("click", async () => {
-  const email =
-    document.getElementById("adminEmail").value.trim();
+if(!email||!password){
+loginMessage.textContent="Shyiramo email na password!";
+return;
+}
 
-  const password =
-    document.getElementById("adminPassword").value;
+loginBtn.disabled=true;
+loginMessage.textContent="Birimo kugenzurwa...";
 
-  if (!email || !password) {
-    loginMessage.textContent =
-      "Shyiramo email na password!";
-    return;
-  }
-
-  loginBtn.disabled = true;
-  loginMessage.textContent = "Birimo kugenzurwa...";
-
-  try {
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    loginMessage.textContent =
-      "Login successful!";
-
-  } catch (error) {
-    console.error("Login Error:", error);
-
-    loginMessage.textContent =
-      "Login yanze: " + error.message;
-
-  } finally {
-    loginBtn.disabled = false;
-  }
+try{
+await signInWithEmailAndPassword(auth,email,password);
+loginMessage.textContent="Login successful!";
+}catch(error){
+console.error(error);
+loginMessage.textContent="Login yanze: "+error.message;
+}finally{
+loginBtn.disabled=false;
+}
 });
 
-// ADD MOVIE TO FIRESTORE
+// ADD MOVIE
+movieForm.addEventListener("submit",async event=>{
+event.preventDefault();
 
-movieForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+if(!auth.currentUser){
+addMessage.textContent="Ugomba kubanza kwinjira nka Admin.";
+return;
+}
 
-  if (!auth.currentUser) {
-    addMessage.textContent =
-      "Ugomba kubanza kwinjira nka Admin.";
-    return;
-  }
+const title=document.getElementById("movieTitle").value.trim();
+const category=document.getElementById("movieCategory").value.trim();
+const description=document.getElementById("movieDescription").value.trim()||"HD";
+const imageUrl=safeUrl(document.getElementById("movieImage").value.trim());
+const videoUrl=safeUrl(document.getElementById("movieVideo").value.trim());
+const downloadInput=document.getElementById("movieDownload").value.trim();
+const downloadUrl=downloadInput?safeUrl(downloadInput):videoUrl;
 
-  const title =
-    document.getElementById("movieTitle").value.trim();
+if(!title||!category||!imageUrl||!videoUrl){
+addMessage.textContent="Reba neza amakuru na URL zawe.";
+return;
+}
 
-  const category =
-    document.getElementById("movieCategory").value.trim();
+if(downloadInput&&!downloadUrl){
+addMessage.textContent="Download URL ntabwo ari yo.";
+return;
+}
 
-  const description =
-    document.getElementById("movieDescription").value.trim() || "HD";
+addMovieBtn.disabled=true;
+addMovieBtn.textContent="ADDING MOVIE...";
+addMessage.textContent="Birimo kubika filime...";
 
-  const imageUrl = safeUrl(
-    document.getElementById("movieImage").value.trim()
-  );
+try{
+await addDoc(collection(db,"movies"),{
+title,category,description,imageUrl,videoUrl,downloadUrl,
+createdAt:serverTimestamp()
+});
 
-  const videoUrl = safeUrl(
-    document.getElementById("movieVideo").value.trim()
-  );
+addMessage.textContent="Movie added successfully!";
+movieForm.reset();
+await loadMovies();
 
-  const downloadInput =
-    document.getElementById("movieDownload").value.trim();
-
-  const downloadUrl = downloadInput
-    ? safeUrl(downloadInput)
-    : "";
-
-  if (!title || !category || !imageUrl || !videoUrl) {
-    addMessage.textContent =
-      "Reba neza amakuru yose asabwa na URL zawe.";
-    return;
-  }
-
-  if (downloadInput && !downloadUrl) {
-    addMessage.textContent =
-      "Download URL ntabwo ari yo.";
-    return;
-  }
-
-  addMovieBtn.disabled = true;
-  addMovieBtn.textContent = "ADDING MOVIE...";
-
-  addMessage.textContent =
-    "Birimo kubika filime muri Firebase...";
-
-  try {
-    await addDoc(collection(db, "movies"), {
-      title,
-      category,
-      description,
-      imageUrl,
-      videoUrl,
-      downloadUrl,
-      createdAt: serverTimestamp()
-    });
-
-    addMessage.textContent =
-      "✅ Movie added successfully!";
-
-    movieForm.reset();
-
-    await loadMovies();
-
-  } catch (error) {
-    console.error("Add Movie Error:", error);
-
-    addMessage.textContent =
-      "Ntibyakunze kubika filime: " + error.message;
-
-  } finally {
-    addMovieBtn.disabled = false;
-    addMovieBtn.textContent = "➕ ADD MOVIE";
-  }
+}catch(error){
+console.error(error);
+addMessage.textContent="Ntibyakunze kubika filime: "+error.message;
+}finally{
+addMovieBtn.disabled=false;
+addMovieBtn.textContent="➕ ADD MOVIE";
+}
 });
 
 // LOGOUT
-
-logoutBtn.addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-
-    movieForm.reset();
-
-    loginMessage.textContent =
-      "Wasohotse neza.";
-
-  } catch (error) {
-    console.error("Logout Error:", error);
-
-    addMessage.textContent =
-      "Logout failed: " + error.message;
-  }
+logoutBtn.addEventListener("click",async()=>{
+try{
+await signOut(auth);
+movieForm.reset();
+loginMessage.textContent="Wasohotse neza.";
+}catch(error){
+addMessage.textContent="Logout failed: "+error.message;
+}
 });
-
-// START WEBSITE
 
 loadMovies();
 
 </script>
-
 </body>
 </html>
