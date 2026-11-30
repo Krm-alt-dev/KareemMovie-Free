@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
 
 <title>KareemMovies-Free | Watch Movies</title>
@@ -314,8 +313,6 @@ footer {
   </nav>
 </header>
 
-<!-- HOME -->
-
 <div class="hero">
   <h1>Welcome to <span>KareemMovies</span></h1>
   <p>Your entertainment starts here!</p>
@@ -495,19 +492,19 @@ const closePlayer =
 
 let allMovies = [];
 
-// FEATURED GOOGLE DRIVE MOVIE
+// FEATURED PREDATOR BADLANDS MOVIE
 
 const featuredMovie = {
-  id: "featured-google-drive-movie",
-  title: "My First Movie",
-  category: "Featured Movie",
-  description: "HD - Watch and Download",
+  id: "predator-badlands",
+  title: "PREDATOR: BADLANDS",
+  category: "Action / Sci-Fi",
+  description: "2025 | AVI",
 
-  imageUrl: "https://res.cloudinary.com/iiz1z4uq/image/upload/v1795948065/IMG_7d997530-1d9e-44ce-b952-e5011d4de4fa.jpg",
+  imageUrl: "https://www.impawards.com/2025/posters/predator_badlands.jpg",
 
-  videoUrl: "https://drive.google.com/file/d/13bV_Ht7VLz3QEltl1DYS50roqOuLNA8T/preview",
+  videoUrl: "https://share.deepstorage.dev/316d918c9cd6362c6a90a35a1682dca2/PREDATOR_Badlands_Gahezamp4.avi",
 
-  downloadUrl: "https://drive.google.com/uc?export=download&id=13bV_Ht7VLz3QEltl1DYS50roqOuLNA8T"
+  downloadUrl: "https://share.deepstorage.dev/316d918c9cd6362c6a90a35a1682dca2/PREDATOR_Badlands_Gahezamp4.avi"
 };
 
 // SAFE URL
@@ -538,6 +535,15 @@ function playMovie(movie) {
 
   if (!videoUrl) {
     alert("Video link ntabwo ari yo.");
+    return;
+  }
+
+  // AVI files are not reliably supported by browser players.
+  // Open the Deep Storage link directly for AVI files.
+
+  if (/\.avi(?:$|[?#])/i.test(videoUrl)) {
+    window.open(videoUrl, "_blank", "noopener,noreferrer");
+    alert("Iyi film iri muri AVI. Browser ishobora kutayikinisha. MP4 izakenerwa kugira ngo ikinire muri website.");
     return;
   }
 
