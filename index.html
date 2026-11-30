@@ -492,19 +492,19 @@ const closePlayer =
 
 let allMovies = [];
 
-// FEATURED PREDATOR BADLANDS MOVIE
+// FEATURED WAY OF THE WARRIOR KID MOVIE
 
 const featuredMovie = {
-  id: "predator-badlands",
-  title: "PREDATOR: BADLANDS",
-  category: "Action / Sci-Fi",
-  description: "2025 | AVI",
+  id: "way-of-the-warrior-kid_202611",
+  title: "WAY OF THE WARRIOR KID",
+  category: "Drama",
+  description: "2026 | MP4",
 
-  imageUrl: "https://www.impawards.com/2025/posters/predator_badlands.jpg",
+  imageUrl: "https://www.apple.com/tv-pr/originals/way-of-the-warrior-kid/",
 
-  videoUrl: "https://share.deepstorage.dev/316d918c9cd6362c6a90a35a1682dca2/PREDATOR_Badlands_Gahezamp4.avi",
+  videoUrl: "https://archive.org/embed/way-of-the-warrior-kid_202611",
 
-  downloadUrl: "https://share.deepstorage.dev/316d918c9cd6362c6a90a35a1682dca2/PREDATOR_Badlands_Gahezamp4.avi"
+  downloadUrl: "https://archive.org/download/way-of-the-warrior-kid_202611/"
 };
 
 // SAFE URL
@@ -538,16 +538,13 @@ function playMovie(movie) {
     return;
   }
 
-  // AVI files are not reliably supported by browser players.
-  // Open the Deep Storage link directly for AVI files.
+  // Internet Archive Embed Player
 
-  if (/\.avi(?:$|[?#])/i.test(videoUrl)) {
-    window.open(videoUrl, "_blank", "noopener,noreferrer");
-    alert("Iyi film iri muri AVI. Browser ishobora kutayikinisha. MP4 izakenerwa kugira ngo ikinire muri website.");
-    return;
+  if (videoUrl.includes("archive.org")) {
+    movieFrame.src = videoUrl;
+  } else {
+    movieFrame.src = videoUrl;
   }
-
-  movieFrame.src = videoUrl;
 
   playingTitle.textContent =
     "▶ " + (movie.title || "Now Playing");
