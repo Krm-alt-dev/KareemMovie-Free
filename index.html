@@ -26,6 +26,7 @@ section h2{margin-bottom:20px;border-left:4px solid red;padding-left:10px}
 .poster img{width:100%;height:100%;object-fit:cover}
 .movie h3{padding:12px 10px 5px;font-size:16px}
 .movie p{color:#aaa;padding:0 10px 10px;font-size:12px}
+.movie .translator{color:#ffb3b3;padding:0 10px 10px;font-size:12px}
 .movie-buttons{display:flex;gap:7px;padding:0 10px}
 .movie-buttons a,.movie-buttons button{flex:1;padding:10px 5px;border-radius:6px;text-decoration:none;color:white;font-weight:bold;text-align:center;font-size:11px;border:0;cursor:pointer}
 .watch-btn{background:#e50914}
@@ -75,7 +76,7 @@ nav{width:100%}
 <h1>Welcome to <span>KareemMovies</span></h1>
 <p>Your entertainment starts here!</p>
 <input class="search" id="search" type="search"
-placeholder="Search your favorite movie...">
+placeholder="Search movie or translator...">
 </div>
 
 <section id="videoPlayerSection">
@@ -123,7 +124,10 @@ placeholder="Movie Category" required>
 <input type="text" id="movieDescription"
 placeholder="Movie Description or Quality">
 
-<!-- POSTER UPLOAD -->
+<input type="text" id="translatorName"
+placeholder="Name of the person who explained this movie"
+required>
+
 <label class="file-label" for="posterFile">
 🖼️ CHOOSE POSTER FROM PHONE
 </label>
@@ -134,7 +138,6 @@ placeholder="Movie Description or Quality">
 
 <img id="posterPreview" alt="Poster Preview">
 
-<!-- MOVIE UPLOAD -->
 <label class="file-label" for="movieFile">
 📁 CHOOSE MOVIE FROM YOUR PHONE
 </label>
@@ -175,7 +178,6 @@ style="display:none"></progress>
 
 <script type="module">
 
-// FIREBASE
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
@@ -187,11 +189,9 @@ import {
 getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// SUPABASE
 import {createClient}
 from "https://esm.sh/@supabase/supabase-js@2";
 
-// FIREBASE CONFIG
 const firebaseConfig={
 apiKey:"AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
 authDomain:"kareemmovies-304b4.firebaseapp.com",
@@ -205,13 +205,11 @@ const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 const auth=getAuth(app);
 
-// SUPABASE CONFIG
 const SUPABASE_URL="https://qtrppyrdtqlyusidxzia.supabase.co";
 const SUPABASE_KEY="sb_publishable_cI6bNIgwVw-FUJ-NBF5xBA_cfCESAp6";
 
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 
-// ELEMENTS
 const movieList=document.getElementById("movieList");
 const searchInput=document.getElementById("search");
 
@@ -243,7 +241,6 @@ const closePlayer=document.getElementById("closePlayer");
 let allMovies=[];
 let previewUrl=null;
 
-// FEATURED MOVIE
 const featuredMovie={
 id:"way-of-the-warrior-kid_202611",
 title:"WAY OF THE WARRIOR KID",
@@ -254,7 +251,6 @@ videoUrl:"https://archive.org/download/way-of-the-warrior-kid_202611/Way%20Of%20
 downloadUrl:"https://archive.org/download/way-of-the-warrior-kid_202611/Way%20Of%20The%20Warrior%20Kid.mp4"
 };
 
-// SAFE URL
 function safeUrl(url){
 if(typeof url!=="string"||!url.trim())return "";
 try{
@@ -265,7 +261,6 @@ return parsed.href;
 return "";
 }
 
-// PLAY MOVIE
 function playMovie(movie){
 const url=safeUrl(movie.videoUrl||movie.watchUrl);
 
@@ -291,7 +286,6 @@ alert("Kanda kuri Play kugira ngo utangire kureba film.");
 });
 }
 
-// CLOSE PLAYER
 closePlayer.addEventListener("click",()=>{
 movieVideo.pause();
 movieVideo.removeAttribute("src");
@@ -299,7 +293,6 @@ movieVideo.load();
 videoPlayerSection.style.display="none";
 });
 
-// DISPLAY MOVIES
 function displayMovies(movies){
 movieList.innerHTML="";
 
@@ -340,6 +333,16 @@ const info=document.createElement("p");
 info.textContent=(movie.category||"Movie")+" | "+
 (movie.description||"HD");
 
+// TRANSLATOR NAME
+card.append(poster,heading,info);
+
+if(movie.translatorName){
+const translator=document.createElement("p");
+translator.className="translator";
+translator.textContent="Translated by: "+movie.translatorName;
+card.appendChild(translator);
+}
+
 const buttons=document.createElement("div");
 buttons.className="movie-buttons";
 
@@ -362,12 +365,11 @@ download.textContent="⬇ DOWNLOAD";
 buttons.appendChild(download);
 }
 
-card.append(poster,heading,info,buttons);
+card.appendChild(buttons);
 movieList.appendChild(card);
 });
 }
 
-// LOAD MOVIES
 async function loadMovies(){
 movieList.innerHTML='<p class="status">Loading movies...</p>';
 
@@ -392,18 +394,18 @@ displayMovies(allMovies);
 }
 }
 
-// SEARCH
+// SEARCH BY TITLE, CATEGORY, DESCRIPTION OR TRANSLATOR
 searchInput.addEventListener("input",function(){
 const value=this.value.toLowerCase().trim();
 
 displayMovies(allMovies.filter(movie=>
 (movie.title||"").toLowerCase().includes(value)||
 (movie.category||"").toLowerCase().includes(value)||
-(movie.description||"").toLowerCase().includes(value)
+(movie.description||"").toLowerCase().includes(value)||
+(movie.translatorName||"").toLowerCase().includes(value)
 ));
 });
 
-// AUTH STATE
 onAuthStateChanged(auth,user=>{
 if(user){
 adminPanel.style.display="none";
@@ -414,7 +416,6 @@ adminDashboard.style.display="none";
 }
 });
 
-// LOGIN BOTH SERVICES
 loginBtn.addEventListener("click",async()=>{
 
 const email=document.getElementById("adminEmail").value.trim();
@@ -459,7 +460,6 @@ loginBtn.disabled=false;
 }
 });
 
-// CREATE IDENTIFIER
 function makeIdentifier(title){
 const slug=title.toLowerCase()
 .replace(/[^a-z0-9]+/g,"-")
@@ -469,13 +469,11 @@ const slug=title.toLowerCase()
 return (slug||"kareem-movie")+"-"+Date.now();
 }
 
-// SAFE FILENAME
 function makeFilename(name){
 const clean=name.replace(/[^a-zA-Z0-9._-]/g,"_");
 return clean.slice(-180);
 }
 
-// UPLOAD POSTER TO SUPABASE
 async function uploadPoster(file){
 
 if(!file){
@@ -511,7 +509,6 @@ throw new Error("Poster public URL ntiyabonetse.");
 return publicData.publicUrl;
 }
 
-// SUPABASE EDGE FUNCTION REQUEST
 async function edgeRequest(action,options={}){
 
 const {data,error}=await supabase.auth.getSession();
@@ -543,7 +540,6 @@ throw new Error(result.error||"Upload request failed.");
 return result;
 }
 
-// UPLOAD MOVIE IN PARTS
 async function uploadMovie(file,title){
 
 const CHUNK_SIZE=10*1024*1024;
@@ -645,7 +641,6 @@ throw error;
 }
 }
 
-// SHOW SELECTED POSTER
 posterFile.addEventListener("change",()=>{
 
 const file=posterFile.files[0];
@@ -679,7 +674,6 @@ posterPreview.style.display="block";
 
 });
 
-// SHOW SELECTED MOVIE
 movieFile.addEventListener("change",()=>{
 const file=movieFile.files[0];
 
@@ -689,7 +683,6 @@ fileName.textContent=file
 : "No movie selected.";
 });
 
-// ADD AND UPLOAD MOVIE
 movieForm.addEventListener("submit",async event=>{
 
 event.preventDefault();
@@ -713,11 +706,15 @@ const category=document.getElementById("movieCategory").value.trim();
 const description=
 document.getElementById("movieDescription").value.trim()||"HD";
 
+// GET TRANSLATOR NAME
+const translatorName=
+document.getElementById("translatorName").value.trim();
+
 const file=movieFile.files[0];
 const poster=posterFile.files[0];
 
-if(!title||!category||!file){
-addMessage.textContent="Shyiramo amakuru asabwa na film.";
+if(!title||!category||!translatorName||!file){
+addMessage.textContent="Shyiramo amakuru yose asabwa, harimo n'izina ry'umusobanuzi.";
 return;
 }
 
@@ -743,25 +740,22 @@ uploadProgress.value=0;
 
 try{
 
-// UPLOAD POSTER
 let imageUrl="";
 
 if(poster){
 addMessage.textContent="1/4: Kohereza poster...";
-
 imageUrl=await uploadPoster(poster);
 }
 
-// UPLOAD MOVIE TO INTERNET ARCHIVE
 const uploaded=await uploadMovie(file,title);
 
-// SAVE MOVIE TO FIREBASE
 addMessage.textContent="Kubika amakuru ya film kuri website...";
 
 await addDoc(collection(db,"movies"),{
 title,
 category,
 description,
+translatorName,
 imageUrl,
 videoUrl:uploaded.videoUrl,
 downloadUrl:uploaded.videoUrl,
@@ -771,7 +765,7 @@ createdAt:serverTimestamp()
 });
 
 addMessage.textContent=
-"SUCCESS! Film na poster byashyizwe kuri KareemMovies. 🎬";
+"SUCCESS! Film, poster n'izina ry'umusobanuzi byashyizwe kuri KareemMovies. 🎬";
 
 movieForm.reset();
 
@@ -804,7 +798,6 @@ addMovieBtn.textContent="⬆ UPLOAD MOVIE";
 }
 });
 
-// LOGOUT
 logoutBtn.addEventListener("click",async()=>{
 
 try{
@@ -822,7 +815,6 @@ addMessage.textContent="Logout failed: "+error.message;
 }
 });
 
-// INITIALIZE
 loadMovies();
 
 </script>
