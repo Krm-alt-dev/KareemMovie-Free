@@ -37,10 +37,15 @@ section h2{margin-bottom:20px;border-left:4px solid red;padding-left:10px}
 #adminPanel,#adminDashboard{max-width:500px;margin:35px auto;padding:25px;background:#151c29;border-radius:12px}
 #adminPanel h2,#adminDashboard h2{margin-bottom:20px;color:#ff3131}
 #adminPanel input,#adminDashboard input{width:100%;padding:14px;margin-bottom:12px;border:0;border-radius:7px;font-size:15px}
-#adminPanel button,#adminDashboard button{width:100%;padding:14px;background:#e50914;border:0;border-radius:7px;color:white;font-weight:bold;margin-bottom:10px}
+#adminPanel button,#adminDashboard button{width:100%;padding:14px;background:#e50914;border:0;border-radius:7px;color:white;font-weight:bold;margin-bottom:10px;cursor:pointer}
 #adminDashboard{display:none}
 #logoutBtn{background:#555!important}
-#loginMessage,#addMessage{margin-top:12px;color:#ddd;overflow-wrap:anywhere}
+#loginMessage,#addMessage{margin-top:12px;color:#ddd;overflow-wrap:anywhere;line-height:1.6}
+.file-label{display:block;background:#253349;padding:15px;border-radius:8px;margin-bottom:12px;text-align:center;cursor:pointer}
+#movieFile{display:none}
+#fileName{color:#aaa;font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}
+#uploadProgress{width:100%;margin:12px 0;accent-color:#e50914}
+#rightsCheck{width:auto!important;margin:12px 8px 12px 0!important}
 #about{color:#ccc;line-height:1.7}
 footer{background:#111827;text-align:center;padding:25px;color:#aaa;margin-top:30px;line-height:1.8}
 @media(max-width:600px){
@@ -67,7 +72,8 @@ nav{width:100%}
 <div class="hero">
 <h1>Welcome to <span>KareemMovies</span></h1>
 <p>Your entertainment starts here!</p>
-<input class="search" id="search" type="search" placeholder="Search your favorite movie...">
+<input class="search" id="search" type="search"
+placeholder="Search your favorite movie...">
 </div>
 
 <section id="videoPlayerSection">
@@ -85,7 +91,9 @@ nav{width:100%}
 
 <section id="about">
 <h2>About Us</h2>
-<p>KareemMovies is your entertainment platform. Discover movies, trailers and exciting stories. Enjoy watching your favorite movies!</p>
+<p>KareemMovies is your entertainment platform.
+Discover movies, trailers and exciting stories.
+Enjoy watching your favorite movies!</p>
 </section>
 
 <section id="adminPanel">
@@ -98,19 +106,53 @@ nav{width:100%}
 
 <section id="adminDashboard">
 <h2>🎬 Admin Dashboard</h2>
-<p style="margin-bottom:20px;color:#aaa">Welcome Admin! Add a new movie below.</p>
+<p style="margin-bottom:20px;color:#aaa">
+Welcome Admin! Upload a movie from your phone.
+</p>
 
 <form id="movieForm">
-<input type="text" id="movieTitle" placeholder="Movie Title" required>
-<input type="text" id="movieCategory" placeholder="Movie Category" required>
-<input type="text" id="movieDescription" placeholder="Movie Description or Quality">
-<input type="url" id="movieImage" placeholder="Movie Poster Image URL" required>
-<input type="url" id="movieVideo" placeholder="Direct Video URL" required>
-<input type="url" id="movieDownload" placeholder="Download URL (Optional)">
-<button type="submit" id="addMovieBtn">➕ ADD MOVIE</button>
-</form>
+
+<input type="text" id="movieTitle"
+placeholder="Movie Title" required>
+
+<input type="text" id="movieCategory"
+placeholder="Movie Category" required>
+
+<input type="text" id="movieDescription"
+placeholder="Movie Description or Quality">
+
+<input type="url" id="movieImage"
+placeholder="Movie Poster Image URL (Optional)">
+
+<label class="file-label" for="movieFile">
+📁 CHOOSE MOVIE FROM YOUR PHONE
+</label>
+
+<input type="file" id="movieFile"
+accept="video/mp4,.mp4" required>
+
+<p id="fileName">No movie selected.</p>
+
+<label>
+<input type="checkbox" id="rightsCheck" required>
+I have the rights or permission to upload and share this movie.
+</label>
+
+<p style="color:#aaa;font-size:12px;margin:12px 0">
+Upload MP4 video files. A stable internet connection is recommended.
+</p>
+
+<button type="submit" id="addMovieBtn">
+⬆ UPLOAD MOVIE
+</button>
+
+<progress id="uploadProgress" value="0" max="100"
+style="display:none"></progress>
 
 <p id="addMessage"></p>
+
+</form>
+
 <br>
 <button id="logoutBtn">LOGOUT</button>
 </section>
@@ -122,7 +164,9 @@ nav{width:100%}
 
 <script type="module">
 
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+// FIREBASE
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
 getFirestore,collection,getDocs,addDoc,serverTimestamp
@@ -132,6 +176,11 @@ import {
 getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+// SUPABASE
+import {createClient}
+from "https://esm.sh/@supabase/supabase-js@2";
+
+// FIREBASE CONFIG
 const firebaseConfig={
 apiKey:"AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
 authDomain:"kareemmovies-304b4.firebaseapp.com",
@@ -145,16 +194,31 @@ const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 const auth=getAuth(app);
 
+// SUPABASE CONFIG
+const SUPABASE_URL="https://qtrppyrdtqlyusidxzia.supabase.co";
+
+const SUPABASE_KEY="sb_publishable_cI6bNIgwVw-FUJ-NBF5xBA_cfCESAp6";
+
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+
+// ELEMENTS
 const movieList=document.getElementById("movieList");
 const searchInput=document.getElementById("search");
+
 const loginBtn=document.getElementById("loginBtn");
 const loginMessage=document.getElementById("loginMessage");
+
 const adminPanel=document.getElementById("adminPanel");
 const adminDashboard=document.getElementById("adminDashboard");
+
 const movieForm=document.getElementById("movieForm");
 const addMovieBtn=document.getElementById("addMovieBtn");
 const addMessage=document.getElementById("addMessage");
 const logoutBtn=document.getElementById("logoutBtn");
+
+const movieFile=document.getElementById("movieFile");
+const fileName=document.getElementById("fileName");
+const uploadProgress=document.getElementById("uploadProgress");
 
 const videoPlayerSection=document.getElementById("videoPlayerSection");
 const movieVideo=document.getElementById("movieVideo");
@@ -164,8 +228,6 @@ const closePlayer=document.getElementById("closePlayer");
 let allMovies=[];
 
 // FEATURED MOVIE
-// Iyi link ni iya MP4. Koresha gusa niba ufite uburenganzira bwo kuyisangiza abandi.
-
 const featuredMovie={
 id:"way-of-the-warrior-kid_202611",
 title:"WAY OF THE WARRIOR KID",
@@ -176,11 +238,13 @@ videoUrl:"https://archive.org/download/way-of-the-warrior-kid_202611/Way%20Of%20
 downloadUrl:"https://archive.org/download/way-of-the-warrior-kid_202611/Way%20Of%20The%20Warrior%20Kid.mp4"
 };
 
+// SAFE URL
 function safeUrl(url){
 if(typeof url!=="string"||!url.trim())return "";
 try{
 const parsed=new URL(url);
-if(parsed.protocol==="https:"||parsed.protocol==="http:")return parsed.href;
+if(parsed.protocol==="https:"||parsed.protocol==="http:")
+return parsed.href;
 }catch(e){}
 return "";
 }
@@ -188,6 +252,7 @@ return "";
 // PLAY MOVIE
 function playMovie(movie){
 const url=safeUrl(movie.videoUrl||movie.watchUrl);
+
 if(!url){
 alert("Video link ntabwo ari yo.");
 return;
@@ -206,7 +271,7 @@ block:"start"
 });
 
 movieVideo.play().catch(()=>{
-alert("Kanda kuri Play kugira ngo utangire kureba film. Reba niba link ya video ari MP4 ikora.");
+alert("Kanda kuri Play kugira ngo utangire kureba film.");
 });
 }
 
@@ -232,19 +297,21 @@ const card=document.createElement("div");
 card.className="movie";
 
 const title=movie.title||"Untitled Movie";
-const category=movie.category||"Movie";
-const description=movie.description||"HD";
 
 const poster=document.createElement("div");
 poster.className="poster";
 
 const imageUrl=safeUrl(movie.imageUrl);
+
 if(imageUrl){
 const img=document.createElement("img");
 img.src=imageUrl;
 img.alt=title;
 img.loading="lazy";
-img.onerror=()=>{img.remove();poster.textContent="🎬"};
+img.onerror=()=>{
+img.remove();
+poster.textContent="🎬";
+};
 poster.appendChild(img);
 }else{
 poster.textContent="🎬";
@@ -254,7 +321,8 @@ const heading=document.createElement("h3");
 heading.textContent=title;
 
 const info=document.createElement("p");
-info.textContent=category+" | "+description;
+info.textContent=(movie.category||"Movie")+" | "+
+(movie.description||"HD");
 
 const buttons=document.createElement("div");
 buttons.className="movie-buttons";
@@ -263,9 +331,11 @@ const watch=document.createElement("button");
 watch.className="watch-btn";
 watch.textContent="▶ WATCH NOW";
 watch.addEventListener("click",()=>playMovie(movie));
+
 buttons.appendChild(watch);
 
 const downloadUrl=safeUrl(movie.downloadUrl||movie.videoUrl);
+
 if(downloadUrl){
 const download=document.createElement("a");
 download.href=downloadUrl;
@@ -284,8 +354,10 @@ movieList.appendChild(card);
 // LOAD MOVIES
 async function loadMovies(){
 movieList.innerHTML='<p class="status">Loading movies...</p>';
+
 try{
 const snapshot=await getDocs(collection(db,"movies"));
+
 const firebaseMovies=snapshot.docs.map(doc=>({
 id:doc.id,...doc.data()
 }));
@@ -294,7 +366,9 @@ allMovies=[
 featuredMovie,
 ...firebaseMovies.filter(m=>m.id!==featuredMovie.id)
 ];
+
 displayMovies(allMovies);
+
 }catch(error){
 console.error(error);
 allMovies=[featuredMovie];
@@ -305,6 +379,7 @@ displayMovies(allMovies);
 // SEARCH
 searchInput.addEventListener("input",function(){
 const value=this.value.toLowerCase().trim();
+
 displayMovies(allMovies.filter(movie=>
 (movie.title||"").toLowerCase().includes(value)||
 (movie.category||"").toLowerCase().includes(value)||
@@ -317,15 +392,15 @@ onAuthStateChanged(auth,user=>{
 if(user){
 adminPanel.style.display="none";
 adminDashboard.style.display="block";
-addMessage.textContent="Murakaza neza! Ushobora kongeramo filime.";
 }else{
 adminPanel.style.display="block";
 adminDashboard.style.display="none";
 }
 });
 
-// LOGIN
+// LOGIN BOTH SERVICES
 loginBtn.addEventListener("click",async()=>{
+
 const email=document.getElementById("adminEmail").value.trim();
 const password=document.getElementById("adminPassword").value;
 
@@ -338,18 +413,205 @@ loginBtn.disabled=true;
 loginMessage.textContent="Birimo kugenzurwa...";
 
 try{
+
+// Firebase login
 await signInWithEmailAndPassword(auth,email,password);
+
+// Supabase login
+const {data,error}=await supabase.auth.signInWithPassword({
+email:email,
+password:password
+});
+
+if(error)throw error;
+
+if(!data.session){
+throw new Error("Supabase login session ntiyabonetse.");
+}
+
 loginMessage.textContent="Login successful!";
+
 }catch(error){
+
 console.error(error);
-loginMessage.textContent="Login yanze: "+error.message;
+
+await signOut(auth).catch(()=>{});
+await supabase.auth.signOut().catch(()=>{});
+
+loginMessage.textContent=
+"Login yanze: "+error.message;
+
 }finally{
 loginBtn.disabled=false;
 }
 });
 
-// ADD MOVIE
+// CREATE IDENTIFIER
+function makeIdentifier(title){
+const slug=title.toLowerCase()
+.replace(/[^a-z0-9]+/g,"-")
+.replace(/^-|-$/g,"")
+.slice(0,45);
+
+return (slug||"kareem-movie")+"-"+Date.now();
+}
+
+// SAFE FILENAME
+function makeFilename(name){
+const clean=name.replace(/[^a-zA-Z0-9._-]/g,"_");
+return clean.slice(-180);
+}
+
+// SUPABASE EDGE FUNCTION REQUEST
+async function edgeRequest(action,options={}){
+
+const {data,error}=await supabase.auth.getSession();
+
+if(error||!data.session){
+throw new Error("Supabase Admin login ntiyabonetse. Ongera winjire.");
+}
+
+const url=SUPABASE_URL+
+"/functions/v1/kareemupload?action="+action+
+(options.query||"");
+
+const response=await fetch(url,{
+method:"POST",
+headers:{
+"Authorization":"Bearer "+data.session.access_token,
+"apikey":SUPABASE_KEY,
+...(options.json?{"Content-Type":"application/json"}:{})
+},
+body:options.json?JSON.stringify(options.json):options.body
+});
+
+const result=await response.json().catch(()=>({}));
+
+if(!response.ok||result.success===false){
+throw new Error(result.error||"Upload request failed.");
+}
+
+return result;
+}
+
+// UPLOAD MOVIE IN PARTS
+async function uploadMovie(file,title){
+
+const CHUNK_SIZE=10*1024*1024;
+
+const identifier=makeIdentifier(title);
+const filename=makeFilename(file.name);
+
+let uploadId=null;
+
+try{
+
+// START
+addMessage.textContent="1/3: Gutegura upload...";
+
+const start=await edgeRequest("start",{
+json:{
+identifier,
+filename,
+title
+}
+});
+
+uploadId=start.uploadId;
+
+if(!uploadId){
+throw new Error("Upload ID ntiyabonetse.");
+}
+
+const parts=[];
+const totalParts=Math.ceil(file.size/CHUNK_SIZE);
+
+// UPLOAD PARTS
+for(let i=0;i<totalParts;i++){
+
+const startByte=i*CHUNK_SIZE;
+const endByte=Math.min(startByte+CHUNK_SIZE,file.size);
+
+const chunk=file.slice(startByte,endByte);
+
+const query=
+"&identifier="+encodeURIComponent(identifier)+
+"&filename="+encodeURIComponent(filename)+
+"&uploadId="+encodeURIComponent(uploadId)+
+"&partNumber="+(i+1);
+
+addMessage.textContent=
+"2/3: Uploading part "+(i+1)+" of "+totalParts+"...";
+
+const result=await edgeRequest("part",{
+query,
+body:chunk
+});
+
+if(!result.ETag){
+throw new Error("Upload part "+(i+1)+" failed.");
+}
+
+parts.push({
+PartNumber:i+1,
+ETag:result.ETag
+});
+
+uploadProgress.value=
+Math.round(((i+1)/totalParts)*90);
+}
+
+// COMPLETE
+addMessage.textContent="3/3: Kurangiza upload...";
+
+await edgeRequest("complete",{
+json:{
+identifier,
+filename,
+uploadId,
+parts
+}
+});
+
+uploadProgress.value=100;
+
+return {
+identifier,
+filename,
+videoUrl:
+"https://archive.org/download/"+
+identifier+"/"+encodeURIComponent(filename)
+};
+
+}catch(error){
+
+if(uploadId){
+try{
+await edgeRequest("abort",{
+json:{identifier,filename,uploadId}
+});
+}catch(abortError){
+console.error("Abort error:",abortError);
+}
+}
+
+throw error;
+}
+}
+
+// SHOW SELECTED FILE
+movieFile.addEventListener("change",()=>{
+const file=movieFile.files[0];
+
+fileName.textContent=file
+? "Selected: "+file.name+
+" ("+(file.size/1024/1024).toFixed(2)+" MB)"
+: "No movie selected.";
+});
+
+// ADD AND UPLOAD MOVIE
 movieForm.addEventListener("submit",async event=>{
+
 event.preventDefault();
 
 if(!auth.currentUser){
@@ -357,58 +619,109 @@ addMessage.textContent="Ugomba kubanza kwinjira nka Admin.";
 return;
 }
 
-const title=document.getElementById("movieTitle").value.trim();
-const category=document.getElementById("movieCategory").value.trim();
-const description=document.getElementById("movieDescription").value.trim()||"HD";
-const imageUrl=safeUrl(document.getElementById("movieImage").value.trim());
-const videoUrl=safeUrl(document.getElementById("movieVideo").value.trim());
-const downloadInput=document.getElementById("movieDownload").value.trim();
-const downloadUrl=downloadInput?safeUrl(downloadInput):videoUrl;
+const {data:sessionData}=await supabase.auth.getSession();
 
-if(!title||!category||!imageUrl||!videoUrl){
-addMessage.textContent="Reba neza amakuru na URL zawe.";
+if(!sessionData.session){
+addMessage.textContent="Supabase login irakenewe. Sohoka wongere winjire.";
 return;
 }
 
-if(downloadInput&&!downloadUrl){
-addMessage.textContent="Download URL ntabwo ari yo.";
+const title=document.getElementById("movieTitle").value.trim();
+
+const category=document.getElementById("movieCategory").value.trim();
+
+const description=
+document.getElementById("movieDescription").value.trim()||"HD";
+
+const imageInput=
+document.getElementById("movieImage").value.trim();
+
+const imageUrl=imageInput?safeUrl(imageInput):"";
+
+const file=movieFile.files[0];
+
+if(!title||!category||!file){
+addMessage.textContent="Shyiramo amakuru yose asabwa na film.";
+return;
+}
+
+if(!file.name.toLowerCase().endsWith(".mp4")){
+addMessage.textContent="Koresha MP4 video kugira ngo upload ikore neza.";
+return;
+}
+
+if(!document.getElementById("rightsCheck").checked){
+addMessage.textContent="Ugomba kwemeza ko ufite uburenganzira bwo gusangiza iyi film.";
 return;
 }
 
 addMovieBtn.disabled=true;
-addMovieBtn.textContent="ADDING MOVIE...";
-addMessage.textContent="Birimo kubika filime...";
+addMovieBtn.textContent="UPLOADING...";
+uploadProgress.style.display="block";
+uploadProgress.value=0;
 
 try{
+
+// UPLOAD TO INTERNET ARCHIVE
+const uploaded=await uploadMovie(file,title);
+
+// SAVE MOVIE TO FIREBASE
+addMessage.textContent="Kubika amakuru ya film kuri website...";
+
 await addDoc(collection(db,"movies"),{
-title,category,description,imageUrl,videoUrl,downloadUrl,
+title,
+category,
+description,
+imageUrl,
+videoUrl:uploaded.videoUrl,
+downloadUrl:uploaded.videoUrl,
+archiveIdentifier:uploaded.identifier,
+filename:uploaded.filename,
 createdAt:serverTimestamp()
 });
 
-addMessage.textContent="Movie added successfully!";
+addMessage.textContent=
+"SUCCESS! Film yoherejwe kandi ibitswe muri KareemMovies. 🎬";
+
 movieForm.reset();
+fileName.textContent="No movie selected.";
+
 await loadMovies();
 
 }catch(error){
+
 console.error(error);
-addMessage.textContent="Ntibyakunze kubika filime: "+error.message;
+
+addMessage.textContent=
+"ERROR: "+error.message+
+". Niba film yaroherejwe ariko Firestore ikanga, genzura Internet Archive mbere yo kongera kuyohereza.";
+
 }finally{
+
 addMovieBtn.disabled=false;
-addMovieBtn.textContent="➕ ADD MOVIE";
+addMovieBtn.textContent="⬆ UPLOAD MOVIE";
+
 }
 });
 
 // LOGOUT
 logoutBtn.addEventListener("click",async()=>{
+
 try{
-await signOut(auth);
+await Promise.all([
+signOut(auth),
+supabase.auth.signOut()
+]);
+
 movieForm.reset();
 loginMessage.textContent="Wasohotse neza.";
+
 }catch(error){
 addMessage.textContent="Logout failed: "+error.message;
 }
 });
 
+// INITIALIZE
 loadMovies();
 
 </script>
