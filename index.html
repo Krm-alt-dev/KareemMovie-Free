@@ -42,12 +42,14 @@ section h2{margin-bottom:20px;border-left:4px solid red;padding-left:10px}
 #logoutBtn{background:#555!important}
 #loginMessage,#addMessage{margin-top:12px;color:#ddd;overflow-wrap:anywhere;line-height:1.6}
 .file-label{display:block;background:#253349;padding:15px;border-radius:8px;margin-bottom:12px;text-align:center;cursor:pointer}
-#movieFile{display:none}
-#fileName{color:#aaa;font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}
+#movieFile,#posterFile{display:none}
+#fileName,#posterName{color:#aaa;font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}
+#posterPreview{width:100%;max-height:230px;object-fit:contain;border-radius:8px;margin-bottom:12px;display:none;background:#080b12}
 #uploadProgress{width:100%;margin:12px 0;accent-color:#e50914}
 #rightsCheck{width:auto!important;margin:12px 8px 12px 0!important}
 #about{color:#ccc;line-height:1.7}
 footer{background:#111827;text-align:center;padding:25px;color:#aaa;margin-top:30px;line-height:1.8}
+button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:600px){
 header{justify-content:center;text-align:center}
 nav{width:100%}
@@ -121,9 +123,18 @@ placeholder="Movie Category" required>
 <input type="text" id="movieDescription"
 placeholder="Movie Description or Quality">
 
-<input type="url" id="movieImage"
-placeholder="Movie Poster Image URL (Optional)">
+<!-- POSTER UPLOAD -->
+<label class="file-label" for="posterFile">
+🖼️ CHOOSE POSTER FROM PHONE
+</label>
 
+<input type="file" id="posterFile" accept="image/*">
+
+<p id="posterName">No poster selected.</p>
+
+<img id="posterPreview" alt="Poster Preview">
+
+<!-- MOVIE UPLOAD -->
 <label class="file-label" for="movieFile">
 📁 CHOOSE MOVIE FROM YOUR PHONE
 </label>
@@ -196,7 +207,6 @@ const auth=getAuth(app);
 
 // SUPABASE CONFIG
 const SUPABASE_URL="https://qtrppyrdtqlyusidxzia.supabase.co";
-
 const SUPABASE_KEY="sb_publishable_cI6bNIgwVw-FUJ-NBF5xBA_cfCESAp6";
 
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -217,7 +227,12 @@ const addMessage=document.getElementById("addMessage");
 const logoutBtn=document.getElementById("logoutBtn");
 
 const movieFile=document.getElementById("movieFile");
+const posterFile=document.getElementById("posterFile");
+
 const fileName=document.getElementById("fileName");
+const posterName=document.getElementById("posterName");
+const posterPreview=document.getElementById("posterPreview");
+
 const uploadProgress=document.getElementById("uploadProgress");
 
 const videoPlayerSection=document.getElementById("videoPlayerSection");
@@ -226,6 +241,7 @@ const playingTitle=document.getElementById("playingTitle");
 const closePlayer=document.getElementById("closePlayer");
 
 let allMovies=[];
+let previewUrl=null;
 
 // FEATURED MOVIE
 const featuredMovie={
@@ -414,10 +430,8 @@ loginMessage.textContent="Birimo kugenzurwa...";
 
 try{
 
-// Firebase login
 await signInWithEmailAndPassword(auth,email,password);
 
-// Supabase login
 const {data,error}=await supabase.auth.signInWithPassword({
 email:email,
 password:password
@@ -438,8 +452,7 @@ console.error(error);
 await signOut(auth).catch(()=>{});
 await supabase.auth.signOut().catch(()=>{});
 
-loginMessage.textContent=
-"Login yanze: "+error.message;
+loginMessage.textContent="Login yanze: "+error.message;
 
 }finally{
 loginBtn.disabled=false;
@@ -460,6 +473,42 @@ return (slug||"kareem-movie")+"-"+Date.now();
 function makeFilename(name){
 const clean=name.replace(/[^a-zA-Z0-9._-]/g,"_");
 return clean.slice(-180);
+}
+
+// UPLOAD POSTER TO SUPABASE
+async function uploadPoster(file){
+
+if(!file){
+return "";
+}
+
+if(!file.type.startsWith("image/")){
+throw new Error("Hitamo ifoto ya poster.");
+}
+
+const extension=file.name.split(".").pop().toLowerCase();
+
+const filename=Date.now()+"-"+Math.random()
+.toString(36).slice(2)+"."+extension;
+
+const {data,error}=await supabase.storage
+.from("movie-posters")
+.upload(filename,file,{
+contentType:file.type,
+upsert:false
+});
+
+if(error)throw error;
+
+const {data:publicData}=supabase.storage
+.from("movie-posters")
+.getPublicUrl(data.path);
+
+if(!publicData.publicUrl){
+throw new Error("Poster public URL ntiyabonetse.");
+}
+
+return publicData.publicUrl;
 }
 
 // SUPABASE EDGE FUNCTION REQUEST
@@ -506,7 +555,6 @@ let uploadId=null;
 
 try{
 
-// START
 addMessage.textContent="1/3: Gutegura upload...";
 
 const start=await edgeRequest("start",{
@@ -526,7 +574,6 @@ throw new Error("Upload ID ntiyabonetse.");
 const parts=[];
 const totalParts=Math.ceil(file.size/CHUNK_SIZE);
 
-// UPLOAD PARTS
 for(let i=0;i<totalParts;i++){
 
 const startByte=i*CHUNK_SIZE;
@@ -561,7 +608,6 @@ uploadProgress.value=
 Math.round(((i+1)/totalParts)*90);
 }
 
-// COMPLETE
 addMessage.textContent="3/3: Kurangiza upload...";
 
 await edgeRequest("complete",{
@@ -599,7 +645,41 @@ throw error;
 }
 }
 
-// SHOW SELECTED FILE
+// SHOW SELECTED POSTER
+posterFile.addEventListener("change",()=>{
+
+const file=posterFile.files[0];
+
+if(previewUrl){
+URL.revokeObjectURL(previewUrl);
+previewUrl=null;
+}
+
+if(!file){
+posterName.textContent="No poster selected.";
+posterPreview.style.display="none";
+posterPreview.removeAttribute("src");
+return;
+}
+
+if(!file.type.startsWith("image/")){
+posterFile.value="";
+posterName.textContent="Hitamo ifoto gusa.";
+posterPreview.style.display="none";
+return;
+}
+
+posterName.textContent=
+"Selected poster: "+file.name+
+" ("+(file.size/1024/1024).toFixed(2)+" MB)";
+
+previewUrl=URL.createObjectURL(file);
+posterPreview.src=previewUrl;
+posterPreview.style.display="block";
+
+});
+
+// SHOW SELECTED MOVIE
 movieFile.addEventListener("change",()=>{
 const file=movieFile.files[0];
 
@@ -633,20 +713,21 @@ const category=document.getElementById("movieCategory").value.trim();
 const description=
 document.getElementById("movieDescription").value.trim()||"HD";
 
-const imageInput=
-document.getElementById("movieImage").value.trim();
-
-const imageUrl=imageInput?safeUrl(imageInput):"";
-
 const file=movieFile.files[0];
+const poster=posterFile.files[0];
 
 if(!title||!category||!file){
-addMessage.textContent="Shyiramo amakuru yose asabwa na film.";
+addMessage.textContent="Shyiramo amakuru asabwa na film.";
 return;
 }
 
 if(!file.name.toLowerCase().endsWith(".mp4")){
 addMessage.textContent="Koresha MP4 video kugira ngo upload ikore neza.";
+return;
+}
+
+if(poster&&!poster.type.startsWith("image/")){
+addMessage.textContent="Poster igomba kuba ifoto.";
 return;
 }
 
@@ -662,7 +743,16 @@ uploadProgress.value=0;
 
 try{
 
-// UPLOAD TO INTERNET ARCHIVE
+// UPLOAD POSTER
+let imageUrl="";
+
+if(poster){
+addMessage.textContent="1/4: Kohereza poster...";
+
+imageUrl=await uploadPoster(poster);
+}
+
+// UPLOAD MOVIE TO INTERNET ARCHIVE
 const uploaded=await uploadMovie(file,title);
 
 // SAVE MOVIE TO FIREBASE
@@ -681,10 +771,20 @@ createdAt:serverTimestamp()
 });
 
 addMessage.textContent=
-"SUCCESS! Film yoherejwe kandi ibitswe muri KareemMovies. 🎬";
+"SUCCESS! Film na poster byashyizwe kuri KareemMovies. 🎬";
 
 movieForm.reset();
+
 fileName.textContent="No movie selected.";
+posterName.textContent="No poster selected.";
+
+posterPreview.style.display="none";
+posterPreview.removeAttribute("src");
+
+if(previewUrl){
+URL.revokeObjectURL(previewUrl);
+previewUrl=null;
+}
 
 await loadMovies();
 
@@ -694,7 +794,7 @@ console.error(error);
 
 addMessage.textContent=
 "ERROR: "+error.message+
-". Niba film yaroherejwe ariko Firestore ikanga, genzura Internet Archive mbere yo kongera kuyohereza.";
+". Reba niba Supabase Storage policy na Edge Function bikora neza.";
 
 }finally{
 
@@ -708,6 +808,7 @@ addMovieBtn.textContent="⬆ UPLOAD MOVIE";
 logoutBtn.addEventListener("click",async()=>{
 
 try{
+
 await Promise.all([
 signOut(auth),
 supabase.auth.signOut()
