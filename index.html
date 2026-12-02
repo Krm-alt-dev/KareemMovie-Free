@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,873 +5,471 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
 <title>KareemMovies-Free | Watch Movies</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#080b12;color:white;font-family:Arial,sans-serif}
+body{background:#080b12;color:#fff;font-family:Arial,sans-serif}
 header{background:#111827;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{color:#ff3131;font-size:22px;font-weight:bold}
-nav a{color:white;text-decoration:none;margin:7px;font-size:14px}
-.hero{min-height:320px;padding:35px 15px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),url("https://res.cloudinary.com/iiz1z4uq/image/upload/v1795948065/IMG_7d997530-1d9e-44ce-b952-e5011d4de4fa.jpg") center/cover}
-.hero h1{font-size:32px;margin-bottom:15px}
-.hero span{color:#ff3131}
-.hero p{margin-bottom:20px}
+nav a{color:#fff;text-decoration:none;margin:7px;font-size:14px}
+.hero{min-height:300px;padding:35px 15px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),url("https://res.cloudinary.com/iiz1z4uq/image/upload/v1795948065/IMG_7d997530-1d9e-44ce-b952-e5011d4de4fa.jpg") center/cover}
+.hero h1{font-size:32px;margin-bottom:15px}.hero span{color:#ff3131}.hero p{margin-bottom:20px}
 .search{width:90%;max-width:450px;padding:14px;border:0;border-radius:8px;font-size:15px}
-section{padding:25px 18px}
-section h2{margin-bottom:20px;border-left:4px solid red;padding-left:10px}
+section{padding:25px 18px}section h2{margin-bottom:20px;border-left:4px solid red;padding-left:10px}
 .movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
 .movie{background:#151c29;border-radius:10px;overflow:hidden;padding-bottom:15px}
 .poster{height:220px;width:100%;background:#25121b;display:flex;justify-content:center;align-items:center;overflow:hidden;font-size:45px}
 .poster img{width:100%;height:100%;object-fit:cover}
-.movie h3{padding:12px 10px 5px;font-size:16px}
-.movie p{color:#aaa;padding:0 10px 10px;font-size:12px}
+.movie h3{padding:12px 10px 5px;font-size:16px}.movie p{color:#aaa;padding:0 10px 10px;font-size:12px}
 .translator{color:#ffb3b3!important}
 .movie-buttons{display:flex;gap:7px;padding:0 10px}
-.movie-buttons a,.movie-buttons button{flex:1;padding:10px 5px;border-radius:6px;text-decoration:none;color:white;font-weight:bold;text-align:center;font-size:11px;border:0;cursor:pointer}
-.watch-btn{background:#e50914}
-.download-btn{background:#16803c}
+.movie-buttons a,.movie-buttons button{flex:1;padding:10px 5px;border-radius:6px;text-decoration:none;color:#fff;font-weight:bold;text-align:center;font-size:11px;border:0;cursor:pointer}
+.watch-btn{background:#e50914}.download-btn{background:#16803c}
 .status{text-align:center;color:#bbb;padding:25px;grid-column:1/-1}
 #videoPlayerSection{display:none;background:#111827;margin:20px;padding:18px;border-radius:12px}
-#movieVideo{width:100%;max-height:500px;background:black;border-radius:8px}
-.close-player{margin-top:15px;padding:12px 20px;background:#e50914;color:white;border:0;border-radius:6px}
-#adminPanel,#adminDashboard{max-width:600px;margin:35px auto;padding:25px;background:#151c29;border-radius:12px}
+#movieVideo{width:100%;max-height:500px;background:#000;border-radius:8px}
+.close-player{margin-top:15px;padding:12px 20px;background:#e50914;color:#fff;border:0;border-radius:6px}
+#adminPanel,#adminDashboard{max-width:650px;margin:35px auto;padding:25px;background:#151c29;border-radius:12px}
 #adminPanel h2,#adminDashboard h2{margin-bottom:20px;color:#ff3131}
-#adminPanel input,#adminDashboard input,#adminDashboard select,#adminDashboard textarea{width:100%;padding:14px;margin-bottom:12px;border:0;border-radius:7px;font-size:15px;background:white;color:#111}
-#adminPanel button,#adminDashboard button{width:100%;padding:14px;background:#e50914;border:0;border-radius:7px;color:white;font-weight:bold;margin-bottom:10px;cursor:pointer}
-#adminDashboard{display:none}
-#logoutBtn{background:#555!important}
+#adminPanel input,#adminDashboard input,#adminDashboard select,#adminDashboard textarea{width:100%;padding:14px;margin-bottom:12px;border:0;border-radius:7px;font-size:15px;background:#fff;color:#111}
+#adminPanel button,#adminDashboard button{width:100%;padding:14px;background:#e50914;border:0;border-radius:7px;color:#fff;font-weight:bold;margin-bottom:10px;cursor:pointer}
+#adminDashboard{display:none}#logoutBtn{background:#555!important}
 #loginMessage,#addMessage{margin-top:12px;color:#ddd;overflow-wrap:anywhere;line-height:1.6}
 .file-label{display:block;background:#253349;padding:15px;border-radius:8px;margin-bottom:12px;text-align:center;cursor:pointer}
 #movieFile,#posterFile,#seriesPosterFile,#episodeFile{display:none}
 .file-name{color:#aaa;font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}
 .preview{width:100%;max-height:230px;object-fit:contain;border-radius:8px;margin-bottom:12px;display:none;background:#080b12}
 #uploadProgress{width:100%;margin:12px 0;accent-color:#e50914}
-#rightsCheck{width:auto!important;margin:12px 8px 12px 0!important}
+.rights{display:block;line-height:1.5;margin:10px 0}.rights input{width:auto!important;margin-right:7px}
 #about{color:#ccc;line-height:1.7}
 footer{background:#111827;text-align:center;padding:25px;color:#aaa;margin-top:30px;line-height:1.8}
 button:disabled{opacity:.6;cursor:not-allowed}
 .admin-box{border:1px solid #344155;border-radius:10px;padding:16px;margin:20px 0}
 .admin-box h3{color:#ff5555;margin-bottom:15px}
 .small-note{color:#aaa;font-size:12px;line-height:1.5;margin:8px 0 14px}
-@media(max-width:600px){
-header{justify-content:center;text-align:center}
-nav{width:100%}
-.hero h1{font-size:27px}
-#movieVideo{max-height:300px}
-}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{width:100%}.hero h1{font-size:27px}#movieVideo{max-height:300px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">🎬 KAREEM MOVIES</div>
-<nav>
-<a href="#">Home</a>
-<a href="#movies">Movies</a>
-<a href="#series">Series</a>
-<a href="#about">About</a>
-<a href="#adminPanel">Admin</a>
-</nav>
+ <div class="logo">🎬 KAREEM MOVIES</div>
+ <nav><a href="#">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#about">About</a><a href="#adminPanel">Admin</a></nav>
 </header>
 
 <div class="hero">
-<h1>Welcome to <span>KareemMovies</span></h1>
-<p>Your entertainment starts here!</p>
-<input class="search" id="search" type="search" placeholder="Search movie, series or translator...">
+ <h1>Welcome to <span>KareemMovies</span></h1>
+ <p>Your entertainment starts here!</p>
+ <input class="search" id="search" type="search" placeholder="Search movie, series or translator...">
 </div>
 
 <section id="videoPlayerSection">
-<h2 id="playingTitle">Now Playing</h2>
-<video id="movieVideo" controls playsinline preload="metadata"></video>
-<button class="close-player" id="closePlayer">✖ CLOSE PLAYER</button>
+ <h2 id="playingTitle">Now Playing</h2>
+ <video id="movieVideo" controls playsinline preload="metadata"></video>
+ <button class="close-player" id="closePlayer">✖ CLOSE PLAYER</button>
 </section>
 
-<section id="movies">
-<h2>Latest Movies</h2>
-<div class="movies" id="movieList">
-<p class="status">Loading movies...</p>
-</div>
-</section>
-
-<section id="series">
-<h2>Latest Series</h2>
-<div class="movies" id="seriesList">
-<p class="status">Loading series...</p>
-</div>
-</section>
-
-<section id="about">
-<h2>About Us</h2>
-<p>KareemMovies is your entertainment platform. Discover movies, series and exciting stories. Enjoy watching your favorite content!</p>
-</section>
+<section id="movies"><h2>Latest Movies</h2><div class="movies" id="movieList"><p class="status">Loading movies...</p></div></section>
+<section id="series"><h2>Latest Series</h2><div class="movies" id="seriesList"><p class="status">Loading series...</p></div></section>
+<section id="about"><h2>About Us</h2><p>KareemMovies is your entertainment platform. Discover movies, series and exciting stories. Enjoy watching your favorite content!</p></section>
 
 <section id="adminPanel">
-<h2>🔐 Admin Login</h2>
-<input type="email" id="adminEmail" placeholder="Admin Email">
-<input type="password" id="adminPassword" placeholder="Password">
-<button id="loginBtn">LOGIN</button>
-<p id="loginMessage"></p>
+ <h2>🔐 Admin Login</h2>
+ <input type="email" id="adminEmail" placeholder="Admin Email" autocomplete="username">
+ <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password">
+ <button id="loginBtn">LOGIN</button><p id="loginMessage"></p>
 </section>
 
 <section id="adminDashboard">
-<h2>🎬 Admin Dashboard</h2>
-<p style="margin-bottom:20px;color:#aaa">Welcome Admin! Manage Movies and Series from your phone.</p>
+ <h2>🎬 Admin Dashboard</h2>
+ <p style="margin-bottom:20px;color:#aaa">Welcome Admin! Manage Movies and Series from your phone.</p>
 
-<div class="admin-box">
-<h3>🎥 UPLOAD MOVIE</h3>
-<form id="movieForm">
-<input type="text" id="movieTitle" placeholder="Movie Title" required>
-<input type="text" id="movieCategory" placeholder="Movie Category" required>
-<textarea id="movieDescription" placeholder="Movie Description or Quality"></textarea>
-<input type="text" id="translatorName" placeholder="Translator Name" required>
+ <div class="admin-box">
+  <h3>🎥 UPLOAD MOVIE</h3>
+  <form id="movieForm">
+   <input type="text" id="movieTitle" placeholder="Movie Title" required>
+   <textarea id="movieDescription" placeholder="Movie Description or Quality"></textarea>
+   <input type="text" id="translatorName" placeholder="Translator Name" required>
+   <label class="file-label" for="posterFile">🖼️ CHOOSE MOVIE POSTER</label>
+   <input type="file" id="posterFile" accept="image/*">
+   <p class="file-name" id="posterName">No poster selected.</p><img id="posterPreview" class="preview" alt="Poster Preview">
+   <label class="file-label" for="movieFile">📁 CHOOSE MOVIE FROM PHONE</label>
+   <input type="file" id="movieFile" accept="video/mp4,.mp4" required>
+   <p class="file-name" id="fileName">No movie selected.</p>
+   <label class="rights"><input type="checkbox" id="rightsCheck" required>I have the rights or permission to upload and share this movie.</label>
+   <p class="small-note">Choose MP4 video. Uploading a large file needs a stable internet connection.</p>
+   <button type="submit" id="addMovieBtn">⬆ UPLOAD MOVIE</button>
+  </form>
+ </div>
 
-<label class="file-label" for="posterFile">🖼️ CHOOSE MOVIE POSTER</label>
-<input type="file" id="posterFile" accept="image/*">
-<p class="file-name" id="posterName">No poster selected.</p>
-<img id="posterPreview" class="preview" alt="Poster Preview">
+ <div class="admin-box">
+  <h3>📺 CREATE SERIES</h3>
+  <form id="seriesForm">
+   <input type="text" id="seriesTitle" placeholder="Series Title" required>
+   <textarea id="seriesDescription" placeholder="Series Description"></textarea>
+   <input type="text" id="seriesTranslator" placeholder="Translator Name" required>
+   <label class="file-label" for="seriesPosterFile">🖼️ CHOOSE SERIES POSTER</label>
+   <input type="file" id="seriesPosterFile" accept="image/*">
+   <p class="file-name" id="seriesPosterName">No poster selected.</p><img id="seriesPosterPreview" class="preview" alt="Series Poster Preview">
+   <label class="rights"><input type="checkbox" id="seriesRights" required>I have permission to share this series.</label>
+   <button type="submit" id="createSeriesBtn">➕ CREATE SERIES</button>
+  </form>
+ </div>
 
-<label class="file-label" for="movieFile">📁 CHOOSE MOVIE FROM PHONE</label>
-<input type="file" id="movieFile" accept="video/mp4,.mp4" required>
-<p class="file-name" id="fileName">No movie selected.</p>
+ <div class="admin-box">
+  <h3>📚 ADD SEASON</h3>
+  <form id="seasonForm">
+   <select id="seasonSeries" required><option value="">Choose Series</option></select>
+   <input type="number" id="seasonNumber" min="1" step="1" placeholder="Season Number (e.g. 1)" required>
+   <input type="text" id="seasonTitle" placeholder="Season Name (optional)">
+   <button type="submit" id="addSeasonBtn">➕ ADD SEASON</button>
+  </form>
+ </div>
 
-<label><input type="checkbox" id="rightsCheck" required> I have the rights or permission to upload and share this movie.</label>
-<p class="small-note">Upload MP4 videos. A stable internet connection is recommended.</p>
-<button type="submit" id="addMovieBtn">⬆ UPLOAD MOVIE</button>
-</form>
-</div>
+ <div class="admin-box">
+  <h3>🎞️ ADD EPISODE</h3>
+  <form id="episodeForm">
+   <select id="episodeSeries" required><option value="">Choose Series</option></select>
+   <select id="episodeSeason" required><option value="">Choose Season</option></select>
+   <input type="text" id="episodeTitle" placeholder="Episode Title" required>
+   <input type="number" id="episodeNumber" min="1" step="1" placeholder="Episode Number" required>
+   <input type="text" id="episodeTranslator" placeholder="Translator Name (optional)">
+   <label class="file-label" for="episodeFile">📁 CHOOSE EPISODE VIDEO FROM PHONE</label>
+   <input type="file" id="episodeFile" accept="video/mp4,.mp4" required>
+   <p class="file-name" id="episodeFileName">No episode selected.</p>
+   <label class="rights"><input type="checkbox" id="episodeRights" required>I have permission to share this episode.</label>
+   <button type="submit" id="addEpisodeBtn">⬆ UPLOAD EPISODE</button>
+  </form>
+ </div>
 
-<div class="admin-box">
-<h3>📺 CREATE SERIES</h3>
-<form id="seriesForm">
-<input type="text" id="seriesTitle" placeholder="Series Title" required>
-<textarea id="seriesDescription" placeholder="Series Description"></textarea>
-<input type="text" id="seriesTranslator" placeholder="Translator Name" required>
-
-<label class="file-label" for="seriesPosterFile">🖼️ CHOOSE SERIES POSTER</label>
-<input type="file" id="seriesPosterFile" accept="image/*">
-<p class="file-name" id="seriesPosterName">No poster selected.</p>
-<img id="seriesPosterPreview" class="preview" alt="Series Poster Preview">
-
-<label><input type="checkbox" id="seriesRights" required> I have permission to share this series.</label>
-<button type="submit" id="createSeriesBtn">➕ CREATE SERIES</button>
-</form>
-</div>
-
-<div class="admin-box">
-<h3>📚 ADD SEASON</h3>
-<form id="seasonForm">
-<select id="seasonSeries" required>
-<option value="">Choose Series</option>
-</select>
-<input type="number" id="seasonNumber" min="1" placeholder="Season Number (e.g. 1)" required>
-<input type="text" id="seasonTitle" placeholder="Season Name (optional)">
-<button type="submit" id="addSeasonBtn">➕ ADD SEASON</button>
-</form>
-</div>
-
-<div class="admin-box">
-<h3>🎞️ ADD EPISODE</h3>
-<form id="episodeForm">
-<select id="episodeSeries" required>
-<option value="">Choose Series</option>
-</select>
-<select id="episodeSeason" required>
-<option value="">Choose Season</option>
-</select>
-<input type="text" id="episodeTitle" placeholder="Episode Title" required>
-<input type="number" id="episodeNumber" min="1" placeholder="Episode Number" required>
-<input type="text" id="episodeTranslator" placeholder="Translator Name (optional)">
-
-<label class="file-label" for="episodeFile">📁 CHOOSE EPISODE VIDEO FROM PHONE</label>
-<input type="file" id="episodeFile" accept="video/mp4,.mp4" required>
-<p class="file-name" id="episodeFileName">No episode selected.</p>
-
-<label><input type="checkbox" id="episodeRights" required> I have permission to share this episode.</label>
-<button type="submit" id="addEpisodeBtn">⬆ UPLOAD EPISODE</button>
-</form>
-</div>
-
-<progress id="uploadProgress" value="0" max="100" style="display:none"></progress>
-<p id="addMessage"></p>
-<br>
-<button id="logoutBtn">LOGOUT</button>
+ <progress id="uploadProgress" value="0" max="100" style="display:none;width:100%"></progress>
+ <p id="addMessage"></p><br><button id="logoutBtn">LOGOUT</button>
 </section>
 
-<footer>
-<p>© 2026 KareemMovies-Free</p>
-<p>Created with ❤️ by Kareem</p>
-</footer>
+<footer><p>© 2026 KareemMovies-Free</p><p>Created with ❤️ by Kareem</p></footer>
 
 <script type="module">
-
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-import {
-getFirestore,collection,getDocs,addDoc,serverTimestamp,query,where
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-import {
-getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
+import {getFirestore,collection,getDocs,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 
 const firebaseConfig={
-apiKey:"AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
-authDomain:"kareemmovies-304b.firebaseapp.com",
-projectId:"kareemmovies-304b",
-storageBucket:"kareemmovies-304b.firebasestorage.app",
-messagingSenderId:"786503354959",
-appId:"1:786503354959:web:0435064bce805b59d6383a"
+ apiKey:"AIzaSyCXR1iB-4w3D107ATPstRQ5kfp",
+ authDomain:"kareemmovies-304b.firebaseapp.com",
+ projectId:"kareemmovies-304b",
+ storageBucket:"kareemmovies-304b.firebasestorage.app",
+ messagingSenderId:"1041527780000",
+ appId:"1:1041527780000:web:9a9e9c8e0a0a0a0a"
 };
+
+const SUPABASE_URL="https://qtrppyrdtqlyusidxzia.supabase.co";
+const SUPABASE_KEY="sb_publishable_cI6bNIgwVw-FUJ-NBF5xBA_cfCESAp6";
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 const auth=getAuth(app);
-
-const SUPABASE_URL="https://qtrppyrdtqlyusidxzia.supabase.co";
-const SUPABASE_KEY="sb_publishable_cI6bNIgwVw-FUJ-NBF5xBA_cfCESAp6";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const $=id=>document.getElementById(id);
 
-let allMovies=[];
-let allSeries=[];
-let allSeasons=[];
-let allEpisodes=[];
-let previewUrls=[];
-
-const featuredMovie={
-id:"way-of-the-warrior-kid_202611",
-title:"WAY OF THE WARRIOR KID",
-category:"Drama",
-description:"MP4",
-imageUrl:"https://res.cloudinary.com/iiz1z4uq/image/upload/v1795948065/IMG_7d997530-1d9e-44ce-b952-e5011d4de4fa.jpg",
-videoUrl:"https://archive.org/download/way-of-the-warrior-kid_202611/Way%20Of%20The%20Warrior%20Kid.mp4",
-downloadUrl:"https://archive.org/download/way-of-the-warrior-kid_202611/Way%20Of%20The%20Warrior%20Kid.mp4"
-};
-
-function safeUrl(url){
-try{
-const u=new URL(url);
-return ["https:","http:"].includes(u.protocol)?u.href:"";
-}catch(e){return "";}
+function showMessage(message){$("addMessage").textContent=message}
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 
-function showMessage(message){
-$("addMessage").textContent=message;
+function openPlayer(url,title){
+ if(!url)return alert("Video link ntibonetse.");
+ $("playingTitle").textContent=title;
+ $("movieVideo").src=url;
+ $("videoPlayerSection").style.display="block";
+ $("videoPlayerSection").scrollIntoView({behavior:"smooth"});
+ $("movieVideo").play().catch(()=>{});
 }
-
-function playVideo(title,url){
-url=safeUrl(url);
-if(!url){alert("Video link ntabwo ari yo.");return;}
-$("movieVideo").pause();
-$("movieVideo").src=url;
-$("movieVideo").load();
-$("playingTitle").textContent="▶ "+title;
-$("videoPlayerSection").style.display="block";
-$("videoPlayerSection").scrollIntoView({behavior:"smooth"});
-$("movieVideo").play().catch(()=>alert("Kanda kuri Play kugira ngo utangire kureba."));
-}
-
 $("closePlayer").addEventListener("click",()=>{
-$("movieVideo").pause();
-$("movieVideo").removeAttribute("src");
-$("movieVideo").load();
-$("videoPlayerSection").style.display="none";
+ $("movieVideo").pause();
+ $("movieVideo").removeAttribute("src");
+ $("movieVideo").load();
+ $("videoPlayerSection").style.display="none";
 });
 
-function makeCard(title,description,imageUrl,translator,watchUrl,downloadUrl){
-const card=document.createElement("div");
-card.className="movie";
-
-const poster=document.createElement("div");
-poster.className="poster";
-const image=safeUrl(imageUrl);
-
-if(image){
-const img=document.createElement("img");
-img.src=image;
-img.alt=title;
-img.loading="lazy";
-img.onerror=()=>{img.remove();poster.textContent="🎬";};
-poster.appendChild(img);
-}else{poster.textContent="🎬";}
-
-const heading=document.createElement("h3");
-heading.textContent=title||"Untitled";
-
-const info=document.createElement("p");
-info.textContent=description||"";
-
-card.append(poster,heading,info);
-
-if(translator){
-const t=document.createElement("p");
-t.className="translator";
-t.textContent="Translated by: "+translator;
-card.appendChild(t);
-}
-
-const buttons=document.createElement("div");
-buttons.className="movie-buttons";
-
-const watch=document.createElement("button");
-watch.className="watch-btn";
-watch.textContent="▶ WATCH";
-watch.onclick=()=>playVideo(title,watchUrl);
-buttons.appendChild(watch);
-
-const download=safeUrl(downloadUrl||watchUrl);
-if(download){
-const a=document.createElement("a");
-a.className="download-btn";
-a.textContent="⬇ DOWNLOAD";
-a.href=download;
-a.target="_blank";
-a.rel="noopener noreferrer";
-buttons.appendChild(a);
-}
-card.appendChild(buttons);
-return card;
-}
-
-function displayMovies(){
-const list=$("movieList");
-list.innerHTML="";
-if(!allMovies.length){
-list.innerHTML='<p class="status">No movies found.</p>';
-return;
-}
-allMovies.forEach(m=>{
-list.appendChild(makeCard(
-m.title,
-(m.category||"Movie")+" | "+(m.description||"HD"),
-m.imageUrl,
-m.translatorName,
-m.videoUrl||m.watchUrl,
-m.downloadUrl||m.videoUrl
-));
-});
-}
-
-function displaySeries(){
-const list=$("seriesList");
-list.innerHTML="";
-if(!allSeries.length){
-list.innerHTML='<p class="status">No series found.</p>';
-return;
-}
-
-allSeries.forEach(s=>{
-const card=document.createElement("div");
-card.className="movie";
-
-const poster=document.createElement("div");
-poster.className="poster";
-const imgUrl=safeUrl(s.imageUrl);
-if(imgUrl){
-const img=document.createElement("img");
-img.src=imgUrl;
-img.alt=s.title||"Series";
-img.onerror=()=>{img.remove();poster.textContent="📺";};
-poster.appendChild(img);
-}else{poster.textContent="📺";}
-
-const heading=document.createElement("h3");
-heading.textContent=s.title||"Untitled Series";
-const info=document.createElement("p");
-info.textContent=s.description||"Series";
-const translator=document.createElement("p");
-translator.className="translator";
-translator.textContent="Translated by: "+(s.translatorName||"");
-
-const seasonBox=document.createElement("div");
-seasonBox.style.padding="0 10px 10px";
-const seasons=allSeasons.filter(x=>x.seriesId===s.id);
-
-if(!seasons.length){
-seasonBox.textContent="No seasons yet.";
-seasonBox.style.color="#aaa";
-}else{
-seasons.forEach(season=>{
-const label=document.createElement("p");
-label.style.color="#ffb3b3";
-label.style.padding="8px 0";
-label.textContent="Season "+season.seasonNumber+
-(season.title?" - "+season.title:"");
-
-const episodes=allEpisodes.filter(e=>e.seasonId===season.id);
-seasonBox.appendChild(label);
-
-episodes.forEach(ep=>{
-const row=document.createElement("div");
-row.style.padding="7px 0";
-row.style.borderTop="1px solid #344155";
-
-const name=document.createElement("p");
-name.textContent="Episode "+ep.episodeNumber+": "+ep.title;
-name.style.padding="0 0 7px";
-row.appendChild(name);
-
-const buttons=document.createElement("div");
-buttons.className="movie-buttons";
-
-const watch=document.createElement("button");
-watch.className="watch-btn";
-watch.textContent="▶ WATCH";
-watch.onclick=()=>playVideo(ep.title,ep.videoUrl);
-buttons.appendChild(watch);
-
-const a=document.createElement("a");
-a.className="download-btn";
-a.textContent="⬇ DOWNLOAD";
-a.href=safeUrl(ep.downloadUrl||ep.videoUrl)||"#";
-a.target="_blank";
-a.rel="noopener noreferrer";
-buttons.appendChild(a);
-
-row.appendChild(buttons);
-seasonBox.appendChild(row);
-});
-});
-}
-
-card.append(poster,heading,info,translator,seasonBox);
-list.appendChild(card);
-});
+function createCard(item,type="movie"){
+ const title=escapeHTML(item.title||"Untitled");
+ const description=escapeHTML(item.description||"");
+ const translator=escapeHTML(item.translatorName||"");
+ const image=item.imageUrl?`<img src="${escapeHTML(item.imageUrl)}" alt="${title}">`:"🎬";
+ const watch=item.videoUrl||"";
+ const download=item.downloadUrl||item.videoUrl||"";
+ return `<article class="movie">
+  <div class="poster">${image}</div>
+  <h3>${title}</h3>
+  <p>${description}</p>
+  ${translator?`<p class="translator">Translated by: ${translator}</p>`:""}
+  <div class="movie-buttons">
+   <button class="watch-btn" data-watch="${escapeHTML(watch)}" data-title="${title}">▶ WATCH</button>
+   ${download?`<a class="download-btn" href="${escapeHTML(download)}" download>⬇ DOWNLOAD</a>`:""}
+  </div>
+ </article>`;
 }
 
 async function loadMovies(){
-try{
-const snap=await getDocs(collection(db,"movies"));
-const saved=snap.docs.map(d=>({id:d.id,...d.data()}));
-allMovies=[featuredMovie,...saved.filter(m=>m.id!==featuredMovie.id)];
-displayMovies();
-}catch(e){
-console.error(e);
-allMovies=[featuredMovie];
-displayMovies();
+ try{
+  const snapshot=await getDocs(collection(db,"movies"));
+  const list=$("movieList");
+  if(snapshot.empty){list.innerHTML='<p class="status">No movies yet.</p>';return}
+  list.innerHTML=snapshot.docs.map(doc=>createCard(doc.data())).join("");
+ }catch(error){
+  console.error(error);
+  $("movieList").innerHTML='<p class="status">Unable to load movies.</p>';
+ }
 }
-}
+
+let seriesCache=[];
+let seasonsCache=[];
+let episodesCache=[];
 
 async function loadSeriesData(){
-try{
-const [s,se,ep]=await Promise.all([
-getDocs(collection(db,"series")),
-getDocs(collection(db,"seasons")),
-getDocs(collection(db,"episodes"))
-]);
-allSeries=s.docs.map(d=>({id:d.id,...d.data()}));
-allSeasons=se.docs.map(d=>({id:d.id,...d.data()}));
-allEpisodes=ep.docs.map(d=>({id:d.id,...d.data()}));
-displaySeries();
-populateSeriesSelects();
-}catch(e){
-console.error(e);
-$("seriesList").innerHTML='<p class="status">Unable to load series.</p>';
-}
+ try{
+  const [seriesSnap,seasonsSnap,episodesSnap]=await Promise.all([
+   getDocs(collection(db,"series")),
+   getDocs(collection(db,"seasons")),
+   getDocs(collection(db,"episodes"))
+  ]);
+  seriesCache=seriesSnap.docs.map(d=>({id:d.id,...d.data()}));
+  seasonsCache=seasonsSnap.docs.map(d=>({id:d.id,...d.data()}));
+  episodesCache=episodesSnap.docs.map(d=>({id:d.id,...d.data()}));
+  renderSeries();
+  fillSeriesSelects();
+ }catch(error){
+  console.error(error);
+  $("seriesList").innerHTML='<p class="status">Unable to load series.</p>';
+ }
 }
 
-function populateSeriesSelects(){
-["seasonSeries","episodeSeries"].forEach(id=>{
-const select=$(id);
-select.innerHTML='<option value="">Choose Series</option>';
-allSeries.forEach(s=>{
-const option=document.createElement("option");
-option.value=s.id;
-option.textContent=s.title;
-select.appendChild(option);
+function renderSeries(){
+ const list=$("seriesList");
+ if(!seriesCache.length){list.innerHTML='<p class="status">No series yet.</p>';return}
+ list.innerHTML=seriesCache.map(series=>{
+  const title=escapeHTML(series.title||"Untitled");
+  const translator=escapeHTML(series.translatorName||"");
+  const image=series.imageUrl?`<img src="${escapeHTML(series.imageUrl)}" alt="${title}">`:"📺";
+  const seasons=seasonsCache.filter(s=>s.seriesId===series.id);
+  let seasonHTML="";
+  seasons.forEach(season=>{
+   const eps=episodesCache.filter(ep=>ep.seasonId===season.id);
+   seasonHTML+=`<div style="padding:10px">
+    <h4>${escapeHTML(season.title||"Season "+season.seasonNumber)}</h4>
+    ${eps.map(ep=>{
+     const epTitle=escapeHTML(ep.title||"Episode");
+     const epUrl=escapeHTML(ep.videoUrl||"");
+     const epDownload=escapeHTML(ep.downloadUrl||ep.videoUrl||"");
+     return `<div style="background:#202b3c;padding:10px;margin:8px 0;border-radius:7px">
+      <p>${epTitle} — Episode ${Number(ep.episodeNumber)||""}</p>
+      ${ep.translatorName?`<p class="translator">Translated by: ${escapeHTML(ep.translatorName)}</p>`:""}
+      <div class="movie-buttons" style="padding:8px 0 0">
+       <button class="watch-btn" data-watch="${epUrl}" data-title="${epTitle}">▶ WATCH</button>
+       ${epDownload?`<a class="download-btn" href="${epDownload}" download>⬇ DOWNLOAD</a>`:""}
+      </div>
+     </div>`;
+    }).join("")}
+   </div>`;
+  });
+  return `<article class="movie">
+   <div class="poster">${image}</div>
+   <h3>${title}</h3>
+   <p>${escapeHTML(series.description||"")}</p>
+   ${translator?`<p class="translator">Translated by: ${translator}</p>`:""}
+   ${seasonHTML||'<p style="padding:10px">No episodes yet.</p>'}
+  </article>`;
+ }).join("");
+}
+
+function fillSeriesSelects(){
+ const options='<option value="">Choose Series</option>'+seriesCache.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.title)}</option>`).join("");
+ $("seasonSeries").innerHTML=options;
+ $("episodeSeries").innerHTML=options;
+ $("episodeSeason").innerHTML='<option value="">Choose Season</option>';
+}
+
+function fillSeasonSelect(seriesId){
+ const seasons=seasonsCache.filter(s=>s.seriesId===seriesId);
+ $("episodeSeason").innerHTML='<option value="">Choose Season</option>'+seasons.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.title||"Season "+s.seasonNumber)}</option>`).join("");
+}
+
+$("episodeSeries").addEventListener("change",e=>fillSeasonSelect(e.target.value));
+
+document.addEventListener("click",e=>{
+ const button=e.target.closest("[data-watch]");
+ if(button)openPlayer(button.dataset.watch,button.dataset.title);
 });
-});
-populateSeasonSelect();
-}
 
-function populateSeasonSelect(){
-const seriesId=$("episodeSeries").value;
-const select=$("episodeSeason");
-select.innerHTML='<option value="">Choose Season</option>';
-allSeasons.filter(s=>s.seriesId===seriesId).forEach(s=>{
-const option=document.createElement("option");
-option.value=s.id;
-option.textContent="Season "+s.seasonNumber+(s.title?" - "+s.title:"");
-select.appendChild(option);
-});
-}
-
-$("episodeSeries").addEventListener("change",populateSeasonSelect);
-
-$("search").addEventListener("input",function(){
-const value=this.value.toLowerCase().trim();
-
-const filteredMovies=allMovies.filter(m=>
-[m.title,m.category,m.description,m.translatorName]
-.some(v=>(v||"").toLowerCase().includes(value))
-);
-
-const filteredSeries=allSeries.filter(s=>
-[s.title,s.description,s.translatorName]
-.some(v=>(v||"").toLowerCase().includes(value))
-);
-
-const oldMovies=allMovies;
-const oldSeries=allSeries;
-allMovies=filteredMovies;
-allSeries=filteredSeries;
-displayMovies();
-displaySeries();
-allMovies=oldMovies;
-allSeries=oldSeries;
+$("search").addEventListener("input",()=>{
+ const term=$("search").value.toLowerCase();
+ document.querySelectorAll(".movie").forEach(card=>{
+  card.style.display=card.textContent.toLowerCase().includes(term)?"":"none";
+ });
 });
 
 onAuthStateChanged(auth,user=>{
-$("adminPanel").style.display=user?"none":"block";
-$("adminDashboard").style.display=user?"block":"none";
+ $("adminPanel").style.display=user?"none":"block";
+ $("adminDashboard").style.display=user?"block":"none";
+ if(user){loadSeriesData()}
 });
 
 $("loginBtn").addEventListener("click",async()=>{
-const email=$("adminEmail").value.trim();
-const password=$("adminPassword").value;
-
-if(!email||!password){
-$("loginMessage").textContent="Shyiramo email na password.";
-return;
-}
-
-$("loginBtn").disabled=true;
-$("loginMessage").textContent="Birimo kugenzurwa...";
-
-try{
-await signInWithEmailAndPassword(auth,email,password);
-const {data,error}=await supabase.auth.signInWithPassword({email,password});
-if(error)throw error;
-if(!data.session)throw new Error("Supabase session ntiyabonetse.");
-$("loginMessage").textContent="Login successful!";
-}catch(e){
-console.error(e);
-await signOut(auth).catch(()=>{});
-await supabase.auth.signOut().catch(()=>{});
-$("loginMessage").textContent="Login yanze: "+e.message;
-}finally{
-$("loginBtn").disabled=false;
-}
+ const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
+ if(!email||!password){$("loginMessage").textContent="Shyiramo email na password.";return}
+ $("loginBtn").disabled=true;$("loginMessage").textContent="Birimo kugenzurwa...";
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  if(error)throw new Error("Firebase yemeye login ariko Supabase login yanze: "+error.message);
+  $("loginMessage").textContent="Login successful!";
+ }catch(e){console.error(e);await signOut(auth).catch(()=>{});await supabase.auth.signOut().catch(()=>{});$("loginMessage").textContent="Login yanze: "+e.message}
+ finally{$("loginBtn").disabled=false}
 });
 
 function makeIdentifier(title){
-const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,45);
-return (slug||"kareem-movie")+"-"+Date.now();
+ const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,45);
+ return (slug||"kareem-video")+"-"+Date.now();
 }
-
-function makeFilename(name){
-return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-180);
-}
-
+function makeFilename(name){return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-180)}
 async function uploadPoster(file){
-if(!file)return "";
-if(!file.type.startsWith("image/"))throw new Error("Hitamo ifoto ya poster.");
-
-const ext=file.name.split(".").pop().toLowerCase();
-const filename=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
-
-const {data,error}=await supabase.storage.from("movie-posters").upload(filename,file,{
-contentType:file.type,upsert:false
-});
-if(error)throw error;
-
-const {data:publicData}=supabase.storage.from("movie-posters").getPublicUrl(data.path);
-if(!publicData.publicUrl)throw new Error("Poster URL ntiyabonetse.");
-return publicData.publicUrl;
+ if(!file)return "";
+ if(!file.type.startsWith("image/"))throw new Error("Hitamo ifoto ya poster.");
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+ const filename=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+ const {data,error}=await supabase.storage.from("movie-posters").upload(filename,file,{contentType:file.type,upsert:false});
+ if(error)throw error;
+ const {data:pub}=supabase.storage.from("movie-posters").getPublicUrl(data.path);
+ if(!pub.publicUrl)throw new Error("Poster URL ntiyabonetse.");
+ return pub.publicUrl;
 }
 
 async function edgeRequest(action,options={}){
-const {data,error}=await supabase.auth.getSession();
-if(error||!data.session)throw new Error("Supabase Admin login ntiyabonetse.");
-
-const url=SUPABASE_URL+"/functions/v1/kareemupload?action="+action+(options.query||"");
-const response=await fetch(url,{
-method:"POST",
-headers:{
-"Authorization":"Bearer "+data.session.access_token,
-"apikey":SUPABASE_KEY,
-...(options.json?{"Content-Type":"application/json"}:{})
-},
-body:options.json?JSON.stringify(options.json):options.body
-});
-
-const result=await response.json().catch(()=>({}));
-if(!response.ok||result.success===false)throw new Error(result.error||"Upload request failed.");
-return result;
+ const {data,error}=await supabase.auth.getSession();
+ if(error||!data.session)throw new Error("Supabase Admin login ntiyabonetse.");
+ const url=SUPABASE_URL+"/functions/v1/kareemupload?action="+action+(options.query||"");
+ const response=await fetch(url,{
+  method:"POST",
+  headers:{"Authorization":"Bearer "+data.session.access_token,"apikey":SUPABASE_KEY,...(options.json?{"Content-Type":"application/json"}:{})},
+  body:options.json?JSON.stringify(options.json):options.body
+ });
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||result.success===false)throw new Error(result.error||"Upload request failed.");
+ return result;
 }
 
 async function uploadVideo(file,title){
-const CHUNK_SIZE=10*1024*1024;
-const identifier=makeIdentifier(title);
-const filename=makeFilename(file.name);
-let uploadId=null;
-
-try{
-showMessage("1/3: Gutegura upload...");
-const start=await edgeRequest("start",{json:{identifier,filename,title}});
-uploadId=start.uploadId;
-if(!uploadId)throw new Error("Upload ID ntiyabonetse.");
-
-const parts=[];
-const totalParts=Math.ceil(file.size/CHUNK_SIZE);
-
-for(let i=0;i<totalParts;i++){
-const chunk=file.slice(i*CHUNK_SIZE,Math.min((i+1)*CHUNK_SIZE,file.size));
-const queryString="&identifier="+encodeURIComponent(identifier)+
-"&filename="+encodeURIComponent(filename)+
-"&uploadId="+encodeURIComponent(uploadId)+
-"&partNumber="+(i+1);
-
-showMessage("Uploading video part "+(i+1)+" of "+totalParts+"...");
-const result=await edgeRequest("part",{query:queryString,body:chunk});
-if(!result.ETag)throw new Error("Upload part "+(i+1)+" failed.");
-
-parts.push({PartNumber:i+1,ETag:result.ETag});
-$("uploadProgress").value=Math.round(((i+1)/totalParts)*90);
+ const CHUNK_SIZE=10*1024*1024,identifier=makeIdentifier(title),filename=makeFilename(file.name);
+ let uploadId=null;
+ try{
+  showMessage("1/3: Gutegura upload...");
+  const start=await edgeRequest("start",{json:{identifier,filename,title}});
+  uploadId=start.uploadId;if(!uploadId)throw new Error("Upload ID ntiyabonetse.");
+  const parts=[],total=Math.ceil(file.size/CHUNK_SIZE);
+  for(let i=0;i<total;i++){
+   const chunk=file.slice(i*CHUNK_SIZE,Math.min((i+1)*CHUNK_SIZE,file.size));
+   const query="&identifier="+encodeURIComponent(identifier)+"&filename="+encodeURIComponent(filename)+"&uploadId="+encodeURIComponent(uploadId)+"&partNumber="+(i+1);
+   showMessage("Uploading video part "+(i+1)+" of "+total+"...");
+   const result=await edgeRequest("part",{query,body:chunk});
+   if(!result.ETag)throw new Error("Upload part "+(i+1)+" failed.");
+   parts.push({PartNumber:i+1,ETag:result.ETag});
+   $("uploadProgress").value=Math.round(((i+1)/total)*90);
+  }
+  showMessage("3/3: Kurangiza upload...");
+  await edgeRequest("complete",{json:{identifier,filename,uploadId,parts}});
+  $("uploadProgress").value=100;
+  const videoUrl="https://archive.org/download/"+identifier+"/"+encodeURIComponent(filename);
+  return {identifier,filename,videoUrl};
+ }catch(e){
+  if(uploadId)await edgeRequest("abort",{json:{identifier,filename,uploadId}}).catch(console.error);
+  throw e;
+ }
 }
 
-showMessage("3/3: Kurangiza upload...");
-await edgeRequest("complete",{json:{identifier,filename,uploadId,parts}});
-$("uploadProgress").value=100;
-
-const videoUrl="https://archive.org/download/"+identifier+"/"+encodeURIComponent(filename);
-return {identifier,filename,videoUrl};
-
-}catch(e){
-if(uploadId){
-await edgeRequest("abort",{json:{identifier,filename,uploadId}}).catch(console.error);
-}
-throw e;
-}
-}
-
-function previewImage(input,nameId,previewId){
-const file=$(input).files[0];
-const name=$(nameId);
-const preview=$(previewId);
-
-if(!file){
-name.textContent="No poster selected.";
-preview.style.display="none";
-return;
-}
-if(!file.type.startsWith("image/")){
-$(input).value="";
-name.textContent="Hitamo ifoto gusa.";
-preview.style.display="none";
-return;
-}
-name.textContent="Selected: "+file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)";
-const url=URL.createObjectURL(file);
-previewUrls.push(url);
-preview.src=url;
-preview.style.display="block";
+function previewImage(inputId,nameId,previewId){
+ const file=$(inputId).files[0],name=$(nameId),preview=$(previewId);
+ if(!file){name.textContent="No poster selected.";preview.style.display="none";return}
+ if(!file.type.startsWith("image/")){$(inputId).value="";name.textContent="Hitamo ifoto gusa.";preview.style.display="none";return}
+ name.textContent="Selected: "+file.name+" ("+(file.size/1048576).toFixed(2)+" MB)";
+ preview.src=URL.createObjectURL(file);preview.style.display="block";
 }
 
 $("posterFile").addEventListener("change",()=>previewImage("posterFile","posterName","posterPreview"));
 $("seriesPosterFile").addEventListener("change",()=>previewImage("seriesPosterFile","seriesPosterName","seriesPosterPreview"));
+$("movieFile").addEventListener("change",()=>{const f=$("movieFile").files[0];$("fileName").textContent=f?"Selected: "+f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"No movie selected."});
+$("episodeFile").addEventListener("change",()=>{const f=$("episodeFile").files[0];$("episodeFileName").textContent=f?"Selected: "+f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"No episode selected."});
 
-$("movieFile").addEventListener("change",()=>{
-const f=$("movieFile").files[0];
-$("fileName").textContent=f?"Selected: "+f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)":"No movie selected.";
-});
-
-$("episodeFile").addEventListener("change",()=>{
-const f=$("episodeFile").files[0];
-$("episodeFileName").textContent=f?"Selected: "+f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)":"No episode selected.";
-});
-
-async function checkMp4(file){
-if(!file||!file.name.toLowerCase().endsWith(".mp4")){
-throw new Error("Koresha MP4 video.");
-}
-}
-
-async function requireRights(id){
-if(!$(id).checked)throw new Error("Banza wemeze ko ufite uburenganzira bwo gusangiza iyi video.");
-}
+function checkMp4(file){if(!file||!file.name.toLowerCase().endsWith(".mp4"))throw new Error("Koresha MP4 video.")}
+function requireRights(id){if(!$(id).checked)throw new Error("Banza wemeze ko ufite uburenganzira bwo gusangiza iyi video.")}
+function busy(button,on,label){button.disabled=on;if(label)button.textContent=label}
 
 $("movieForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const button=$("addMovieBtn");
-button.disabled=true;
-$("uploadProgress").style.display="block";
-$("uploadProgress").value=0;
-
-try{
-if(!auth.currentUser)throw new Error("Ugomba kubanza kwinjira nka Admin.");
-await requireRights("rightsCheck");
-
-const title=$("movieTitle").value.trim();
-const category=$("movieCategory").value.trim();
-const description=$("movieDescription").value.trim()||"HD";
-const translatorName=$("translatorName").value.trim();
-const file=$("movieFile").files[0];
-const poster=$("posterFile").files[0];
-
-await checkMp4(file);
-showMessage("Kohereza poster...");
-const imageUrl=poster?await uploadPoster(poster):"";
-
-const uploaded=await uploadVideo(file,title);
-
-showMessage("Kubika amakuru ya film...");
-await addDoc(collection(db,"movies"),{
-title,category,description,translatorName,imageUrl,
-videoUrl:uploaded.videoUrl,
-downloadUrl:uploaded.videoUrl,
-archiveIdentifier:uploaded.identifier,
-filename:uploaded.filename,
-createdAt:serverTimestamp()
-});
-
-showMessage("SUCCESS! Movie yashyizwe kuri KareemMovies. 🎬");
-$("movieForm").reset();
-$("posterPreview").style.display="none";
-$("posterName").textContent="No poster selected.";
-$("fileName").textContent="No movie selected.";
-await loadMovies();
-
-}catch(err){
-console.error(err);
-showMessage("ERROR: "+err.message);
-}finally{
-button.disabled=false;
-button.textContent="⬆ UPLOAD MOVIE";
-$("uploadProgress").style.display="none";
-}
+ e.preventDefault();const btn=$("addMovieBtn");busy(btn,true,"Uploading...");$("uploadProgress").style.display="block";$("uploadProgress").value=0;
+ try{
+  if(!auth.currentUser)throw new Error("Ugomba kubanza kwinjira nka Admin.");
+  requireRights("rightsCheck");
+  const title=$("movieTitle").value.trim(),description=$("movieDescription").value.trim(),translatorName=$("translatorName").value.trim();
+  const file=$("movieFile").files[0],poster=$("posterFile").files[0];checkMp4(file);
+  showMessage("Kohereza poster...");
+  const imageUrl=poster?await uploadPoster(poster):"";
+  const uploaded=await uploadVideo(file,title);
+  showMessage("Kubika amakuru ya film...");
+  await addDoc(collection(db,"movies"),{title,description,translatorName,imageUrl,videoUrl:uploaded.videoUrl,downloadUrl:uploaded.videoUrl,archiveIdentifier:uploaded.identifier,filename:uploaded.filename,createdAt:serverTimestamp()});
+  showMessage("SUCCESS! Movie yashyizwe kuri KareemMovies. 🎬");
+  $("movieForm").reset();$("posterPreview").style.display="none";$("posterName").textContent="No poster selected.";$("fileName").textContent="No movie selected.";
+  await loadMovies();
+ }catch(err){console.error(err);showMessage("ERROR: "+err.message)}
+ finally{busy(btn,false,"⬆ UPLOAD MOVIE");$("uploadProgress").style.display="none"}
 });
 
 $("seriesForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const button=$("createSeriesBtn");
-button.disabled=true;
-
-try{
-if(!auth.currentUser)throw new Error("Ugomba kubanza kwinjira nka Admin.");
-await requireRights("seriesRights");
-
-const title=$("seriesTitle").value.trim();
-const description=$("seriesDescription").value.trim();
-const translatorName=$("seriesTranslator").value.trim();
-const poster=$("seriesPosterFile").files[0];
-
-showMessage("Kohereza poster ya series...");
-const imageUrl=poster?await uploadPoster(poster):"";
-
-await addDoc(collection(db,"series"),{
-title,description,translatorName,imageUrl,
-createdAt:serverTimestamp()
-});
-
-showMessage("SUCCESS! Series yashyizweho. Noneho ushobora kongeramo Season.");
-$("seriesForm").reset();
-$("seriesPosterPreview").style.display="none";
-$("seriesPosterName").textContent="No poster selected.";
-await loadSeriesData();
-
-}catch(err){
-console.error(err);
-showMessage("ERROR: "+err.message);
-}finally{
-button.disabled=false;
-}
+ e.preventDefault();const btn=$("createSeriesBtn");busy(btn,true,"Creating...");
+ try{
+  if(!auth.currentUser)throw new Error("Ugomba kubanza kwinjira nka Admin.");
+  requireRights("seriesRights");
+  const title=$("seriesTitle").value.trim(),description=$("seriesDescription").value.trim(),translatorName=$("seriesTranslator").value.trim(),poster=$("seriesPosterFile").files[0];
+  showMessage("Kohereza poster ya series...");
+  const imageUrl=poster?await uploadPoster(poster):"";
+  await addDoc(collection(db,"series"),{title,description,translatorName,imageUrl,createdAt:serverTimestamp()});
+  showMessage("SUCCESS! Series yashyizweho. Noneho ushobora kongeramo Season.");
+  $("seriesForm").reset();$("seriesPosterPreview").style.display="none";$("seriesPosterName").textContent="No poster selected.";await loadSeriesData();
+ }catch(err){console.error(err);showMessage("ERROR: "+err.message)}
+ finally{busy(btn,false,"➕ CREATE SERIES")}
 });
 
 $("seasonForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const button=$("addSeasonBtn");
-button.disabled=true;
-
-try{
-if(!auth.currentUser)throw new Error("Ugomba kubanza kwinjira nka Admin.");
-
-const seriesId=$("seasonSeries").value;
-const seasonNumber=Number($("seasonNumber").value);
-const title=$("seasonTitle").value.trim();
-
-if(!seriesId||seasonNumber<1)throw new Error("Hitamo series na season number.");
-
-await addDoc(collection(db,"seasons"),{
-seriesId,seasonNumber,title,
-createdAt:serverTimestamp()
-});
-
-showMessage("SUCCESS! Season yongewemo.");
-$("seasonForm").reset();
-await loadSeriesData();
-
-}catch(err){
-console.error(err);
-showMessage("ERROR: "+err.message);
-}finally{
-button.disabled=false;
-}
+ e.preventDefault();const btn=$("addSeasonBtn");busy(btn,true,"Saving...");
+ try{
+  if(!auth.currentUser)throw new Error("Ugomba kubanza kwinjira nka Admin.");
+  const seriesId=$("seasonSeries").value,seasonNumber=Number($("seasonNumber").value),title=$("seasonTitle").value.trim();
+  if(!seriesId||!Number.isInteger(seasonNumber)||seasonNumber<1)throw new Error("Hitamo series na season number.");
+  await addDoc(collection(db,"seasons"),{seriesId,seasonNumber,title,createdAt:serverTimestamp()});
+  showMessage("SUCCESS! Season yongewemo.");$("seasonForm").reset();await loadSeriesData();
+ }catch(err){console.error(err);showMessage("ERROR: "+err.message)}
+ finally{busy(btn,false,"➕ ADD SEASON")}
 });
 
 $("episodeForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const button=$("addEpisodeBtn");
-button.disabled=true;
-$("uploadProgress").style.display="block";
-$("uploadProgress").value=0;
-
-try{
-if(!auth.currentUser)throw new Error("Ugomba kubanza kwinjira nka Admin.");
-await requireRights("episodeRights");
-
-const seriesId=$("episodeSeries").value;
-const seasonId=$("episodeSeason").value;
-const title=$("episodeTitle").value.trim();
-const episodeNumber=Number($("episodeNumber").value);
-const translatorName=$("episodeTranslator").value.trim();
-const file=$("episodeFile").files[0];
-
-if(!seriesId||!seasonId||!title||episodeNumber<1)throw new Error("Uzuza amakuru ya episode.");
-await checkMp4(file);
-
-const uploaded=await uploadVideo(file,title);
-
-await addDoc(collection(db,"episodes"),{
-seriesId,seasonId,title,episodeNumber,translatorName,
-videoUrl:uploaded.videoUrl,
-downloadUrl:uploaded.videoUrl,
-archiveIdentifier:uploaded.identifier,
-filename:uploaded.filename,
-createdAt:serverTimestamp()
-});
-
-showMessage("SUCCESS! Episode yashyizwe muri Series. 🎞️");
-$("episodeForm").reset();
-$("episodeFileName").textContent="No episode selected.";
-await loadSeriesData();
-
-}catch(err){
-console.error(err);
-showMessage("ERROR: "+err.message);
-}finally{
-button.disabled=false;
-$("uploadProgress").style.display="none";
-}
+ e.preventDefault();const btn=$("addEpisodeBtn");busy(btn,true,"Uploading...");$("uploadProgress").style.display="block";$("uploadProgress").value=0;
+ try{
+  if(!auth.currentUser)throw new Error("Ugomba kubanza kwinjira nka Admin.");
+  requireRights("episodeRights");
+  const seriesId=$("episodeSeries").value,seasonId=$("episodeSeason").value,title=$("episodeTitle").value.trim(),episodeNumber=Number($("episodeNumber").value),translatorName=$("episodeTranslator").value.trim(),file=$("episodeFile").files[0];
+  if(!seriesId||!seasonId||!title||!Number.isInteger(episodeNumber)||episodeNumber<1)throw new Error("Uzuza amakuru ya episode.");
+  checkMp4(file);
+  const uploaded=await uploadVideo(file,title);
+  await addDoc(collection(db,"episodes"),{seriesId,seasonId,title,episodeNumber,translatorName,videoUrl:uploaded.videoUrl,downloadUrl:uploaded.videoUrl,archiveIdentifier:uploaded.identifier,filename:uploaded.filename,createdAt:serverTimestamp()});
+  showMessage("SUCCESS! Episode yashyizwe muri Series. 🎞️");$("episodeForm").reset();$("episodeFileName").textContent="No episode selected.";await loadSeriesData();
+ }catch(err){console.error(err);showMessage("ERROR: "+err.message)}
+ finally{busy(btn,false,"⬆ UPLOAD EPISODE");$("uploadProgress").style.display="none"}
 });
 
 $("logoutBtn").addEventListener("click",async()=>{
-try{
-await signOut(auth);
-await supabase.auth.signOut();
-$("loginMessage").textContent="Wasohotse neza.";
-}catch(e){
-showMessage("Logout failed: "+e.message);
-}
+ try{await signOut(auth);await supabase.auth.signOut();$("loginMessage").textContent="Wasohotse neza."}
+ catch(e){showMessage("Logout failed: "+e.message)}
 });
 
 loadMovies();
 loadSeriesData();
-
 </script>
 </body>
 </html>
