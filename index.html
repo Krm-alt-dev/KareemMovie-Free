@@ -12,7 +12,7 @@
 body{background:#080b12;color:#fff;font-family:Arial,sans-serif}
 header{background:#111827;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{color:#ff3131;font-size:22px;font-weight:bold}
-nav a{color:#fff;text-decoration:none;margin:7px;font-size:14px}
+nav a{color:white;text-decoration:none;margin:7px;font-size:14px}
 .hero{min-height:300px;padding:35px 15px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),url("https://res.cloudinary.com/iiz1z4uq/image/upload/v1795948065/IMG_7d997530-1d9e-44ce-b952-e5011d4de4fa.jpg") center/cover}
 .hero h1{font-size:32px;margin-bottom:15px}
 .hero span{color:#ff3131}
@@ -34,11 +34,11 @@ section h2{margin-bottom:20px;border-left:4px solid red;padding-left:10px}
 .status{text-align:center;color:#bbb;padding:25px;grid-column:1/-1}
 #videoPlayerSection{display:none;background:#111827;margin:20px;padding:18px;border-radius:12px}
 #movieVideo{width:100%;max-height:500px;background:#000;border-radius:8px}
-.close-player{margin-top:15px;padding:12px 20px;background:#e50914;color:#fff;border:0;border-radius:6px}
+.close-player{margin-top:15px;padding:12px 20px;background:#e50914;color:white;border:0;border-radius:6px}
 #adminPanel,#adminDashboard{max-width:650px;margin:35px auto;padding:25px;background:#151c29;border-radius:12px}
 #adminPanel h2,#adminDashboard h2{margin-bottom:20px;color:#ff3131}
-#adminPanel input,#adminDashboard input,#adminDashboard select,#adminDashboard textarea{width:100%;padding:14px;margin-bottom:12px;border:0;border-radius:7px;font-size:15px;background:#fff;color:#111}
-#adminPanel button,#adminDashboard button{width:100%;padding:14px;background:#e50914;border:0;border-radius:7px;color:#fff;font-weight:bold;margin-bottom:10px;cursor:pointer}
+#adminPanel input,#adminDashboard input,#adminDashboard select,#adminDashboard textarea{width:100%;padding:14px;margin-bottom:12px;border:0;border-radius:7px;font-size:15px;background:white;color:#111}
+#adminPanel button,#adminDashboard button{width:100%;padding:14px;background:#e50914;border:0;border-radius:7px;color:white;font-weight:bold;margin-bottom:10px;cursor:pointer}
 #adminDashboard{display:none}
 #logoutBtn{background:#555!important}
 #loginMessage,#addMessage{margin-top:12px;color:#ddd;overflow-wrap:anywhere;line-height:1.6}
@@ -110,8 +110,8 @@ nav{width:100%}
 
 <section id="adminPanel">
 <h2>🔐 Admin Login</h2>
-<input type="email" id="adminEmail" placeholder="Admin Email" autocomplete="username">
-<input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password">
+<input type="email" id="adminEmail" placeholder="Admin Email">
+<input type="password" id="adminPassword" placeholder="Password">
 <button id="loginBtn">LOGIN</button>
 <p id="loginMessage"></p>
 </section>
@@ -228,17 +228,17 @@ getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
 
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 
+/* CONFIGURATION */
+
 const ADMIN_UID="72f78eff-70df-4de3-84f3-7ab80b6307ff";
 
-/* UPDATED FIREBASE CONFIG */
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
-  authDomain: "kareemmovies-304b4.firebaseapp.com",
-  projectId: "kareemmovies-304b4",
-  storageBucket: "kareemmovies-304b4.firebasestorage.app",
-  messagingSenderId: "786503354959",
-  appId: "1:786503354959:web:0435064bce805b59d6383a"
+const firebaseConfig={
+apiKey:"AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
+authDomain:"kareemmovies-304b4.firebaseapp.com",
+projectId:"kareemmovies-304b4",
+storageBucket:"kareemmovies-304b4.firebasestorage.app",
+messagingSenderId:"786503354959",
+appId:"1:786503354959:web:0435064bce805b59d6383a"
 };
 
 const SUPABASE_URL="https://qtrppyrdtqlyusidxzia.supabase.co";
@@ -261,11 +261,20 @@ return String(value).replace(/[&<>"']/g,char=>({
 }[char]));
 }
 
-/* ADMIN ACCESS */
+function busy(button,on,label){
+button.disabled=on;
+if(label)button.textContent=label;
+}
+
+/* ADMIN LOGIN AND ACCESS */
 
 async function refreshAdminUI(){
+
 const firebaseUser=auth.currentUser;
-const {data}=await supabase.auth.getSession();
+const {data,error}=await supabase.auth.getSession();
+
+if(error)throw error;
+
 const supabaseUser=data.session?.user;
 
 const isAdmin=Boolean(
@@ -277,9 +286,8 @@ supabaseUser.id===ADMIN_UID
 $("adminPanel").style.display=isAdmin?"none":"block";
 $("adminDashboard").style.display=isAdmin?"block":"none";
 
-if(isAdmin){
-await loadSeriesData();
-}
+if(isAdmin)await loadSeriesData();
+
 return isAdmin;
 }
 
@@ -296,12 +304,14 @@ $("adminDashboard").style.display="none";
 /* VIDEO PLAYER */
 
 function openPlayer(url,title){
+
 if(!url)return alert("Video link ntibonetse.");
 
 $("playingTitle").textContent=title;
 $("movieVideo").src=url;
 $("videoPlayerSection").style.display="block";
 $("videoPlayerSection").scrollIntoView({behavior:"smooth"});
+
 $("movieVideo").play().catch(()=>{});
 }
 
@@ -315,6 +325,7 @@ $("videoPlayerSection").style.display="none";
 /* MOVIES */
 
 function createCard(item){
+
 const title=escapeHTML(item.title||"Untitled");
 const description=escapeHTML(item.description||"");
 const translator=escapeHTML(item.translatorName||"");
@@ -340,7 +351,9 @@ ${download?`<a class="download-btn" href="${download}" download>⬇ DOWNLOAD</a>
 }
 
 async function loadMovies(){
+
 try{
+
 const snapshot=await getDocs(collection(db,"movies"));
 const list=$("movieList");
 
@@ -352,8 +365,10 @@ return;
 list.innerHTML=snapshot.docs.map(doc=>createCard(doc.data())).join("");
 
 }catch(error){
+
 console.error(error);
 $("movieList").innerHTML='<p class="status">Unable to load movies.</p>';
+
 }
 }
 
@@ -364,7 +379,9 @@ let seasonsCache=[];
 let episodesCache=[];
 
 async function loadSeriesData(){
+
 try{
+
 const [seriesSnap,seasonsSnap,episodesSnap]=await Promise.all([
 getDocs(collection(db,"series")),
 getDocs(collection(db,"seasons")),
@@ -379,12 +396,15 @@ renderSeries();
 fillSeriesSelects();
 
 }catch(error){
+
 console.error(error);
 $("seriesList").innerHTML='<p class="status">Unable to load series.</p>';
+
 }
 }
 
 function renderSeries(){
+
 const list=$("seriesList");
 
 if(!seriesCache.length){
@@ -393,8 +413,10 @@ return;
 }
 
 list.innerHTML=seriesCache.map(series=>{
+
 const title=escapeHTML(series.title||"Untitled");
 const translator=escapeHTML(series.translatorName||"");
+
 const image=series.imageUrl
 ?`<img src="${escapeHTML(series.imageUrl)}" alt="${title}">`
 :"📺";
@@ -404,12 +426,15 @@ const seasons=seasonsCache.filter(s=>s.seriesId===series.id);
 let seasonHTML="";
 
 seasons.forEach(season=>{
+
 const eps=episodesCache.filter(ep=>ep.seasonId===season.id);
 
 seasonHTML+=`
 <div style="padding:10px">
 <h4>${escapeHTML(season.title||"Season "+season.seasonNumber)}</h4>
+
 ${eps.map(ep=>{
+
 const epTitle=escapeHTML(ep.title||"Episode");
 const epUrl=escapeHTML(ep.videoUrl||"");
 const epDownload=escapeHTML(ep.downloadUrl||ep.videoUrl||"");
@@ -423,8 +448,10 @@ ${ep.translatorName?`<p class="translator">Translated by: ${escapeHTML(ep.transl
 ${epDownload?`<a class="download-btn" href="${epDownload}" download>⬇ DOWNLOAD</a>`:""}
 </div>
 </div>`;
+
 }).join("")}
 </div>`;
+
 });
 
 return `
@@ -435,24 +462,34 @@ return `
 ${translator?`<p class="translator">Translated by: ${translator}</p>`:""}
 ${seasonHTML||'<p style="padding:10px">No episodes yet.</p>'}
 </article>`;
+
 }).join("");
+
 }
 
 function fillSeriesSelects(){
+
 const options='<option value="">Choose Series</option>'+
-seriesCache.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.title)}</option>`).join("");
+seriesCache.map(s=>
+`<option value="${escapeHTML(s.id)}">${escapeHTML(s.title)}</option>`
+).join("");
 
 $("seasonSeries").innerHTML=options;
 $("episodeSeries").innerHTML=options;
 $("episodeSeason").innerHTML='<option value="">Choose Season</option>';
+
 }
 
 function fillSeasonSelect(seriesId){
+
 const seasons=seasonsCache.filter(s=>s.seriesId===seriesId);
 
 $("episodeSeason").innerHTML=
 '<option value="">Choose Season</option>'+
-seasons.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.title||"Season "+s.seasonNumber)}</option>`).join("");
+seasons.map(s=>
+`<option value="${escapeHTML(s.id)}">${escapeHTML(s.title||"Season "+s.seasonNumber)}</option>`
+).join("");
+
 }
 
 $("episodeSeries").addEventListener("change",e=>{
@@ -467,16 +504,19 @@ if(button)openPlayer(button.dataset.watch,button.dataset.title);
 /* SEARCH */
 
 $("search").addEventListener("input",()=>{
+
 const term=$("search").value.toLowerCase();
 
 document.querySelectorAll(".movie").forEach(card=>{
 card.style.display=card.textContent.toLowerCase().includes(term)?"":"none";
 });
+
 });
 
 /* LOGIN */
 
 $("loginBtn").addEventListener("click",async()=>{
+
 const email=$("adminEmail").value.trim();
 const password=$("adminPassword").value;
 
@@ -486,7 +526,6 @@ return;
 }
 
 busy($("loginBtn"),true,"Checking...");
-
 $("loginMessage").textContent="Birimo kugenzurwa...";
 
 try{
@@ -497,7 +536,7 @@ const {data,error}=await supabase.auth.signInWithPassword({
 email,password
 });
 
-if(error)throw new Error("Supabase login yanze: "+error.message);
+if(error)throw new Error(error.message);
 
 if(data.user.id!==ADMIN_UID){
 throw new Error("Iyi konti si yo Admin UID yemerewe.");
@@ -508,6 +547,7 @@ await refreshAdminUI();
 $("loginMessage").textContent="Login successful!";
 
 }catch(error){
+
 console.error(error);
 
 await signOut(auth).catch(()=>{});
@@ -519,26 +559,34 @@ $("adminDashboard").style.display="none";
 $("loginMessage").textContent="Login yanze: "+error.message;
 
 }finally{
+
 busy($("loginBtn"),false,"LOGIN");
+
 }
+
 });
 
 /* FILE HELPERS */
 
 function makeIdentifier(title){
+
 const slug=title.toLowerCase()
 .replace(/[^a-z0-9]+/g,"-")
 .replace(/^-|-$/g,"")
 .slice(0,45);
 
 return (slug||"kareem-video")+"-"+Date.now();
+
 }
 
 function makeFilename(name){
 return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-180);
 }
 
+/* POSTER UPLOAD */
+
 async function uploadPoster(file){
+
 if(!file)return "";
 
 if(!file.type.startsWith("image/")){
@@ -546,6 +594,7 @@ throw new Error("Hitamo ifoto ya poster.");
 }
 
 const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+
 const filename=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
 
 const {data,error}=await supabase.storage
@@ -564,9 +613,10 @@ const {data:pub}=supabase.storage
 if(!pub.publicUrl)throw new Error("Poster URL ntiyabonetse.");
 
 return pub.publicUrl;
+
 }
 
-/* KAREEMUPLOAD CONNECTION */
+/* INTERNET ARCHIVE EDGE FUNCTION */
 
 async function edgeRequest(action,payload={},chunk=null){
 
@@ -580,41 +630,36 @@ if(data.session.user.id!==ADMIN_UID){
 throw new Error("Admin access denied.");
 }
 
-let requestBody;
-let headers={
+const headers={
 "Authorization":"Bearer "+data.session.access_token,
 "apikey":SUPABASE_KEY
 };
 
+let body;
+
 if(action==="part"){
 
-const form=new FormData();
+headers["Content-Type"]="application/octet-stream";
+headers["x-identifier"]=payload.identifier;
+headers["x-filename"]=payload.filename;
+headers["x-upload-id"]=payload.uploadId;
+headers["x-part-number"]=String(payload.partNumber);
 
-form.append("action","part");
-form.append("identifier",payload.identifier);
-form.append("filename",payload.filename);
-form.append("uploadId",payload.uploadId);
-form.append("partNumber",String(payload.partNumber));
-form.append("chunk",chunk,payload.filename+".part");
-
-requestBody=form;
+body=chunk;
 
 }else{
 
 headers["Content-Type"]="application/json";
+body=JSON.stringify(payload);
 
-requestBody=JSON.stringify({
-...payload,
-action
-});
 }
 
 const response=await fetch(
-SUPABASE_URL+"/functions/v1/kareemupload",
+SUPABASE_URL+"/functions/v1/kareemupload?action="+action,
 {
 method:"POST",
 headers,
-body:requestBody
+body
 }
 );
 
@@ -625,6 +670,7 @@ throw new Error(result.error||"Upload request failed.");
 }
 
 return result;
+
 }
 
 /* VIDEO UPLOAD */
@@ -674,17 +720,20 @@ uploadId,
 partNumber:i+1
 },chunk);
 
-if(!result.ETag){
-throw new Error("Upload part "+(i+1)+" failed.");
+const etag=result.ETag||result.etag;
+
+if(!etag){
+throw new Error("Upload part "+(i+1)+" failed: ETag ntiyabonetse.");
 }
 
 parts.push({
 PartNumber:i+1,
-ETag:result.ETag
+ETag:etag
 });
 
 $("uploadProgress").value=
 Math.round(((i+1)/total)*90);
+
 }
 
 showMessage("3/3: Kurangiza upload...");
@@ -721,10 +770,12 @@ uploadId
 }
 
 throw error;
-}
+
 }
 
-/* PREVIEWS */
+}
+
+/* IMAGE PREVIEWS */
 
 function previewImage(inputId,nameId,previewId){
 
@@ -750,6 +801,7 @@ name.textContent="Selected: "+file.name+
 
 preview.src=URL.createObjectURL(file);
 preview.style.display="block";
+
 }
 
 $("posterFile").addEventListener("change",()=>{
@@ -761,36 +813,39 @@ previewImage("seriesPosterFile","seriesPosterName","seriesPosterPreview");
 });
 
 $("movieFile").addEventListener("change",()=>{
+
 const f=$("movieFile").files[0];
 
 $("fileName").textContent=f
 ?"Selected: "+f.name+" ("+(f.size/1048576).toFixed(2)+" MB)"
 :"No movie selected.";
+
 });
 
 $("episodeFile").addEventListener("change",()=>{
+
 const f=$("episodeFile").files[0];
 
 $("episodeFileName").textContent=f
 ?"Selected: "+f.name+" ("+(f.size/1048576).toFixed(2)+" MB)"
 :"No episode selected.";
+
 });
 
 function checkMp4(file){
+
 if(!file||!file.name.toLowerCase().endsWith(".mp4")){
 throw new Error("Koresha MP4 video.");
 }
+
 }
 
 function requireRights(id){
+
 if(!$(id).checked){
 throw new Error("Banza wemeze ko ufite uburenganzira bwo gusangiza iyi video.");
 }
-}
 
-function busy(button,on,label){
-button.disabled=on;
-if(label)button.textContent=label;
 }
 
 /* ADD MOVIE */
@@ -846,7 +901,6 @@ createdAt:serverTimestamp()
 showMessage("SUCCESS! Movie yashyizwe kuri KareemMovies. 🎬");
 
 $("movieForm").reset();
-
 $("posterPreview").style.display="none";
 $("posterName").textContent="No poster selected.";
 $("fileName").textContent="No movie selected.";
@@ -854,14 +908,17 @@ $("fileName").textContent="No movie selected.";
 await loadMovies();
 
 }catch(error){
+
 console.error(error);
 showMessage("ERROR: "+error.message);
+
 }finally{
 
 busy(btn,false,"⬆ UPLOAD MOVIE");
 $("uploadProgress").style.display="none";
 
 }
+
 });
 
 /* CREATE SERIES */
@@ -871,7 +928,6 @@ $("seriesForm").addEventListener("submit",async e=>{
 e.preventDefault();
 
 const btn=$("createSeriesBtn");
-
 busy(btn,true,"Creating...");
 
 try{
@@ -902,18 +958,22 @@ createdAt:serverTimestamp()
 showMessage("SUCCESS! Series yashyizweho.");
 
 $("seriesForm").reset();
-
 $("seriesPosterPreview").style.display="none";
 $("seriesPosterName").textContent="No poster selected.";
 
 await loadSeriesData();
 
 }catch(error){
+
 console.error(error);
 showMessage("ERROR: "+error.message);
+
 }finally{
+
 busy(btn,false,"➕ CREATE SERIES");
+
 }
+
 });
 
 /* ADD SEASON */
@@ -923,7 +983,6 @@ $("seasonForm").addEventListener("submit",async e=>{
 e.preventDefault();
 
 const btn=$("addSeasonBtn");
-
 busy(btn,true,"Saving...");
 
 try{
@@ -954,11 +1013,16 @@ $("seasonForm").reset();
 await loadSeriesData();
 
 }catch(error){
+
 console.error(error);
 showMessage("ERROR: "+error.message);
+
 }finally{
+
 busy(btn,false,"➕ ADD SEASON");
+
 }
+
 });
 
 /* ADD EPISODE */
@@ -1019,14 +1083,17 @@ $("episodeFileName").textContent="No episode selected.";
 await loadSeriesData();
 
 }catch(error){
+
 console.error(error);
 showMessage("ERROR: "+error.message);
+
 }finally{
 
 busy(btn,false,"⬆ UPLOAD EPISODE");
 $("uploadProgress").style.display="none";
 
 }
+
 });
 
 /* LOGOUT */
@@ -1041,7 +1108,9 @@ await supabase.auth.signOut();
 $("loginMessage").textContent="Wasohotse neza.";
 
 }catch(error){
+
 showMessage("Logout failed: "+error.message);
+
 }
 
 });
