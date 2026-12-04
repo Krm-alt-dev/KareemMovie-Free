@@ -2,625 +2,596 @@
 <!DOCTYPE html>
 <html lang="rw">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
-  <meta name="theme-color" content="#080b12">
-  <title>KareemMovies-Free | Watch Movies</title>
-  <style>
-    :root{--bg:#080b12;--panel:#111827;--panel2:#182235;--red:#ff3131;--muted:#aab4c5;--line:#283449}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-    header{background:var(--panel);padding:15px 4%;display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-    .brand{font-size:22px;font-weight:800;color:var(--red)}
-    nav{display:flex;gap:15px;flex-wrap:wrap}
-    a{color:#fff;text-decoration:none}
-    nav a:hover{color:var(--red)}
-    .wrap{width:min(1150px,92%);margin:24px auto}
-    .hero{padding:30px 22px;border-radius:16px;background:linear-gradient(120deg,#202b40,#101827);margin-bottom:25px}
-    .hero h1{margin:0 0 8px;font-size:clamp(25px,5vw,40px)}
-    .muted{color:var(--muted)}
-    input,select,textarea,button{font:inherit}
-    input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0b1220;color:#fff;margin:6px 0 12px}
-    input[type=file]{padding:9px}
-    input[type=checkbox]{width:auto;margin-right:8px}
-    button,.btn{display:inline-block;border:0;border-radius:8px;padding:11px 15px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
-    button.secondary{background:#334155}
-    button:disabled{opacity:.55;cursor:not-allowed}
-    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px}
-    .movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-    .movie img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#202b40}
-    .movie-info{padding:12px}
-    .movie h3{font-size:16px;margin:0 0 7px}
-    .movie p{font-size:13px;color:var(--muted);margin:5px 0}
-    .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-    .actions a{font-size:12px;padding:9px 10px;border-radius:7px;background:var(--red);font-weight:bold}
-    .actions a.download{background:#16803c}
-    .panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:20px 0}
-    .hidden{display:none!important}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    @media(max-width:600px){.row{grid-template-columns:1fr}}
-    .status{padding:10px;border-radius:8px;background:#172338;color:#dce7f7;white-space:pre-wrap;font-size:13px;margin-top:10px}
-    .progress{height:9px;background:#263449;border-radius:10px;overflow:hidden;margin:10px 0}
-    .progress span{display:block;height:100%;width:0;background:var(--red)}
-    footer{text-align:center;color:var(--muted);padding:30px}
-    .rights{display:flex;align-items:flex-start;gap:5px;color:var(--muted);font-size:13px;margin:10px 0}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
+<meta name="theme-color" content="#080b12">
+<title>KareemMovies-Free | Watch Movies</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--red:#ff3131;--muted:#aab4c5;--line:#283449}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{background:var(--panel);padding:15px 4%;display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:800;color:var(--red)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+a{color:white;text-decoration:none}
+nav a:hover{color:var(--red)}
+.wrap{width:min(1150px,92%);margin:24px auto}
+.hero{padding:30px 22px;border-radius:16px;background:linear-gradient(120deg,#202b40,#101827);margin-bottom:25px}
+.hero h1{margin:0 0 8px;font-size:clamp(25px,5vw,40px)}
+.muted{color:var(--muted)}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0b1220;color:white;margin:6px 0 12px}
+input[type=file]{padding:9px}
+input[type=checkbox]{width:auto;margin-right:8px}
+button,.btn{display:inline-block;border:0;border-radius:8px;padding:11px 15px;background:var(--red);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#334155}
+button:disabled{opacity:.55;cursor:not-allowed}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px}
+.movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.movie img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#202b40}
+.movie-info{padding:12px}
+.movie h3{font-size:16px;margin:0 0 7px}
+.movie p{font-size:13px;color:var(--muted);margin:5px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.actions a{font-size:12px;padding:9px 10px;border-radius:7px;background:var(--red);font-weight:bold}
+.actions a.download{background:#16803c}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:20px 0}
+.hidden{display:none!important}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.status{padding:10px;border-radius:8px;background:#172338;color:#dce7f7;white-space:pre-wrap;font-size:13px;margin-top:10px}
+.progress{height:9px;background:#263449;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;width:0;background:var(--red)}
+footer{text-align:center;color:var(--muted);padding:30px}
+.rights{display:flex;align-items:flex-start;gap:5px;color:var(--muted);font-size:13px;margin:10px 0}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="brand">KareemMovies-Free</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#movies">Movies</a>
-    <a href="#series">Series</a>
-    <a href="#admin">Admin</a>
-  </nav>
+<div class="brand">KareemMovies-Free</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#movies">Movies</a>
+<a href="#series">Series</a>
+<a href="#admin">Admin</a>
+</nav>
 </header>
 
 <main class="wrap">
 
-  <section class="hero" id="home">
-    <h1>Welcome to KareemMovies-Free</h1>
-    <p class="muted">Filime zisobanuwe mu Kinyarwanda. Reba filime wasangijwe n'ufite uburenganzira bwo kuyisangiza abandi.</p>
-    <input id="searchBox" placeholder="Shakisha filime..." aria-label="Shakisha filime">
-  </section>
+<section class="hero" id="home">
+<h1>Welcome to KareemMovies-Free</h1>
+<p class="muted">Filime zisobanuwe mu Kinyarwanda. Reba filime wasangijwe n'ufite uburenganzira bwo kuyisangiza abandi.</p>
+<input id="searchBox" placeholder="Shakisha filime..." aria-label="Shakisha filime">
+</section>
 
-  <section id="movies">
-    <div class="section-head">
-      <h2>Latest Movies</h2>
-      <span class="muted" id="movieCount">0 movies</span>
-    </div>
-    <div class="grid" id="movieGrid">
-      <p class="muted">Filime zirimo gushakishwa...</p>
-    </div>
-  </section>
+<section id="movies">
+<div class="section-head">
+<h2>Latest Movies</h2>
+<span class="muted" id="movieCount">0 movies</span>
+</div>
+<div class="grid" id="movieGrid">
+<p class="muted">Filime zirimo gushakishwa...</p>
+</div>
+</section>
 
-  <section id="series" class="panel">
-    <h2>Series</h2>
-    <p class="muted">Series zizagaragara hano igihe zizaba zashyizwe muri Firestore.</p>
-    <div id="seriesList" class="grid"></div>
-  </section>
+<section id="series" class="panel">
+<h2>Series</h2>
+<p class="muted">Series zizagaragara hano igihe zizaba zashyizwe muri Firestore.</p>
+<div id="seriesList" class="grid"></div>
+</section>
 
-  <section id="admin" class="panel">
-    <h2>Admin Dashboard</h2>
+<section id="admin" class="panel">
+<h2>Admin Dashboard</h2>
 
-    <div id="loginArea">
-      <p class="muted">Injira ukoresheje konti ya admin. Email na password bigomba kuba byanditswe muri Firebase Auth na Supabase Auth.</p>
+<div id="loginArea">
+<p class="muted">Injira ukoresheje konti ya admin. Email na password bigomba kuba byanditswe muri Firebase Auth na Supabase Auth.</p>
+<label for="adminEmail">Email</label>
+<input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email">
+<label for="adminPassword">Password</label>
+<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
+<button id="loginBtn" type="button">LOGIN</button>
+<div class="status" id="loginStatus">Tegereje kwinjira.</div>
+</div>
 
-      <label for="adminEmail">Email</label>
-      <input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email">
+<div id="adminArea" class="hidden">
+<div class="section-head">
+<p id="adminWelcome" class="muted">Winjiye nka admin.</p>
+<button class="secondary" id="logoutBtn" type="button">LOG OUT</button>
+</div>
 
-      <label for="adminPassword">Password</label>
-      <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
+<h3>Upload movie from your phone</h3>
 
-      <button id="loginBtn" type="button">LOGIN</button>
-      <div class="status" id="loginStatus">Tegereje kwinjira.</div>
-    </div>
+<form id="uploadForm">
+<label for="movieTitle">Movie title *</label>
+<input id="movieTitle" required maxlength="180" placeholder="Movie title">
 
-    <div id="adminArea" class="hidden">
-      <div class="section-head">
-        <p id="adminWelcome" class="muted">Winjiye nka admin.</p>
-        <button class="secondary" id="logoutBtn" type="button">LOG OUT</button>
-      </div>
+<div class="row">
+<div>
+<label for="category">Category</label>
+<select id="category">
+<option>Movie</option>
+<option>Action</option>
+<option>Drama</option>
+<option>Comedy</option>
+<option>Romance</option>
+<option>Horror</option>
+<option>Documentary</option>
+<option>Series</option>
+</select>
+</div>
+<div>
+<label for="translatorName">Translator name</label>
+<input id="translatorName" placeholder="Izina ry'uwasobanuye filime">
+</div>
+</div>
 
-      <h3>Upload movie from your phone</h3>
+<label for="description">Description</label>
+<textarea id="description" rows="3" placeholder="Ibisobanuro bya filime"></textarea>
 
-      <form id="uploadForm">
-        <label for="movieTitle">Movie title *</label>
-        <input id="movieTitle" required maxlength="180" placeholder="Movie title">
+<label for="posterFile">Poster image (optional)</label>
+<input id="posterFile" type="file" accept="image/*">
 
-        <div class="row">
-          <div>
-            <label for="category">Category</label>
-            <select id="category">
-              <option>Movie</option>
-              <option>Action</option>
-              <option>Drama</option>
-              <option>Comedy</option>
-              <option>Romance</option>
-              <option>Horror</option>
-              <option>Documentary</option>
-              <option>Series</option>
-            </select>
-          </div>
+<label for="videoFile">Video file *</label>
+<input id="videoFile" type="file" accept="video/*,.avi,.mkv,.mov,.mp4" required>
 
-          <div>
-            <label for="translatorName">Translator name</label>
-            <input id="translatorName" placeholder="Izina ry'uwasobanuye filime">
-          </div>
-        </div>
+<label class="rights">
+<input id="rightsCheck" type="checkbox" required>
+<span>Nemeza ko mfite uburenganzira cyangwa uruhushya rwo kohereza no gusangiza iyi film.</span>
+</label>
 
-        <label for="description">Description</label>
-        <textarea id="description" rows="3" placeholder="Ibisobanuro bya filime"></textarea>
+<p class="muted">Poster ibikwa muri Supabase Storage (movie-posters). Video yoherezwa kuri Internet Archive binyuze muri KareemUpload.</p>
 
-        <label for="posterFile">Poster image (optional)</label>
-        <input id="posterFile" type="file" accept="image/*">
-
-        <label for="videoFile">Video file *</label>
-        <input id="videoFile" type="file" accept="video/*,.avi,.mkv,.mov,.mp4" required>
-
-        <label class="rights">
-          <input id="rightsCheck" type="checkbox" required>
-          <span>Nemeza ko mfite uburenganzira cyangwa uruhushya rwo kohereza no gusangiza iyi film.</span>
-        </label>
-
-        <p class="muted">Poster ibikwa muri Supabase Storage (movie-posters). Video yoherezwa kuri Internet Archive binyuze muri KareemUpload. Chunk imwe ni 10 MB.</p>
-
-        <button id="uploadBtn" type="submit">UPLOAD MOVIE</button>
-
-        <div class="progress">
-          <span id="progressBar"></span>
-        </div>
-
-        <div class="status" id="uploadStatus" role="status">Witeguye kohereza filime.</div>
-      </form>
-    </div>
-  </section>
+<button id="uploadBtn" type="submit">UPLOAD MOVIE</button>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="status" id="uploadStatus" role="status">Witeguye kohereza filime.</div>
+</form>
+</div>
+</section>
 </main>
 
 <footer>© <span id="year"></span> KareemMovies-Free</footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getFirestore, collection, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+ getFirestore, collection, getDocs, addDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {
+ getAuth, signInWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-/* SUPABASE */
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://qtrppyrdtqlyusidxzia.supabase.co";
 const SUPABASE_KEY = "sb_publishable_cI6bNIgwVw-FUJ-NBF5xBA_cfCESAp6";
-const UPLOAD_FUNCTION_URL = SUPABASE_URL + "/functions/v1/kareemupload";
 
-/* FIREBASE CONFIG - AMAKURU YA PROJECT YAWE */
+/* URL NSHYA YA KAREEMUPLOAD */
+const UPLOAD_FUNCTION_URL =
+"https://qtrppyrdtqlyusidxzia.supabase.co/functions/v1/kareem-upload-";
+
+/* FIREBASE CONFIGURATION */
 const firebaseConfig = {
-  apiKey: "AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
-  authDomain: "kareemmovies-304b4.firebaseapp.com",
-  projectId: "kareemmovies-304b4",
-  storageBucket: "kareemmovies-304b4.firebasestorage.app",
-  messagingSenderId: "786503354959",
-  appId: "1:786503354959:web:0435064bce805b59d6383a"
+ apiKey: "AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
+ authDomain: "kareemmovies-304b4.firebaseapp.com",
+ projectId: "kareemmovies-304b4",
+ storageBucket: "PASTE_FIREBASE_STORAGE_BUCKET_HERE",
+ messagingSenderId: "PASTE_FIREBASE_MESSAGING_SENDER_ID_HERE",
+ appId: "PASTE_FIREBASE_APP_ID_HERE"
 };
 
 const $ = id => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
 let db = null;
 let firebaseAuth = null;
 let movies = [];
 
-try {
+const firebaseConfigReady =
+ !Object.values(firebaseConfig).some(v => String(v).startsWith("PASTE_"));
+
+if (firebaseConfigReady) {
+ try {
   const firebaseApp = initializeApp(firebaseConfig);
   db = getFirestore(firebaseApp);
   firebaseAuth = getAuth(firebaseApp);
-} catch (e) {
+ } catch (e) {
   console.error("Firebase initialization:", e);
+ }
 }
 
-const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
-}[c]));
+const safe = value =>
+ String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 
 function safeUrl(value) {
-  try {
-    const u = new URL(value);
-    return ["https:","http:"].includes(u.protocol) ? u.href : "";
-  } catch {
-    return "";
-  }
+ try {
+  const u = new URL(value);
+  return ["https:","http:"].includes(u.protocol) ? u.href : "";
+ } catch {
+  return "";
+ }
 }
 
 function setAdmin(on) {
-  $("loginArea").classList.toggle("hidden", on);
-  $("adminArea").classList.toggle("hidden", !on);
+ $("loginArea").classList.toggle("hidden", on);
+ $("adminArea").classList.toggle("hidden", !on);
 }
 
 function showUpload(message) {
-  $("uploadStatus").textContent = message;
+ $("uploadStatus").textContent = message;
 }
 
 function makeIdentifier(title) {
-  const slug = title.toLowerCase().normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^a-z0-9]+/g,"-")
-    .replace(/^-|-$/g,"")
-    .slice(0,55);
-
-  return "kareemmovies-" + (slug || "film") + "-" + Date.now();
+ const slug = title.toLowerCase().normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"")
+ .replace(/[^a-z0-9]+/g,"-")
+ .replace(/^-|-$/g,"").slice(0,55);
+ return "kareemmovies-" + (slug || "film") + "-" + Date.now();
 }
 
 function makeFilename(name) {
-  return name.normalize("NFKD")
-    .replace(/[^a-zA-Z0-9._-]/g,"_")
-    .slice(-160) || "video.mp4";
+ return name.normalize("NFKD")
+ .replace(/[^a-zA-Z0-9._-]/g,"_").slice(-160) || "video.mp4";
 }
 
+/* DISPLAY MOVIES */
 function renderMovies(list) {
-  $("movieCount").textContent = `${list.length} movies`;
+ $("movieCount").textContent = `${list.length} movies`;
 
-  if (!list.length) {
-    $("movieGrid").innerHTML = '<p class="muted">Nta filime ziraboneka ubu.</p>';
-    return;
-  }
+ if (!list.length) {
+  $("movieGrid").innerHTML =
+  '<p class="muted">Nta filime ziraboneka ubu.</p>';
+  return;
+ }
 
-  $("movieGrid").innerHTML = list.map(m => {
-    const title = safe(m.title || "Untitled");
-    const poster = safeUrl(m.imageUrl || "");
-    const watch = safeUrl(m.videoUrl || m.downloadUrl || "");
-    const download = safeUrl(m.downloadUrl || m.videoUrl || "");
+ $("movieGrid").innerHTML = list.map(m => {
+  const title = safe(m.title || "Untitled");
+  const poster = safeUrl(m.imageUrl || "");
+  const watch = safeUrl(m.videoUrl || m.downloadUrl || "");
+  const download = safeUrl(m.downloadUrl || m.videoUrl || "");
 
-    const placeholder = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23182735%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22white%22 text-anchor=%22middle%22 font-size=%2220%22%3EKM%3C/text%3E%3C/svg%3E";
+  const placeholder =
+  "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23182735%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22white%22 text-anchor=%22middle%22 font-size=%2220%22%3EKM%3C/text%3E%3C/svg%3E";
 
-    return `<article class="movie">
-      <img src="${poster || placeholder}" alt="${title}" loading="lazy">
-      <div class="movie-info">
-        <h3>${title}</h3>
-        <p>${safe(m.category || "Movie")}</p>
-        <p>Translator: ${safe(m.translatorName || "Not specified")}</p>
-        <p>${safe(m.description || "")}</p>
-        <div class="actions">
-          ${watch ? `<a href="${watch}" target="_blank" rel="noopener">▶ WATCH NOW</a>` : ""}
-          ${download ? `<a class="download" href="${download}" target="_blank" rel="noopener">DOWNLOAD</a>` : ""}
-        </div>
-      </div>
-    </article>`;
-  }).join("");
+  return `<article class="movie">
+   <img src="${poster || placeholder}" alt="${title}" loading="lazy">
+   <div class="movie-info">
+    <h3>${title}</h3>
+    <p>${safe(m.category || "Movie")}</p>
+    <p>Translator: ${safe(m.translatorName || "Not specified")}</p>
+    <p>${safe(m.description || "")}</p>
+    <div class="actions">
+     ${watch ? `<a href="${watch}" target="_blank" rel="noopener">▶ WATCH NOW</a>` : ""}
+     ${download ? `<a class="download" href="${download}" target="_blank" rel="noopener">DOWNLOAD</a>` : ""}
+    </div>
+   </div>
+  </article>`;
+ }).join("");
 }
 
+/* LOAD MOVIES FROM FIRESTORE */
 async function loadMovies() {
-  if (!db) {
-    $("movieGrid").innerHTML = '<p class="muted">Firebase ntirimo gukora. Reba Firebase config.</p>';
-    return;
-  }
+ if (!db) {
+  $("movieGrid").innerHTML =
+  '<p class="muted">Firebase config ntiruzura. Uzuza amakuru ya Firebase muri code.</p>';
+  return;
+ }
 
-  try {
-    const snap = await getDocs(collection(db, "movies"));
-
-    movies = snap.docs.map(d => ({
-      id:d.id,
-      ...d.data()
-    }));
-
-    movies.sort((a,b) =>
-      (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
-    );
-
-    renderMovies(movies);
-  } catch (e) {
-    console.error(e);
-    $("movieGrid").innerHTML = '<p class="muted">Ntibyashobotse gufungura movies. Reba Firestore read rules.</p>';
-  }
+ try {
+  const snap = await getDocs(collection(db, "movies"));
+  movies = snap.docs.map(d => ({id:d.id, ...d.data()}));
+  movies.sort((a,b) =>
+   (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
+  );
+  renderMovies(movies);
+ } catch (e) {
+  console.error(e);
+  $("movieGrid").innerHTML =
+  '<p class="muted">Ntibyashobotse gufungura movies. Reba Firebase config na Firestore read rules.</p>';
+ }
 }
 
 $("searchBox").addEventListener("input", e => {
-  const term = e.target.value.toLowerCase();
-
-  renderMovies(movies.filter(m =>
-    `${m.title||""} ${m.category||""} ${m.translatorName||""}`
-      .toLowerCase().includes(term)
-  ));
+ const term = e.target.value.toLowerCase();
+ renderMovies(movies.filter(m =>
+  `${m.title||""} ${m.category||""} ${m.translatorName||""}`
+  .toLowerCase().includes(term)
+ ));
 });
 
+/* ADMIN LOGIN */
 async function refreshAuthUI() {
-  const {data:{session}} = await supabase.auth.getSession();
-  const firebaseUser = firebaseAuth?.currentUser;
-  const loggedIn = !!session && !!firebaseUser;
+ const {data:{session}} = await supabase.auth.getSession();
+ const firebaseUser = firebaseAuth?.currentUser;
+ const loggedIn = !!session && !!firebaseUser;
+ setAdmin(loggedIn);
 
-  setAdmin(loggedIn);
-
-  if (loggedIn) {
-    $("adminWelcome").textContent =
-      "Winjiye nka admin: " + (session.user.email || "");
-  }
+ if (loggedIn) {
+  $("adminWelcome").textContent =
+  "Winjiye nka admin: " + (session.user.email || "");
+ }
 }
 
 $("loginBtn").addEventListener("click", async () => {
-  const email = $("adminEmail").value.trim();
-  const password = $("adminPassword").value;
+ const email = $("adminEmail").value.trim();
+ const password = $("adminPassword").value;
 
-  if (!email || !password) {
-    $("loginStatus").textContent = "Andika email na password.";
-    return;
-  }
+ if (!email || !password) {
+  $("loginStatus").textContent = "Andika email na password.";
+  return;
+ }
 
-  $("loginBtn").disabled = true;
-  $("loginStatus").textContent = "Birimo kugenzurwa...";
+ if (!firebaseAuth) {
+  $("loginStatus").textContent =
+  "Firebase config iracyabura. Tugomba kubanza kuyuzuza.";
+  return;
+ }
 
-  try {
-    await signInWithEmailAndPassword(firebaseAuth, email, password);
+ $("loginBtn").disabled = true;
+ $("loginStatus").textContent = "Birimo kugenzurwa...";
 
-    const sb = await supabase.auth.signInWithPassword({
-      email,
-      password
-    });
+ try {
+  await signInWithEmailAndPassword(firebaseAuth,email,password);
 
-    if (sb.error) {
-      throw new Error("Supabase login yanze: " + sb.error.message);
-    }
+  const sb = await supabase.auth.signInWithPassword({email,password});
+  if (sb.error) throw new Error("Supabase login yanze: " + sb.error.message);
 
-    $("loginStatus").textContent = "Login successful!";
-    await refreshAuthUI();
+  $("loginStatus").textContent = "Login successful!";
+  await refreshAuthUI();
 
-  } catch (e) {
-    console.error(e);
-
-    await signOut(firebaseAuth).catch(()=>{});
-    await supabase.auth.signOut().catch(()=>{});
-
-    $("loginStatus").textContent = "Login yanze: " + e.message;
-
-  } finally {
-    $("loginBtn").disabled = false;
-  }
+ } catch (e) {
+  console.error(e);
+  await signOut(firebaseAuth).catch(()=>{});
+  await supabase.auth.signOut().catch(()=>{});
+  $("loginStatus").textContent = "Login yanze: " + e.message;
+ } finally {
+  $("loginBtn").disabled = false;
+ }
 });
 
 $("logoutBtn").addEventListener("click", async () => {
-  await signOut(firebaseAuth).catch(()=>{});
-  await supabase.auth.signOut();
-
-  setAdmin(false);
-  $("loginStatus").textContent = "Wasohotse muri Admin.";
+ await signOut(firebaseAuth).catch(()=>{});
+ await supabase.auth.signOut();
+ setAdmin(false);
+ $("loginStatus").textContent = "Wasohotse muri Admin.";
 });
 
+/* UPLOAD POSTER TO SUPABASE STORAGE */
 async function uploadPoster(file) {
-  if (!file) return "";
+ if (!file) return "";
+ if (!file.type.startsWith("image/")) {
+  throw new Error("Hitamo ifoto ya poster.");
+ }
+ if (file.size > 50 * 1024 * 1024) {
+  throw new Error("Poster irengeje 50 MB. Hitamo ntoya.");
+ }
 
-  if (!file.type.startsWith("image/")) {
-    throw new Error("Hitamo ifoto ya poster.");
-  }
+ const extension = (file.name.split(".").pop() || "jpg")
+ .toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
 
-  if (file.size > 50 * 1024 * 1024) {
-    throw new Error("Poster irengeje 50 MB. Hitamo ntoya.");
-  }
+ const path = `posters/${Date.now()}-${crypto.randomUUID()}.${extension}`;
 
-  const extension = (file.name.split(".").pop() || "jpg")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g,"") || "jpg";
+ const {data,error} = await supabase.storage
+ .from("movie-posters")
+ .upload(path,file,{contentType:file.type,upsert:false});
 
-  const path = `posters/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+ if (error) throw new Error("Poster upload yanze: " + error.message);
 
-  const {data,error} = await supabase.storage
-    .from("movie-posters")
-    .upload(path,file,{
-      contentType:file.type,
-      upsert:false
-    });
+ const {data:publicData} = supabase.storage
+ .from("movie-posters").getPublicUrl(data.path);
 
-  if (error) {
-    throw new Error("Poster upload yanze: " + error.message);
-  }
+ if (!publicData?.publicUrl) {
+  throw new Error("Poster public URL ntiyabonetse. Reba ko bucket ari Public.");
+ }
 
-  const {data:publicData} = supabase.storage
-    .from("movie-posters")
-    .getPublicUrl(data.path);
-
-  if (!publicData?.publicUrl) {
-    throw new Error("Poster public URL ntiyabonetse. Reba ko bucket ari Public.");
-  }
-
-  return publicData.publicUrl;
+ return publicData.publicUrl;
 }
 
-async function callUploader(action, payload, token, chunk = null, partNumber = null) {
-  const headers = {
-    Authorization:`Bearer ${token}`
+/* SEND REQUEST TO KAREEMUPLOAD EDGE FUNCTION */
+async function callUploader(action,payload,token,chunk=null,partNumber=null) {
+ const headers = {
+  Authorization:`Bearer ${token}`,
+  apikey:SUPABASE_KEY
+ };
+
+ let options;
+
+ if (chunk) {
+  const form = new FormData();
+  form.append("chunk",chunk,"chunk.bin");
+  form.append("partNumber",String(partNumber));
+  form.append("action",action);
+  form.append("identifier",payload.identifier);
+  form.append("filename",payload.filename);
+  form.append("uploadId",payload.uploadId);
+
+  options = {
+   method:"POST",
+   headers,
+   body:form
   };
+ } else {
+  options = {
+   method:"POST",
+   headers:{...headers,"Content-Type":"application/json"},
+   body:JSON.stringify({action,...payload})
+  };
+ }
 
-  let options;
+ const response = await fetch(UPLOAD_FUNCTION_URL,options);
+ const result = await response.json().catch(()=>({}));
 
-  if (chunk) {
-    const form = new FormData();
+ if (!response.ok || result.success === false) {
+  throw new Error(result.error || result.message ||
+  `KareemUpload error ${response.status}`);
+ }
 
-    form.append("chunk", chunk, "chunk.bin");
-    form.append("partNumber", String(partNumber));
-    form.append("action", action);
-    form.append("identifier", payload.identifier);
-    form.append("filename", payload.filename);
-    form.append("uploadId", payload.uploadId);
-
-    options = {
-      method:"POST",
-      headers,
-      body:form
-    };
-
-  } else {
-    options = {
-      method:"POST",
-      headers:{
-        ...headers,
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        action,
-        ...payload
-      })
-    };
-  }
-
-  const response = await fetch(UPLOAD_FUNCTION_URL, options);
-  const result = await response.json().catch(()=>({}));
-
-  if (!response.ok || result.success === false) {
-    throw new Error(
-      result.error || result.message || `KareemUpload error ${response.status}`
-    );
-  }
-
-  return result;
+ return result;
 }
 
-$("uploadForm").addEventListener("submit", async e => {
-  e.preventDefault();
+/* UPLOAD MOVIE */
+$("uploadForm").addEventListener("submit",async e => {
+ e.preventDefault();
 
-  if (!db || !firebaseAuth) {
-    showUpload("Firebase ntirimo gukora. Banza urebe amakuru ya Firebase.");
-    return;
+ if (!db || !firebaseAuth) {
+  showUpload("Firebase config ntiruzura. Banza wuzuze amakuru ya Firebase.");
+  return;
+ }
+
+ const video = $("videoFile").files[0];
+
+ if (!video) {
+  showUpload("Banza uhitemo video.");
+  return;
+ }
+
+ if (!$("rightsCheck").checked) {
+  showUpload("Emeza ko ufite uburenganzira bwo gusangiza iyi film.");
+  return;
+ }
+
+ const {data:{session}} = await supabase.auth.getSession();
+ const firebaseUser = firebaseAuth.currentUser;
+
+ if (!session || !firebaseUser) {
+  showUpload("Banza winjire nka admin muri Firebase na Supabase.");
+  return;
+ }
+
+ if ((session.user.email || "").toLowerCase() !==
+     (firebaseUser.email || "").toLowerCase()) {
+  showUpload("Konti za Firebase na Supabase ntizihuye. Sohoka wongere winjire ukoresheje email imwe.");
+  return;
+ }
+
+ const title = $("movieTitle").value.trim();
+ const identifier = makeIdentifier(title);
+ const filename = makeFilename(video.name);
+
+ const btn = $("uploadBtn");
+ const bar = $("progressBar");
+
+ btn.disabled = true;
+ bar.style.width = "0%";
+
+ let uploadId = null;
+ let posterUrl = "";
+
+ try {
+  if ($("posterFile").files[0]) {
+   showUpload("1/4: Kohereza poster muri Supabase Storage...");
+   posterUrl = await uploadPoster($("posterFile").files[0]);
   }
 
-  const video = $("videoFile").files[0];
+  showUpload("2/4: Gutegura kohereza video kuri Internet Archive...");
 
-  if (!video) {
-    showUpload("Banza uhitemo video.");
-    return;
+  const started = await callUploader("start",{
+   identifier,
+   filename,
+   contentType:video.type || "application/octet-stream",
+   title
+  },session.access_token);
+
+  uploadId = started.uploadId;
+
+  if (!uploadId) {
+   throw new Error("Backend ntiyagaruye uploadId. Reba KareemUpload.");
   }
 
-  if (!$("rightsCheck").checked) {
-    showUpload("Emeza ko ufite uburenganzira bwo gusangiza iyi film.");
-    return;
+  const chunkSize = 10 * 1024 * 1024;
+  const totalParts = Math.ceil(video.size / chunkSize);
+  const parts = [];
+
+  for (let i=0;i<totalParts;i++) {
+   const chunk = video.slice(
+    i*chunkSize,
+    Math.min((i+1)*chunkSize,video.size)
+   );
+
+   showUpload(`3/4: Kohereza video igice ${i+1}/${totalParts}...`);
+
+   const part = await callUploader(
+    "part",
+    {identifier,filename,uploadId},
+    session.access_token,
+    chunk,
+    i+1
+   );
+
+   if (!part.ETag) {
+    throw new Error(`Internet Archive ntiyagaruye ETag ku gice ${i+1}.`);
+   }
+
+   parts.push({
+    PartNumber:part.PartNumber || i+1,
+    ETag:part.ETag
+   });
+
+   bar.style.width =
+   `${Math.round(((i+1)/totalParts)*85)}%`;
   }
 
-  const {data:{session}} = await supabase.auth.getSession();
-  const firebaseUser = firebaseAuth.currentUser;
+  showUpload("4/4: Kurangiza upload no kubika amakuru muri Firestore...");
 
-  if (!session || !firebaseUser) {
-    showUpload("Banza winjire nka admin muri Firebase na Supabase.");
-    return;
+  const completed = await callUploader("complete",{
+   identifier,
+   filename,
+   uploadId,
+   parts
+  },session.access_token);
+
+  const videoUrl = safeUrl(completed.url);
+
+  if (!videoUrl) {
+   throw new Error("Upload yarangiye ariko URL ya video ntiyabonetse.");
   }
 
-  if ((session.user.email || "").toLowerCase() !==
-      (firebaseUser.email || "").toLowerCase()) {
-    showUpload("Konti za Firebase na Supabase ntizihuye. Sohoka wongere winjire ukoresheje email imwe.");
-    return;
+  await addDoc(collection(db,"movies"),{
+   title,
+   category:$("category").value,
+   description:$("description").value.trim(),
+   translatorName:$("translatorName").value.trim(),
+   imageUrl:posterUrl,
+   videoUrl,
+   downloadUrl:videoUrl,
+   archiveIdentifier:identifier,
+   filename,
+   createdAt:serverTimestamp()
+  });
+
+  bar.style.width = "100%";
+
+  showUpload("Byagenze neza! Poster yabitswe muri Supabase, video yoherejwe kuri Internet Archive, amakuru abikwa muri Firestore.");
+
+  $("uploadForm").reset();
+  await loadMovies();
+
+ } catch (err) {
+  console.error(err);
+  showUpload("Upload yanze: " + err.message);
+
+  if (uploadId) {
+   try {
+    await callUploader("abort",{
+     identifier,filename,uploadId
+    },session.access_token);
+   } catch (abortError) {
+    console.warn("Multipart abort failed:",abortError);
+   }
   }
-
-  const title = $("movieTitle").value.trim();
-  const identifier = makeIdentifier(title);
-  const filename = makeFilename(video.name);
-
-  const btn = $("uploadBtn");
-  const bar = $("progressBar");
-
-  btn.disabled = true;
-  bar.style.width = "0%";
-
-  let uploadId = null;
-  let posterUrl = "";
-
-  try {
-    if ($("posterFile").files[0]) {
-      showUpload("1/4: Kohereza poster muri Supabase Storage...");
-      posterUrl = await uploadPoster($("posterFile").files[0]);
-    }
-
-    showUpload("2/4: Gutegura kohereza video kuri Internet Archive...");
-
-    const started = await callUploader(
-      "start",
-      {
-        identifier,
-        filename,
-        contentType:video.type || "application/octet-stream",
-        title
-      },
-      session.access_token
-    );
-
-    uploadId = started.uploadId;
-
-    if (!uploadId) {
-      throw new Error("Backend ntiyagaruye uploadId. Reba KareemUpload.");
-    }
-
-    const chunkSize = 10 * 1024 * 1024;
-    const totalParts = Math.ceil(video.size / chunkSize);
-    const parts = [];
-
-    for (let i=0; i<totalParts; i++) {
-      const chunk = video.slice(
-        i*chunkSize,
-        Math.min((i+1)*chunkSize,video.size)
-      );
-
-      showUpload(`3/4: Kohereza video igice ${i+1}/${totalParts}...`);
-
-      const part = await callUploader(
-        "part",
-        {identifier,filename,uploadId},
-        session.access_token,
-        chunk,
-        i+1
-      );
-
-      if (!part.ETag) {
-        throw new Error(`Internet Archive ntiyagaruye ETag ku gice ${i+1}.`);
-      }
-
-      parts.push({
-        PartNumber:part.PartNumber || i+1,
-        ETag:part.ETag
-      });
-
-      bar.style.width =
-        `${Math.round(((i+1)/totalParts)*85)}%`;
-    }
-
-    showUpload("4/4: Kurangiza upload no kubika amakuru muri Firestore...");
-
-    const completed = await callUploader(
-      "complete",
-      {identifier,filename,uploadId,parts},
-      session.access_token
-    );
-
-    const videoUrl = safeUrl(completed.url);
-
-    if (!videoUrl) {
-      throw new Error("Upload yarangiye ariko URL ya video ntiyabonetse.");
-    }
-
-    await addDoc(collection(db,"movies"),{
-      title,
-      category:$("category").value,
-      description:$("description").value.trim(),
-      translatorName:$("translatorName").value.trim(),
-      imageUrl:posterUrl,
-      videoUrl,
-      downloadUrl:videoUrl,
-      archiveIdentifier:identifier,
-      filename,
-      createdAt:serverTimestamp()
-    });
-
-    bar.style.width = "100%";
-
-    showUpload("Byagenze neza! Poster yabitswe muri Supabase, video yoherejwe kuri Internet Archive, amakuru abikwa muri Firestore.");
-
-    $("uploadForm").reset();
-    await loadMovies();
-
-  } catch (err) {
-    console.error(err);
-    showUpload("Upload yanze: " + err.message);
-
-    if (uploadId) {
-      try {
-        await callUploader(
-          "abort",
-          {identifier,filename,uploadId},
-          session.access_token
-        );
-      } catch (abortError) {
-        console.warn("Multipart abort failed:",abortError);
-      }
-    }
-
-  } finally {
-    btn.disabled = false;
-  }
+ } finally {
+  btn.disabled = false;
+ }
 });
 
 await refreshAuthUI();
 await loadMovies();
-
 </script>
 </body>
 </html>
