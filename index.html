@@ -144,11 +144,10 @@ footer{text-align:center;color:var(--muted);padding:30px}
 
  <div id="loginArea">
   <p class="muted">
-   Injira ukoresheje konti ya admin. Email na password
-   bigomba kuba bihuye muri Firebase Auth na Supabase Auth.
+   Injira ukoresheje email ya admin yemerewe.
   </p>
 
-  <label for="adminEmail">Email</label>
+  <label for="adminEmail">Admin Email</label>
   <input id="adminEmail" type="email" autocomplete="username"
    placeholder="Admin email">
 
@@ -254,6 +253,12 @@ import {
 
 import { createClient } from
  "https://esm.sh/@supabase/supabase-js@2";
+
+/* ADMIN RESTRICTION */
+
+const ADMIN_EMAIL = "karimnsabimana15@gmail.com";
+
+const ADMIN_UID = "UQ97fRMlj0RjlLI1ESRJLAz32bk1";
 
 /* SUPABASE CONFIGURATION */
 
@@ -466,7 +471,13 @@ $("searchBox").addEventListener("input",e=>{
  renderMovies(filtered);
 });
 
-/* AUTHENTICATION */
+/* ADMIN AUTHENTICATION */
+
+function isCorrectFirebaseAdmin(user) {
+ return !!user &&
+  user.uid === ADMIN_UID &&
+  (user.email || "").toLowerCase() === ADMIN_EMAIL;
+}
 
 async function refreshAuthUI() {
  if(authCheckRunning) return;
@@ -480,6 +491,11 @@ async function refreshAuthUI() {
 
   const firebaseUser = firebaseAuth.currentUser;
 
+  if(!isCorrectFirebaseAdmin(firebaseUser)) {
+   setAdmin(false);
+   return;
+  }
+
   const {data,error} = await supabase.auth.getSession();
 
   if(error) throw error;
@@ -487,16 +503,14 @@ async function refreshAuthUI() {
   const session = data?.session;
 
   const loggedIn =
-   !!firebaseUser &&
    !!session?.user &&
-   (firebaseUser.email || "").toLowerCase() ===
-   (session.user.email || "").toLowerCase();
+   (session.user.email || "").toLowerCase() === ADMIN_EMAIL;
 
   setAdmin(loggedIn);
 
   if(loggedIn) {
    $("adminWelcome").textContent =
-    "Winjiye nka admin: " + firebaseUser.email;
+    "Winjiye nka admin: " + ADMIN_EMAIL;
   }
 
  } catch(error) {
@@ -518,14 +532,20 @@ if(firebaseAuth) {
  });
 }
 
-/* LOGIN */
+/* ADMIN LOGIN */
 
 $("loginBtn").addEventListener("click",async()=>{
- const email = $("adminEmail").value.trim();
+ const email = $("adminEmail").value.trim().toLowerCase();
  const password = $("adminPassword").value;
 
  if(!email || !password) {
   $("loginStatus").textContent = "Andika email na password.";
+  return;
+ }
+
+ if(email !== ADMIN_EMAIL) {
+  $("loginStatus").textContent =
+   "Iyi email ntiyemerewe kwinjira muri Admin.";
   return;
  }
 
@@ -538,12 +558,27 @@ $("loginBtn").addEventListener("click",async()=>{
  $("loginStatus").textContent = "Birimo kugenzurwa...";
 
  try {
-  await signInWithEmailAndPassword(
+
+  /* CHECK FIREBASE ACCOUNT */
+
+  const credential = await signInWithEmailAndPassword(
    firebaseAuth,email,password
   );
 
+  const firebaseUser = credential.user;
+
+  if(!isCorrectFirebaseAdmin(firebaseUser)) {
+   await signOut(firebaseAuth);
+   throw new Error(
+    "Firebase UID ntihuye na admin wemerewe."
+   );
+  }
+
+  /* CHECK SUPABASE ACCOUNT */
+
   const sb = await supabase.auth.signInWithPassword({
-   email,password
+   email:ADMIN_EMAIL,
+   password
   });
 
   if(sb.error) {
@@ -552,14 +587,30 @@ $("loginBtn").addEventListener("click",async()=>{
    );
   }
 
+  if(
+   (sb.data.user?.email || "").toLowerCase() !== ADMIN_EMAIL
+  ) {
+   throw new Error("Supabase account ntabwo ari admin.");
+  }
+
   $("loginStatus").textContent = "Login successful!";
+
+  authReady = true;
   await refreshAuthUI();
+
+  if($("adminArea").classList.contains("hidden")) {
+   throw new Error(
+    "Konti za Firebase na Supabase ntizemejwe neza."
+   );
+  }
 
  } catch(error) {
   console.error(error);
 
   await signOut(firebaseAuth).catch(()=>{});
   await supabase.auth.signOut().catch(()=>{});
+
+  setAdmin(false);
 
   $("loginStatus").textContent =
    "Login yanze: " + error.message;
@@ -685,15 +736,13 @@ $("uploadForm").addEventListener("submit",async e=>{
   return;
  }
 
- const video = $("videoFile").files[0];
+ /* VERIFY ADMIN AGAIN BEFORE UPLOAD */
 
- if(!video) {
-  showUpload("Banza uhitemo video.");
-  return;
- }
+ const firebaseUser = firebaseAuth.currentUser;
 
- if(!$("rightsCheck").checked) {
-  showUpload("Emeza ko ufite uburenganzira bwo gusangiza iyi film.");
+ if(!isCorrectFirebaseAdmin(firebaseUser)) {
+  showUpload("Nturi admin wemerewe. Ongera winjire.");
+  setAdmin(false);
   return;
  }
 
@@ -705,18 +754,22 @@ $("uploadForm").addEventListener("submit",async e=>{
   return;
  }
 
- const firebaseUser = firebaseAuth.currentUser;
-
- if(!firebaseUser) {
-  showUpload("Banza winjire muri Firebase.");
+ if(
+  (session.user.email || "").toLowerCase() !== ADMIN_EMAIL
+ ) {
+  showUpload("Konti ya Supabase ntabwo ari admin.");
   return;
  }
 
- if(
-  (session.user.email || "").toLowerCase() !==
-  (firebaseUser.email || "").toLowerCase()
- ) {
-  showUpload("Konti za Firebase na Supabase ntizihuye.");
+ const video = $("videoFile").files[0];
+
+ if(!video) {
+  showUpload("Banza uhitemo video.");
+  return;
+ }
+
+ if(!$("rightsCheck").checked) {
+  showUpload("Emeza ko ufite uburenganzira bwo gusangiza iyi film.");
   return;
  }
 
@@ -739,6 +792,7 @@ $("uploadForm").addEventListener("submit",async e=>{
  let posterUrl = "";
 
  try {
+
   /* STEP 1: POSTER */
 
   if($("posterFile").files[0]) {
