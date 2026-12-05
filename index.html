@@ -257,7 +257,6 @@ import { createClient } from
 /* ADMIN RESTRICTION */
 
 const ADMIN_EMAIL = "karimnsabimana15@gmail.com";
-
 const ADMIN_UID = "UQ97fRMlj0RjlLI1ESRJLAz32bk1";
 
 /* SUPABASE CONFIGURATION */
@@ -559,8 +558,6 @@ $("loginBtn").addEventListener("click",async()=>{
 
  try {
 
-  /* CHECK FIREBASE ACCOUNT */
-
   const credential = await signInWithEmailAndPassword(
    firebaseAuth,email,password
   );
@@ -573,8 +570,6 @@ $("loginBtn").addEventListener("click",async()=>{
     "Firebase UID ntihuye na admin wemerewe."
    );
   }
-
-  /* CHECK SUPABASE ACCOUNT */
 
   const sb = await supabase.auth.signInWithPassword({
    email:ADMIN_EMAIL,
@@ -630,17 +625,27 @@ $("logoutBtn").addEventListener("click",async()=>{
  $("loginStatus").textContent = "Wasohotse muri Admin.";
 });
 
-/* UPLOAD POSTER */
+/* UPDATED POSTER UPLOAD */
 
 async function uploadPoster(file) {
- if(!file) return "";
 
- if(!file.type.startsWith("image/")) {
+ if (!file) return "";
+
+ if (!file.type.startsWith("image/")) {
   throw new Error("Hitamo ifoto ya poster.");
  }
 
- if(file.size > 50*1024*1024) {
-  throw new Error("Poster irengeje 50 MB. Hitamo ntoya.");
+ if (file.size > 10 * 1024 * 1024) {
+  throw new Error("Poster irengeje 10 MB. Hitamo ntoya.");
+ }
+
+ const {data,error:sessionError} =
+  await supabase.auth.getSession();
+
+ if (sessionError || !data.session) {
+  throw new Error(
+   "Supabase session ntibonetse. Ongera winjire."
+  );
  }
 
  const extension =
@@ -649,28 +654,50 @@ async function uploadPoster(file) {
    .replace(/[^a-z0-9]/g,"") || "jpg";
 
  const path =
-  `posters/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+  "posters/" + Date.now() + "-" +
+  crypto.randomUUID() + "." + extension;
 
- const {data,error} = await supabase.storage
-  .from("movie-posters")
-  .upload(path,file,{
-   contentType:file.type,
-   upsert:false
+ const uploadUrl =
+  SUPABASE_URL +
+  "/storage/v1/object/movie-posters/" +
+  path.split("/").map(encodeURIComponent).join("/");
+
+ let response;
+
+ try {
+
+  response = await fetch(uploadUrl,{
+   method:"POST",
+   headers:{
+    apikey:SUPABASE_KEY,
+    Authorization:"Bearer " + data.session.access_token,
+    "Content-Type":file.type,
+    "x-upsert":"false"
+   },
+   body:file
   });
 
- if(error) {
-  throw new Error("Poster upload yanze: " + error.message);
+ } catch(err) {
+
+  throw new Error(
+   "Supabase ntishoboye kugerwaho. Reba internet, Supabase URL na CORS. " +
+   err.message
+  );
+
  }
 
- const {data:publicData} = supabase.storage
-  .from("movie-posters")
-  .getPublicUrl(data.path);
+ const result = await response.json().catch(()=>({}));
 
- if(!publicData?.publicUrl) {
-  throw new Error("Poster public URL ntiyabonetse.");
+ if(!response.ok) {
+  throw new Error(
+   "Storage error " + response.status + ": " +
+   (result.message || result.error || "Unknown error")
+  );
  }
 
- return publicData.publicUrl;
+ return SUPABASE_URL +
+  "/storage/v1/object/public/movie-posters/" +
+  path.split("/").map(encodeURIComponent).join("/");
 }
 
 /* CALL EDGE FUNCTION */
@@ -678,6 +705,7 @@ async function uploadPoster(file) {
 async function callUploader(
  action,payload,token,chunk=null,partNumber=null
 ) {
+
  const headers = {
   Authorization:`Bearer ${token}`,
   apikey:SUPABASE_KEY
@@ -686,6 +714,7 @@ async function callUploader(
  let options;
 
  if(chunk) {
+
   const form = new FormData();
 
   form.append("chunk",chunk,"chunk.bin");
@@ -702,6 +731,7 @@ async function callUploader(
   };
 
  } else {
+
   options = {
    method:"POST",
    headers:{
@@ -710,6 +740,7 @@ async function callUploader(
    },
    body:JSON.stringify({action,...payload})
   };
+
  }
 
  const response = await fetch(UPLOAD_FUNCTION_URL,options);
@@ -729,14 +760,13 @@ async function callUploader(
 /* UPLOAD MOVIE */
 
 $("uploadForm").addEventListener("submit",async e=>{
+
  e.preventDefault();
 
  if(!db || !firebaseAuth) {
   showUpload("Firebase config ntiruzura.");
   return;
  }
-
- /* VERIFY ADMIN AGAIN BEFORE UPLOAD */
 
  const firebaseUser = firebaseAuth.currentUser;
 
@@ -796,8 +826,13 @@ $("uploadForm").addEventListener("submit",async e=>{
   /* STEP 1: POSTER */
 
   if($("posterFile").files[0]) {
+
    showUpload("1/4: Kohereza poster muri Supabase Storage...");
-   posterUrl = await uploadPoster($("posterFile").files[0]);
+
+   posterUrl = await uploadPoster(
+    $("posterFile").files[0]
+   );
+
   }
 
   /* STEP 2: START */
@@ -838,6 +873,7 @@ $("uploadForm").addEventListener("submit",async e=>{
   const parts = [];
 
   for(let i=0;i<totalParts;i++) {
+
    const chunk = video.slice(
     i*chunkSize,
     Math.min((i+1)*chunkSize,video.size)
@@ -936,6 +972,7 @@ $("uploadForm").addEventListener("submit",async e=>{
   await loadMovies();
 
  } catch(error) {
+
   console.error("Upload error:",error);
 
   showUpload(
@@ -946,22 +983,31 @@ $("uploadForm").addEventListener("submit",async e=>{
   );
 
   if(uploadId && !uploadCompleted) {
+
    try {
+
     await callUploader(
      "abort",
      {identifier,filename,uploadId},
      session.access_token
     );
+
    } catch(abortError) {
+
     console.warn(
      "Multipart abort failed:",abortError
     );
+
    }
+
   }
 
  } finally {
+
   btn.disabled = false;
+
  }
+
 });
 
 /* INITIAL LOAD */
