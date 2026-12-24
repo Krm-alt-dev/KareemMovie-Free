@@ -703,14 +703,16 @@ async function uploadFileToWorker(file,title,onProgress){
    etag:result.etag
   });
 
+  const percent=Math.round((end/file.size)*100);
+
   if(onProgress){
-   onProgress(Math.round((end/file.size)*100),partNumber,totalParts);
+   onProgress(percent,partNumber,totalParts);
   }
 
   showUpload(
    "Kohereza: "+filename+
    "\nIgice: "+partNumber+" / "+totalParts+
-   "\nByoherejwe: "+Math.round(end/file.size*100)+"%"
+   "\nByoherejwe: "+percent+"%"
   );
  }
 
@@ -733,11 +735,12 @@ async function uploadFileToWorker(file,title,onProgress){
   throw new Error("Worker ntiyagaruye downloadURL yemewe.");
  }
 
+ /* FIXED DOWNLOAD URL RETURN */
  return {
   identifier:completed.identifier||identifier,
   filename:completed.filename||filename,
   videoUrl:downloadURL,
-  downloadUrl,
+  downloadUrl:downloadURL,
   itemURL:safeUrl(completed.itemURL)
  };
 }
@@ -771,14 +774,18 @@ $("uploadMovieBtn").addEventListener("click",async()=>{
 
   if(poster){
    showUpload("1/3: Kohereza poster kuri Internet Archive...");
-   const pr=await uploadFileToWorker(poster,title+" Poster");
+
+   const pr=await uploadFileToWorker(poster,title+" Poster",percent=>{
+    setProgress(percent*0.1);
+   });
+
    posterUrl=pr.downloadUrl;
   }
 
   showUpload("2/3: Kohereza video kuri Internet Archive...");
 
   const vr=await uploadFileToWorker(video,title,(percent)=>{
-   setProgress( poster ? 50+percent*0.45 : percent*0.85 );
+   setProgress(poster ? 10+percent*0.8 : percent*0.85);
   });
 
   setProgress(90);
@@ -835,7 +842,7 @@ $("createSeriesBtn").addEventListener("click",async()=>{
   showUpload("Kohereza poster ya Series kuri Internet Archive...");
 
   const posterResult=await uploadFileToWorker(poster,title+" Series Poster",percent=>{
-   setProgress(percent*0.8);
+   setProgress(5+percent*0.75);
   });
 
   showUpload("Kubika Series muri Firestore...");
@@ -908,7 +915,7 @@ $("uploadEpisodeBtn").addEventListener("click",async()=>{
   showUpload("Kohereza video ya Episode kuri Internet Archive...");
 
   const result=await uploadFileToWorker(video,fullTitle,percent=>{
-   setProgress(percent*0.85);
+   setProgress(5+percent*0.85);
   });
 
   showUpload("Kubika Episode muri Firestore...");
