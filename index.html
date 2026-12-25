@@ -16,7 +16,7 @@ header{background:var(--panel);padding:15px 4%;display:flex;gap:15px;align-items
 input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0b1220;color:#fff;margin:6px 0 12px}
 input[type=file]{padding:9px}input[type=checkbox]{width:auto;margin-right:8px}
 button,.btn{display:inline-block;border:0;border-radius:8px;padding:11px 15px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
-button.secondary{background:#334155}button:disabled{opacity:.55;cursor:not-allowed}
+button.secondary{background:#334155}button.danger{background:#991b1b}button:disabled{opacity:.55;cursor:not-allowed}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px}
 .movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -34,6 +34,8 @@ footer{text-align:center;color:var(--muted);padding:30px}.rights{display:flex;al
 .series-info h3{margin:4px 0 8px}.season-box{border-top:1px solid var(--line);padding:13px}.season-title{font-size:16px;margin:5px 0 12px;color:#ff7777}
 .episode{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-top:1px solid #283449}
 .episode-info{min-width:150px;flex:1}.episode-info strong{display:block;margin-bottom:5px}.episode-info small{color:var(--muted)}.episode .actions{margin:0}
+.manage-item{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.manage-item>div:first-child{min-width:160px;flex:1}.manage-item small{color:var(--muted)}
 @media(max-width:420px){.series-top{grid-template-columns:95px 1fr}}
 </style>
 </head>
@@ -98,6 +100,11 @@ footer{text-align:center;color:var(--muted);padding:30px}.rights{display:flex;al
    <button id="uploadEpisodeBtn" type="button">UPLOAD EPISODE</button>
   </div>
   <div class="progress"><span id="progressBar"></span></div><div class="status" id="uploadStatus" role="status">Witeguye kohereza filime.</div>
+  <div class="panel">
+   <div class="section-head"><h3>Content Manager</h3><button id="refreshAdminBtn" type="button" class="secondary">REFRESH</button></div>
+   <p class="muted">Hindura title/description cyangwa usibe record muri Firestore. Gusiba record ntibisiba file iri kuri Internet Archive.</p>
+   <div id="manageList"><p class="muted">Admin niyinjira, content izagaragara hano.</p></div>
+  </div>
  </div>
 </section>
 </main>
@@ -105,16 +112,14 @@ footer{text-align:center;color:var(--muted);padding:30px}.rights{display:flex;al
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getFirestore,collection,getDocs,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getFirestore,collection,getDocs,addDoc,doc,updateDoc,deleteDoc,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-/* Keep the existing authorized admin identity unchanged. */
+/* Keep the supplied admin identity unchanged. Worker ADMIN_UID must match this UID. */
 const ADMIN_EMAIL="karimnsabimana15@gmail.com";
 const FIREBASE_ADMIN_UID="ixonVSi29NY9dp8P3N2gOga6Clo2";
 const KAREEM_UPLOAD_URL="https://kareem-upload.karimnsabimana15.workers.dev";
-const PART_SIZE=25*1024*1024;
-const MAX_PART_SIZE=30*1024*1024;
-const MAX_PARTS=10000;
+const PART_SIZE=25*1024*1024,MAX_PART_SIZE=30*1024*1024,MAX_PARTS=10000;
 const MAX_FILE_SIZE=PART_SIZE*MAX_PARTS;
 const firebaseConfig={
  apiKey:"AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",
@@ -140,12 +145,11 @@ function isAdmin(u){return !!u&&u.uid===FIREBASE_ADMIN_UID&&String(u.email||"").
 function makeIdentifier(title){const slug=String(title).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,45);return "kareemmovies-"+(slug||"media")+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)}
 function makeFilename(name){return String(name||"file").normalize("NFKD").replace(/[^a-zA-Z0-9._() -]/g,"_").slice(-160)||"file.bin"}
 const placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300'%3E%3Crect width='100%25' height='100%25' fill='%23182735'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' font-size='20'%3EKM%3C/text%3E%3C/svg%3E";
-
 function isEpisode(m){return m.contentType==="episode"||!!m.seriesId}
 function isSeriesParent(m){return (m.contentType==="series"||String(m.category||"").toLowerCase()==="series")&&!isEpisode(m)}
 function movieCard(m){
  const title=safe(m.title||"Untitled"),poster=safeUrl(m.imageUrl),watch=safeUrl(m.videoUrl||m.downloadUrl),download=safeUrl(m.downloadUrl||m.videoUrl);
- return `<article class="movie"><img src="${poster||placeholder}" alt="${title}" loading="lazy"><div class="movie-info"><h3>${title}</h3><p>${safe(m.category||"Movie")}</p><p>Translator: ${safe(m.translatorName||"Not specified")}</p><p>${safe(m.description||"")}</p><div class="actions">${watch?`<a href="${watch}" target="_blank" rel="noopener noreferrer">▶ WATCH NOW</a>`:""}${download?`<a class="download" href="${download}" target="_blank" rel="noopener noreferrer">DOWNLOAD</a>`:""}</div></div></article>`
+ return `<article class="movie"><img src="${poster||placeholder}" alt="${title}" loading="lazy"><div class="movie-info"><h3>${title}</h3><p>${safe(m.category||"Movie")}</p><p>Translator: ${safe(m.translatorName||"Not specified")}</p><p>${safe(m.description||"")}</p><div class="actions">${watch?`<a href="${watch}" target="_blank" rel="noopener noreferrer">▶ WATCH NOW</a>`:""}${download?`<a class="download" href="${download}" target="_blank" rel="noopener noreferrer">DOWNLOAD</a>`:""}</div></div></article>`;
 }
 function seriesEpisodes(s,list){return list.filter(e=>isEpisode(e)&&(e.seriesId===s.id||(!e.seriesId&&e.seriesTitle===s.title)))}
 function renderSeries(list,term=""){
@@ -172,16 +176,43 @@ function refreshSeriesSelect(){
  const list=movies.filter(isSeriesParent);
  $("seriesSelect").innerHTML='<option value="">Hitamo Series</option>'+list.map(s=>`<option value="${safe(s.id)}">${safe(s.title)}</option>`).join("");
 }
+function renderManager(){
+ if(!currentAdmin)return;
+ if(!movies.length){$("manageList").innerHTML='<p class="muted">Nta content iraboneka.</p>';return}
+ $("manageList").innerHTML=movies.map(m=>{
+  const type=isEpisode(m)?"Episode":isSeriesParent(m)?"Series":"Movie";
+  const extra=isEpisode(m)?`Season ${safe(m.seasonNumber)} • Episode ${safe(m.episodeNumber)}`:"";
+  return `<div class="manage-item"><div><strong>${safe(m.title||"Untitled")}</strong><br><small>${type} ${extra} • ID: ${safe(m.id)}</small></div><div class="actions"><button type="button" class="secondary" data-edit="${safe(m.id)}">EDIT</button><button type="button" class="danger" data-delete="${safe(m.id)}">DELETE</button></div></div>`;
+ }).join("");
+ $("manageList").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editContent(b.dataset.edit)));
+ $("manageList").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteContent(b.dataset.delete)));
+}
 async function loadMovies(){
  if(!db){$("movieGrid").innerHTML='<p class="muted">Firebase ntirafunguka. Reba config.</p>';return}
- try{const snap=await getDocs(collection(db,"movies"));movies=snap.docs.map(d=>({id:d.id,...d.data()}));movies.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderMovies(movies,$("searchBox").value||"");refreshSeriesSelect()}
- catch(e){console.error("Firestore read:",e);$("movieGrid").innerHTML='<p class="muted">Ntibyashobotse gufungura movies. Reba Firestore read rules.</p>'}
+ try{const snap=await getDocs(collection(db,"movies"));movies=snap.docs.map(d=>({id:d.id,...d.data()}));movies.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderMovies(movies,$("searchBox").value||"");refreshSeriesSelect();renderManager()}
+ catch(e){console.error("Firestore read:",e);$("movieGrid").innerHTML='<p class="muted">Ntibyashobotse gufungura movies. Reba Firestore read rules.</p>';if(currentAdmin)$("manageList").textContent="Firestore read yanze: "+e.message}
+}
+async function editContent(id){
+ const item=movies.find(m=>m.id===id);if(!item)return;
+ const title=prompt("Andika title nshya:",item.title||"");if(title===null)return;
+ if(!title.trim()){alert("Title ntishobora kuba ubusa.");return}
+ const description=prompt("Andika description nshya:",item.description||"");if(description===null)return;
+ try{await updateDoc(doc(db,"movies",id),{title:title.trim().slice(0,180),description:description.trim(),updatedAt:serverTimestamp()});await loadMovies();showUpload("Content yahinduwe neza.")}
+ catch(e){alert("Guhindura byanze: "+e.message)}
+}
+async function deleteContent(id){
+ const item=movies.find(m=>m.id===id);if(!item)return;
+ const children=isSeriesParent(item)?movies.filter(e=>isEpisode(e)&&e.seriesId===id):[];
+ const msg=children.length?`Ugiye gusiba Series "${item.title}" n'ama Episode ${children.length} muri Firestore. Ibi ntibisiba files kuri Internet Archive. Komeza?`:`Ugiye gusiba "${item.title}" muri Firestore. File yo kuri Internet Archive ntizisibwa. Komeza?`;
+ if(!confirm(msg))return;
+ try{
+  const batch=writeBatch(db);batch.delete(doc(db,"movies",id));children.forEach(e=>batch.delete(doc(db,"movies",e.id)));await batch.commit();await loadMovies();showUpload("Content yasibwe muri Firestore. Files zo kuri Internet Archive zagumyeho.");
+ }catch(e){alert("Gusiba byanze: "+e.message)}
 }
 $("searchBox").addEventListener("input",e=>renderMovies(movies,e.target.value));
-
 if(auth)onAuthStateChanged(auth,async user=>{
  currentAdmin=isAdmin(user)?user:null;setAdmin(!!currentAdmin);
- if(currentAdmin)$("adminWelcome").textContent="Winjiye nka admin: "+ADMIN_EMAIL;
+ if(currentAdmin){$("adminWelcome").textContent="Winjiye nka admin: "+ADMIN_EMAIL;await loadMovies()}
  else if(user){await signOut(auth).catch(()=>{});$("loginStatus").textContent="Konti yinjiye ntabwo yemerewe kuba admin."}
 });
 $("loginBtn").addEventListener("click",async()=>{
@@ -189,10 +220,9 @@ $("loginBtn").addEventListener("click",async()=>{
  if(!email||!password){$("loginStatus").textContent="Andika email na password.";return}
  if(email!==ADMIN_EMAIL.toLowerCase()){$("loginStatus").textContent="Iyi email ntiyemerewe kwinjira muri Admin.";return}
  if(!auth){$("loginStatus").textContent="Firebase ntirafunguka.";return}
- setBusy("loginBtn",true,"CHECKING...");
- $("loginStatus").textContent="Turimo kugenzura Firebase login...";
+ setBusy("loginBtn",true,"CHECKING...");$("loginStatus").textContent="Turimo kugenzura Firebase login...";
  try{const cred=await signInWithEmailAndPassword(auth,email,password);if(!isAdmin(cred.user)){await signOut(auth);throw new Error("Admin UID ntabwo ihuye. UID yabonetse: "+cred.user.uid)}
- currentAdmin=cred.user;setAdmin(true);$("adminWelcome").textContent="Winjiye nka admin: "+ADMIN_EMAIL;$("adminPassword").value="";$("loginStatus").textContent="Login successful! Ubu uri Admin."}
+ currentAdmin=cred.user;setAdmin(true);$("adminWelcome").textContent="Winjiye nka admin: "+ADMIN_EMAIL;$("adminPassword").value="";$("loginStatus").textContent="Login successful! Ubu uri Admin.";await loadMovies()}
  catch(e){console.error(e);$("loginStatus").textContent="Login yanze: "+e.message;setAdmin(false)}
  finally{setBusy("loginBtn",false,"LOGIN")}
 });
@@ -203,33 +233,27 @@ $("forgotPasswordBtn").addEventListener("click",async()=>{
  finally{setBusy("forgotPasswordBtn",false,"FORGOT PASSWORD?")}
 });
 $("logoutBtn").addEventListener("click",async()=>{if(auth)await signOut(auth).catch(()=>{});currentAdmin=null;setAdmin(false);$("loginStatus").textContent="Wasohotse muri Admin."});
+$("refreshAdminBtn").addEventListener("click",loadMovies);
 function updateUploadMode(){const m=$("uploadMode").value;$("moviePanel").classList.toggle("hidden",m!=="movie");$("seriesPanel").classList.toggle("hidden",m!=="series");$("episodePanel").classList.toggle("hidden",m!=="episode");showUpload("Hitamo amakuru, amafoto cyangwa video, hanyuma wohereze.");setProgress(0)}
 $("uploadMode").addEventListener("change",updateUploadMode);
-
 async function getFirebaseAdminToken(){
  if(!auth||!db)throw new Error("Firebase ntirafunguka.");
- await auth.authStateReady();
- const user=auth.currentUser;
+ await auth.authStateReady();const user=auth.currentUser;
  if(!isAdmin(user)){setAdmin(false);throw new Error("Banza winjire ukoresheje Admin account yemewe.")}
- currentAdmin=user;
- return await user.getIdToken(true);
+ currentAdmin=user;return await user.getIdToken(true);
 }
 async function checkWorker(){
- let response;
- try{response=await fetch(KAREEM_UPLOAD_URL,{method:"GET",cache:"no-store"})}
+ let response;try{response=await fetch(KAREEM_UPLOAD_URL,{method:"GET",cache:"no-store"})}
  catch(e){throw new Error("Worker ntibonetse. Reba URL, internet na ALLOWED_ORIGIN. "+e.message)}
- const body=await response.text();let data;
- try{data=JSON.parse(body)}catch{throw new Error("Worker health check ntiyagaruye JSON: "+body.slice(0,200))}
+ const body=await response.text();let data;try{data=JSON.parse(body)}catch{throw new Error("Worker health check ntiyagaruye JSON: "+body.slice(0,200))}
  if(!response.ok||data.success!==true||data.status!=="online")throw new Error("Worker health check yanze (HTTP "+response.status+"): "+(data.error||body.slice(0,250)));
  return data;
 }
 async function workerRequest(action,token,{headers={},body}={}){
- const url=new URL(KAREEM_UPLOAD_URL);url.searchParams.set("action",action);
- let response;
+ const url=new URL(KAREEM_UPLOAD_URL);url.searchParams.set("action",action);let response;
  try{response=await fetch(url.toString(),{method:"POST",headers:{"Authorization":"Bearer "+token,...headers},body})}
  catch(e){throw new Error("Worker request '"+action+"' yanze kubera network/CORS. Reba ALLOWED_ORIGIN na Worker URL. "+e.message)}
- const raw=await response.text();let data;
- try{data=JSON.parse(raw)}catch{throw new Error("Worker '"+action+"' yagaruye igisubizo kitari JSON (HTTP "+response.status+"): "+raw.slice(0,350))}
+ const raw=await response.text();let data;try{data=JSON.parse(raw)}catch{throw new Error("Worker '"+action+"' yagaruye igisubizo kitari JSON (HTTP "+response.status+"): "+raw.slice(0,350))}
  if(!response.ok||data.success!==true){const details=data.details?" | "+data.details:"";throw new Error((data.error||"Worker error HTTP "+response.status)+details+" (HTTP "+response.status+")")}
  return data;
 }
@@ -247,8 +271,7 @@ async function uploadFileToWorker(file,title,onProgress){
   const result=await workerRequest("part",token,{headers:{"Content-Type":"application/octet-stream","X-Identifier":identifier,"X-Filename":filename,"X-Upload-Id":init.uploadId,"X-Part-Number":String(partNumber)},body:bytes});
   if(!result.etag)throw new Error("Worker ntiyagaruye ETag y'igice "+partNumber);
   parts.push({partNumber,etag:result.etag});
-  const pct=Math.round(end/file.size*100);
-  if(onProgress)onProgress(pct,partNumber,total);
+  const pct=Math.round(end/file.size*100);if(onProgress)onProgress(pct,partNumber,total);
   showUpload("Kohereza: "+filename+"\nIgice: "+partNumber+" / "+total+"\nByoherejwe: "+pct+"%");
  }
  showUpload("Ibice byose byoherejwe. Turimo kurangiza upload...");
@@ -259,7 +282,6 @@ async function uploadFileToWorker(file,title,onProgress){
 }
 async function saveMetadata(data){await addDoc(collection(db,"movies"),{...data,createdAt:serverTimestamp()})}
 function resetFields(ids){ids.forEach(id=>$(id).value="")}
-
 $("uploadMovieBtn").addEventListener("click",async()=>{
  setBusy("uploadMovieBtn",true,"UPLOADING...");
  try{
@@ -267,8 +289,7 @@ $("uploadMovieBtn").addEventListener("click",async()=>{
   if(!title)throw new Error("Andika izina rya Movie.");if(!video)throw new Error("Banza uhitemo video.");
   if(poster&&!poster.type.startsWith("image/"))throw new Error("Poster igomba kuba ari ifoto.");
   if(!$("movieRights").checked)throw new Error("Emeza ko ufite uburenganzira bwo gusangiza iyi film.");
-  await getFirebaseAdminToken();setProgress(0);await checkWorker();
-  let posterUrl="";
+  await getFirebaseAdminToken();setProgress(0);await checkWorker();let posterUrl="";
   if(poster){showUpload("1/3: Kohereza poster...");const p=await uploadFileToWorker(poster,title+" Poster",v=>setProgress(v*.1));posterUrl=p.downloadUrl}
   showUpload("2/3: Kohereza video...");const v=await uploadFileToWorker(video,title,p=>setProgress((poster?10:0)+p*(poster?.8:.9)));
   showUpload("3/3: Kubika amakuru muri Firestore...");
@@ -316,7 +337,6 @@ $("uploadEpisodeBtn").addEventListener("click",async()=>{
  }catch(e){console.error("Episode upload:",e);showUpload("Episode upload yanze: "+e.message)}
  finally{setBusy("uploadEpisodeBtn",false,"UPLOAD EPISODE")}
 });
-
 setAdmin(false);updateUploadMode();await loadMovies();
 </script>
 </body>
