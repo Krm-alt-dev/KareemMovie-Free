@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#08090d">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <title>KareemMovies-Free | Kinyarwanda Movies &amp; Series</title>
@@ -39,63 +39,406 @@
 </script>
 
 <style>
-:root{--bg:#080b12;--panel:#111827;--red:#ff3131;--muted:#aab4c5;--line:#283449}
+:root{
+ --bg:#08090d;
+ --panel:#11141d;
+ --panel2:#191e2a;
+ --red:#e50914;
+ --red2:#ff3131;
+ --muted:#a5adbb;
+ --line:#282e3b;
+ --gold:#f5c451;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.55}
-header{background:var(--panel);padding:15px 4%;display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-.brand{font-size:22px;font-weight:800;color:var(--red)}
-nav{display:flex;gap:15px;flex-wrap:wrap}
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.6;
+}
+
+header{
+ background:rgba(8,9,13,.97);
+ backdrop-filter:blur(15px);
+ padding:14px 5%;
+ display:flex;
+ gap:20px;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ position:sticky;
+ top:0;
+ z-index:20;
+ border-bottom:1px solid #252a35;
+}
+
+.brand{
+ font-size:23px;
+ font-weight:900;
+ color:var(--red);
+ letter-spacing:-.7px;
+}
+
+nav{
+ display:flex;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
 a{color:#fff;text-decoration:none}
-nav a:hover{color:var(--red)}
-.wrap{width:min(1150px,92%);margin:24px auto}
-.hero{padding:30px 22px;border-radius:16px;background:linear-gradient(120deg,#202b40,#101827);margin-bottom:25px}
-.hero h1{margin:0 0 8px;font-size:clamp(25px,5vw,40px)}
-.muted{color:var(--muted)}
+
+nav a{
+ font-size:14px;
+ font-weight:700;
+ color:#d6d9e0;
+ transition:.2s;
+}
+
+nav a:hover{color:var(--red2)}
+
+.wrap{
+ width:min(1250px,94%);
+ margin:25px auto;
+}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ min-height:330px;
+ padding:55px 35px;
+ border-radius:18px;
+ margin-bottom:35px;
+ background:
+ linear-gradient(90deg,rgba(5,7,12,.98),rgba(5,7,12,.72),rgba(5,7,12,.2)),
+ radial-gradient(circle at 80% 20%,#8e1724 0,#35101b 35%,#111827 75%);
+ border:1px solid #34303b;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+.hero:after{
+ content:"KAREEM MOVIES";
+ position:absolute;
+ right:25px;
+ bottom:5px;
+ font-size:clamp(35px,8vw,90px);
+ font-weight:900;
+ color:rgba(255,255,255,.045);
+ pointer-events:none;
+}
+
+.hero h1{
+ margin:0 0 10px;
+ font-size:clamp(30px,5vw,49px);
+ line-height:1.12;
+ font-weight:900;
+ max-width:650px;
+}
+
+.hero p{
+ max-width:620px;
+ color:#c2c7d1;
+ margin:8px 0 20px;
+}
+
 input,select,textarea,button{font:inherit}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0b1220;color:#fff;margin:6px 0 12px}
+
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:#0d111a;
+ color:#fff;
+ margin:6px 0 12px;
+ outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+ border-color:var(--red);
+ box-shadow:0 0 0 2px rgba(229,9,20,.13);
+}
+
 input[type=file]{padding:9px}
 input[type=checkbox]{width:auto;margin-right:8px}
-button,.btn{display:inline-block;border:0;border-radius:8px;padding:11px 15px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
-button.secondary{background:#334155}
+
+button,.btn{
+ display:inline-block;
+ border:0;
+ border-radius:8px;
+ padding:11px 16px;
+ background:var(--red);
+ color:#fff;
+ font-weight:800;
+ cursor:pointer;
+ transition:.2s;
+}
+
+button:hover,.btn:hover{
+ background:#b80710;
+ transform:translateY(-1px);
+}
+
+button.secondary{background:#30394b}
 button.danger{background:#991b1b}
 button:disabled{opacity:.55;cursor:not-allowed}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px}
-.movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.movie img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#202b40}
+
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:17px;
+}
+
+section h2{
+ font-size:25px;
+ font-weight:900;
+ margin:0 0 16px;
+ border-left:4px solid var(--red);
+ padding-left:12px;
+}
+
+#movies,#series{margin:35px 0}
+
+#movieCount,#seriesCount{
+ color:var(--muted);
+ font-size:13px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+ gap:19px;
+}
+
+.movie{
+ background:var(--panel);
+ border:1px solid #252b38;
+ border-radius:12px;
+ overflow:hidden;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+
+.movie:hover{
+ transform:translateY(-6px);
+ border-color:#71303a;
+ box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+
+.movie img{
+ width:100%;
+ aspect-ratio:2/3;
+ object-fit:cover;
+ display:block;
+ background:#202b40;
+}
+
 .movie-info{padding:12px}
-.movie h3{font-size:16px;margin:0 0 7px}
-.movie p{font-size:13px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.actions a{font-size:12px;padding:9px 10px;border-radius:7px;background:var(--red);font-weight:bold}
+
+.movie h3{
+ font-size:15px;
+ line-height:1.35;
+ margin:0 0 8px;
+ font-weight:800;
+}
+
+.movie p{
+ font-size:12px;
+ color:var(--muted);
+ margin:5px 0;
+ overflow-wrap:anywhere;
+}
+
+.actions{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+ margin-top:12px;
+}
+
+.actions a{
+ font-size:11px;
+ padding:9px 10px;
+ border-radius:6px;
+ background:var(--red);
+ font-weight:800;
+ text-align:center;
+}
+
 .actions a.download{background:#16803c}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:20px 0}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:19px;
+ margin:20px 0;
+}
+
 .hidden{display:none!important}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
-.status{padding:10px;border-radius:8px;background:#172338;color:#dce7f7;white-space:pre-wrap;font-size:13px;margin-top:10px;overflow-wrap:anywhere}
-.progress{height:9px;background:#263449;border-radius:10px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
-footer{text-align:center;color:var(--muted);padding:30px}
-.rights{display:flex;align-items:flex-start;gap:5px;color:var(--muted);font-size:13px;margin:10px 0}
+
+.row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.status{
+ padding:12px;
+ border-radius:8px;
+ background:#172338;
+ color:#dce7f7;
+ white-space:pre-wrap;
+ font-size:13px;
+ margin-top:10px;
+ overflow-wrap:anywhere;
+}
+
+.progress{
+ height:9px;
+ background:#263449;
+ border-radius:10px;
+ overflow:hidden;
+ margin:10px 0;
+}
+
+.progress span{
+ display:block;
+ height:100%;
+ width:0;
+ background:var(--red);
+ transition:width .2s;
+}
+
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:30px;
+ border-top:1px solid var(--line);
+ margin-top:45px;
+}
+
+.rights{
+ display:flex;
+ align-items:flex-start;
+ gap:5px;
+ color:var(--muted);
+ font-size:13px;
+ margin:10px 0;
+}
+
 .empty{color:var(--muted);padding:15px 0}
-.series-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}
-.series-top{display:grid;grid-template-columns:130px 1fr;gap:15px;padding:13px}
-.series-top img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
-.series-info h3{margin:4px 0 8px}
-.season-box{border-top:1px solid var(--line);padding:13px}
-.season-title{font-size:16px;margin:5px 0 12px;color:#ff7777}
-.episode{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-top:1px solid #283449}
+
+.series-card{
+ background:var(--panel);
+ border:1px solid #292f3c;
+ border-radius:13px;
+ overflow:hidden;
+ margin-bottom:20px;
+ transition:border-color .2s;
+}
+
+.series-card:hover{border-color:#71303a}
+
+.series-top{
+ display:grid;
+ grid-template-columns:145px 1fr;
+ gap:17px;
+ padding:15px;
+}
+
+.series-top img{
+ width:100%;
+ aspect-ratio:2/3;
+ object-fit:cover;
+ border-radius:8px;
+}
+
+.series-info h3{
+ margin:4px 0 8px;
+ font-size:19px;
+}
+
+.season-box{
+ border-top:1px solid var(--line);
+ padding:13px 16px;
+}
+
+.season-title{
+ font-size:16px;
+ margin:5px 0 12px;
+ color:#ff7777;
+}
+
+.episode{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ padding:12px 0;
+ border-top:1px solid #283449;
+}
+
 .episode-info{min-width:150px;flex:1}
 .episode-info strong{display:block;margin-bottom:5px}
 .episode-info small{color:var(--muted)}
 .episode .actions{margin:0}
-.manage-item{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+
+.manage-item{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ align-items:center;
+ flex-wrap:wrap;
+ padding:12px 0;
+ border-top:1px solid var(--line);
+}
+
 .manage-item>div:first-child{min-width:160px;flex:1}
 .manage-item small{color:var(--muted)}
-.seo-content{background:#111827;border:1px solid var(--line);border-radius:13px;padding:20px;margin:25px 0}
+
+.seo-content{
+ background:#10141e;
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:20px;
+ margin:25px 0;
+ color:#c4cad5;
+}
+
 .seo-content h2{color:#fff}
-@media(max-width:420px){.series-top{grid-template-columns:95px 1fr}}
+
+#admin{scroll-margin-top:90px}
+
+@media(max-width:650px){
+ header{padding:13px 4%}
+ .brand{font-size:20px}
+ nav{gap:12px}
+ nav a{font-size:13px}
+ .hero{padding:35px 20px;min-height:270px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .movie-info{padding:10px}
+ .movie h3{font-size:14px}
+ .actions a{font-size:10px;padding:8px}
+ .row{grid-template-columns:1fr}
+ .series-top{grid-template-columns:105px 1fr;gap:12px}
+ .series-info h3{font-size:16px}
+ .wrap{width:94%}
+}
+
+@media(max-width:360px){
+ .grid{gap:8px}
+ .movie-info{padding:8px}
+ .series-top{grid-template-columns:85px 1fr}
+}
 </style>
 </head>
 
@@ -114,15 +457,14 @@ footer{text-align:center;color:var(--muted);padding:30px}
 <main class="wrap">
 
 <section class="hero" id="home">
- <h1>Welcome to KareemMovies-Free</h1>
- <p class="muted">
-  Filime zisobanuwe mu Kinyarwanda. Reba filime wasangijwe
-  n'ufite uburenganzira bwo kuyisangiza abandi.
+ <h1>Discover Movies &amp; Series in Kinyarwanda</h1>
+ <p>
+  Ikaze kuri KareemMovies-Free. Vumbura filime na series,
+  urebe episodes kandi ushakishe ibyo ukunda.
  </p>
- <input id="searchBox" placeholder="Shakisha filime cyangwa series..." aria-label="Shakisha filime">
+ <input id="searchBox" placeholder="Search movies, series..." aria-label="Shakisha filime">
 </section>
 
-<!-- SEO CONTENT -->
 <section class="seo-content">
  <h2>About KareemMovies-Free</h2>
  <p>
@@ -153,7 +495,7 @@ footer{text-align:center;color:var(--muted);padding:30px}
 </section>
 
 <section id="series" class="panel">
- <h2>Series</h2>
+ <h2>Latest Series</h2>
  <div id="seriesCount" class="muted">0 series</div>
  <div id="seriesList"></div>
 </section>
@@ -346,9 +688,11 @@ function setAdmin(on){
 }
 
 function showUpload(s){$("uploadStatus").textContent=s}
+
 function setProgress(n){
  $("progressBar").style.width=Math.max(0,Math.min(100,n))+"%";
 }
+
 function setBusy(id,busy,label){
  $(id).disabled=busy;
  if(label)$(id).textContent=label;
@@ -374,7 +718,10 @@ function makeFilename(name){
 
 const placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300'%3E%3Crect width='100%25' height='100%25' fill='%23182735'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' font-size='20'%3EKM%3C/text%3E%3C/svg%3E";
 
-function isEpisode(m){return m.contentType==="episode"||!!m.seriesId}
+function isEpisode(m){
+ return m.contentType==="episode"||!!m.seriesId;
+}
+
 function isSeriesParent(m){
  return (m.contentType==="series"||String(m.category||"").toLowerCase()==="series")&&!isEpisode(m);
 }
