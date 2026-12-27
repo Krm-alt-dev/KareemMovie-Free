@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="rw">
 <head>
@@ -10,9 +9,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <title>KareemMovies-Free | Kinyarwanda Movies &amp; Series</title>
-
 <meta name="description" content="KareemMovies-Free ni urubuga rwo kuvumbura filime na series zisobanuwe mu Kinyarwanda. Shakisha movies, series na episodes, urebe cyangwa ukuremo amashusho yasangijwe n'abafite uburenganzira.">
-
 <meta name="keywords" content="KareemMovies-Free, Kinyarwanda Movies, Rwanda Movies, Kinyarwanda Series, Movies in Kinyarwanda, Watch Movies, Rwanda Series">
 
 <link rel="canonical" href="https://kareemmovie-free.karimnsabimana15.workers.dev/">
@@ -627,10 +624,12 @@ footer{
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
  getFirestore,collection,getDocs,addDoc,doc,updateDoc,
  deleteDoc,serverTimestamp,writeBatch
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
 import {
  getAuth,signInWithEmailAndPassword,signOut,
  onAuthStateChanged,sendPasswordResetEmail
@@ -641,6 +640,7 @@ const ADMIN_EMAIL="karimnsabimana15@gmail.com";
 const FIREBASE_ADMIN_UID="ixonVSi29NY9dp8P3N2gOga6Clo2";
 
 const KAREEM_UPLOAD_URL="https://kareem-upload.karimnsabimana15.workers.dev";
+
 const PART_SIZE=25*1024*1024;
 const MAX_PART_SIZE=30*1024*1024;
 const MAX_PARTS=10000;
@@ -656,6 +656,7 @@ const firebaseConfig={
 };
 
 const $=id=>document.getElementById(id);
+
 $("year").textContent=new Date().getFullYear();
 
 let db=null,auth=null,movies=[],currentAdmin=null;
@@ -687,7 +688,9 @@ function setAdmin(on){
  $("adminArea").classList.toggle("hidden",!on);
 }
 
-function showUpload(s){$("uploadStatus").textContent=s}
+function showUpload(s){
+ $("uploadStatus").textContent=s;
+}
 
 function setProgress(n){
  $("progressBar").style.width=Math.max(0,Math.min(100,n))+"%";
@@ -708,6 +711,7 @@ function makeIdentifier(title){
  .replace(/[\u0300-\u036f]/g,"")
  .replace(/[^a-z0-9]+/g,"-")
  .replace(/^-|-$/g,"").slice(0,45);
+
  return "kareemmovies-"+(slug||"media")+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
 }
 
@@ -782,6 +786,7 @@ function renderSeries(list,term=""){
     ${episodes.map(ep=>{
      const w=safeUrl(ep.videoUrl||ep.downloadUrl);
      const d=safeUrl(ep.downloadUrl||ep.videoUrl);
+
      return `<div class="episode">
       <div class="episode-info">
        <strong>Episode ${safe(ep.episodeNumber||"?")}: ${safe(ep.title||"Episode")}</strong>
@@ -817,6 +822,7 @@ function renderMovies(list,term=""){
  );
 
  $("movieCount").textContent=ms.length+" movies";
+
  $("movieGrid").innerHTML=ms.length?
   ms.map(movieCard).join(""):'<p class="empty">Nta filime zihuye n’ibyo ushakisha.</p>';
 
@@ -825,6 +831,7 @@ function renderMovies(list,term=""){
 
 function refreshSeriesSelect(){
  const list=movies.filter(isSeriesParent);
+
  $("seriesSelect").innerHTML='<option value="">Hitamo Series</option>'+
  list.map(s=>`<option value="${safe(s.id)}">${safe(s.title)}</option>`).join("");
 }
@@ -870,15 +877,23 @@ async function loadMovies(){
 
  try{
   const snap=await getDocs(collection(db,"movies"));
+
   movies=snap.docs.map(d=>({id:d.id,...d.data()}));
+
   movies.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
   renderMovies(movies,$("searchBox").value||"");
   refreshSeriesSelect();
   renderManager();
+
  }catch(e){
   console.error("Firestore read:",e);
+
   $("movieGrid").innerHTML='<p class="muted">Ntibyashobotse gufungura movies. Reba Firestore read rules.</p>';
-  if(currentAdmin)$("manageList").textContent="Firestore read yanze: "+e.message;
+
+  if(currentAdmin){
+   $("manageList").textContent="Firestore read yanze: "+e.message;
+  }
  }
 }
 
@@ -888,7 +903,11 @@ async function editContent(id){
 
  const title=prompt("Andika title nshya:",item.title||"");
  if(title===null)return;
- if(!title.trim()){alert("Title ntishobora kuba ubusa.");return}
+
+ if(!title.trim()){
+  alert("Title ntishobora kuba ubusa.");
+  return;
+ }
 
  const description=prompt("Andika description nshya:",item.description||"");
  if(description===null)return;
@@ -899,9 +918,13 @@ async function editContent(id){
    description:description.trim(),
    updatedAt:serverTimestamp()
   });
+
   await loadMovies();
   showUpload("Content yahinduwe neza.");
- }catch(e){alert("Guhindura byanze: "+e.message)}
+
+ }catch(e){
+  alert("Guhindura byanze: "+e.message);
+ }
 }
 
 async function deleteContent(id){
@@ -919,15 +942,23 @@ async function deleteContent(id){
 
  try{
   const batch=writeBatch(db);
+
   batch.delete(doc(db,"movies",id));
   children.forEach(e=>batch.delete(doc(db,"movies",e.id)));
+
   await batch.commit();
   await loadMovies();
+
   showUpload("Content yasibwe muri Firestore. Files zo kuri Internet Archive zagumyeho.");
- }catch(e){alert("Gusiba byanze: "+e.message)}
+
+ }catch(e){
+  alert("Gusiba byanze: "+e.message);
+ }
 }
 
-$("searchBox").addEventListener("input",e=>renderMovies(movies,e.target.value));
+$("searchBox").addEventListener("input",e=>
+ renderMovies(movies,e.target.value)
+);
 
 if(auth)onAuthStateChanged(auth,async user=>{
  currentAdmin=isAdmin(user)?user:null;
@@ -936,6 +967,7 @@ if(auth)onAuthStateChanged(auth,async user=>{
  if(currentAdmin){
   $("adminWelcome").textContent="Winjiye nka admin: "+ADMIN_EMAIL;
   await loadMovies();
+
  }else if(user){
   await signOut(auth).catch(()=>{});
   $("loginStatus").textContent="Konti yinjiye ntabwo yemerewe kuba admin.";
@@ -974,14 +1006,18 @@ $("loginBtn").addEventListener("click",async()=>{
 
   currentAdmin=cred.user;
   setAdmin(true);
+
   $("adminWelcome").textContent="Winjiye nka admin: "+ADMIN_EMAIL;
   $("adminPassword").value="";
   $("loginStatus").textContent="Login successful! Ubu uri Admin.";
+
   await loadMovies();
+
  }catch(e){
   console.error(e);
   $("loginStatus").textContent="Login yanze: "+e.message;
   setAdmin(false);
+
  }finally{
   setBusy("loginBtn",false,"LOGIN");
  }
@@ -989,15 +1025,20 @@ $("loginBtn").addEventListener("click",async()=>{
 
 $("forgotPasswordBtn").addEventListener("click",async()=>{
  setBusy("forgotPasswordBtn",true,"SENDING...");
+
  try{
   if(!auth)throw new Error("Firebase ntirafunguka.");
+
   await sendPasswordResetEmail(auth,ADMIN_EMAIL,{
    url:location.origin+location.pathname,
    handleCodeInApp:false
   });
+
   $("loginStatus").textContent="Password reset email yoherejwe. Reba Inbox na Spam.";
+
  }catch(e){
   $("loginStatus").textContent="Password reset yanze: "+e.message;
+
  }finally{
   setBusy("forgotPasswordBtn",false,"FORGOT PASSWORD?");
  }
@@ -1005,8 +1046,10 @@ $("forgotPasswordBtn").addEventListener("click",async()=>{
 
 $("logoutBtn").addEventListener("click",async()=>{
  if(auth)await signOut(auth).catch(()=>{});
+
  currentAdmin=null;
  setAdmin(false);
+
  $("loginStatus").textContent="Wasohotse muri Admin.";
 });
 
@@ -1014,9 +1057,11 @@ $("refreshAdminBtn").addEventListener("click",loadMovies);
 
 function updateUploadMode(){
  const m=$("uploadMode").value;
+
  $("moviePanel").classList.toggle("hidden",m!=="movie");
  $("seriesPanel").classList.toggle("hidden",m!=="series");
  $("episodePanel").classList.toggle("hidden",m!=="episode");
+
  showUpload("Hitamo amakuru, amafoto cyangwa video, hanyuma wohereze.");
  setProgress(0);
 }
@@ -1024,9 +1069,12 @@ function updateUploadMode(){
 $("uploadMode").addEventListener("change",updateUploadMode);
 
 async function getFirebaseAdminToken(){
- if(!auth||!db)throw new Error("Firebase ntirafunguka.");
+ if(!auth||!db){
+  throw new Error("Firebase ntirafunguka.");
+ }
 
  await auth.authStateReady();
+
  const user=auth.currentUser;
 
  if(!isAdmin(user)){
@@ -1035,6 +1083,7 @@ async function getFirebaseAdminToken(){
  }
 
  currentAdmin=user;
+
  return await user.getIdToken(true);
 }
 
@@ -1042,16 +1091,24 @@ async function checkWorker(){
  let response;
 
  try{
-  response=await fetch(KAREEM_UPLOAD_URL,{method:"GET",cache:"no-store"});
+  response=await fetch(KAREEM_UPLOAD_URL,{
+   method:"GET",
+   cache:"no-store"
+  });
+
  }catch(e){
   throw new Error("Worker ntibonetse. Reba URL, internet na ALLOWED_ORIGIN. "+e.message);
  }
 
  const body=await response.text();
+
  let data;
 
- try{data=JSON.parse(body)}
- catch{throw new Error("Worker health check ntiyagaruye JSON: "+body.slice(0,200))}
+ try{
+  data=JSON.parse(body);
+ }catch{
+  throw new Error("Worker health check ntiyagaruye JSON: "+body.slice(0,200));
+ }
 
  if(!response.ok||data.success!==true||data.status!=="online"){
   throw new Error("Worker health check yanze (HTTP "+response.status+"): "+(data.error||body.slice(0,250)));
@@ -1075,15 +1132,18 @@ async function workerRequest(action,token,{headers={},body}={}){
    },
    body
   });
+
  }catch(e){
   throw new Error("Worker request '"+action+"' yanze kubera network/CORS. Reba ALLOWED_ORIGIN na Worker URL. "+e.message);
  }
 
  const raw=await response.text();
+
  let data;
 
- try{data=JSON.parse(raw)}
- catch{
+ try{
+  data=JSON.parse(raw);
+ }catch{
   throw new Error("Worker '"+action+"' yagaruye igisubizo kitari JSON (HTTP "+response.status+"): "+raw.slice(0,350));
  }
 
@@ -1095,34 +1155,78 @@ async function workerRequest(action,token,{headers={},body}={}){
  return data;
 }
 
+/*
+=========================================================
+FIXED UPLOAD FUNCTION
+ANDROID CHROME FILE READING FIX
+=========================================================
+
+Important:
+- Uses the selected File directly.
+- Uses file.slice() to create each chunk.
+- Sends Blob directly through fetch().
+- Does NOT call blob.arrayBuffer().
+- Keeps the existing Worker multipart API.
+*/
+
 async function uploadFileToWorker(file,title,onProgress){
- if(!(file instanceof File)||!file.size)throw new Error("Hitamo file ifite amakuru.");
- if(file.size>MAX_FILE_SIZE)throw new Error("File irenze umubare w'ibice 10,000 yemerewe.");
+
+ if(!file || typeof file.slice!=="function" || !file.size){
+  throw new Error("Hitamo file ifite amakuru. Ongera uhitemo MP4 muri telefoni.");
+ }
+
+ if(file.size>MAX_FILE_SIZE){
+  throw new Error("File irenze umubare w'ibice 10,000 yemerewe.");
+ }
 
  const token=await getFirebaseAdminToken();
+
  const identifier=makeIdentifier(title);
  const filename=makeFilename(file.name);
  const contentType=file.type||"application/octet-stream";
 
+ // 1. Start multipart upload
  const init=await workerRequest("initiate",token,{
   headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({identifier,filename,title:String(title).slice(0,200),contentType})
+  body:JSON.stringify({
+   identifier,
+   filename,
+   title:String(title).slice(0,200),
+   contentType
+  })
  });
 
- if(!init.uploadId)throw new Error("Worker ntiyatanze Upload ID.");
+ if(!init.uploadId){
+  throw new Error("Worker ntiyatanze Upload ID.");
+ }
 
  const parts=[];
  const total=Math.ceil(file.size/PART_SIZE);
 
+ // 2. Upload each chunk as Blob
  for(let i=0;i<total;i++){
+
   const partNumber=i+1;
   const start=i*PART_SIZE;
   const end=Math.min(start+PART_SIZE,file.size);
-  const blob=file.slice(start,end);
 
-  if(blob.size>MAX_PART_SIZE)throw new Error("Igice kirenze 30 MB.");
+  // Read only the selected portion of the original file.
+  // Keep it as Blob; do not convert to ArrayBuffer.
+  const blob=file.slice(start,end,contentType);
 
-  const bytes=await blob.arrayBuffer();
+  if(!blob.size){
+   throw new Error("Igice "+partNumber+" ntigisomeka.");
+  }
+
+  if(blob.size>MAX_PART_SIZE){
+   throw new Error("Igice kirenze 30 MB.");
+  }
+
+  showUpload(
+   "Turimo kohereza: "+filename+
+   "\nIgice: "+partNumber+" / "+total+
+   "\nTegereza..."
+  );
 
   const result=await workerRequest("part",token,{
    headers:{
@@ -1132,30 +1236,50 @@ async function uploadFileToWorker(file,title,onProgress){
     "X-Upload-Id":init.uploadId,
     "X-Part-Number":String(partNumber)
    },
-   body:bytes
+   body:blob
   });
 
-  if(!result.etag)throw new Error("Worker ntiyagaruye ETag y'igice "+partNumber);
+  if(!result.etag){
+   throw new Error("Worker ntiyagaruye ETag y'igice "+partNumber);
+  }
 
-  parts.push({partNumber,etag:result.etag});
+  parts.push({
+   partNumber,
+   etag:result.etag
+  });
 
   const pct=Math.round(end/file.size*100);
-  if(onProgress)onProgress(pct,partNumber,total);
 
-  showUpload("Kohereza: "+filename+"\nIgice: "+partNumber+" / "+total+"\nByoherejwe: "+pct+"%");
+  if(onProgress){
+   onProgress(pct,partNumber,total);
+  }
+
+  showUpload(
+   "Kohereza: "+filename+
+   "\nIgice: "+partNumber+" / "+total+
+   "\nByoherejwe: "+pct+"%"
+  );
  }
 
+ // 3. Complete multipart upload
  showUpload("Ibice byose byoherejwe. Turimo kurangiza upload...");
 
  const done=await workerRequest("complete",token,{
   headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({identifier,filename,uploadId:init.uploadId,parts})
+  body:JSON.stringify({
+   identifier,
+   filename,
+   uploadId:init.uploadId,
+   parts
+  })
  });
 
  const downloadUrl=safeUrl(done.downloadURL);
  const itemURL=safeUrl(done.itemURL);
 
- if(!downloadUrl)throw new Error("Worker ntiyagaruye downloadURL yemewe.");
+ if(!downloadUrl){
+  throw new Error("Worker ntiyagaruye downloadURL yemewe.");
+ }
 
  return {
   identifier:done.identifier||identifier,
@@ -1173,9 +1297,7 @@ async function saveMetadata(data){
  });
 }
 
-function resetFields(ids){
- ids.forEach(id=>$(id).value="");
-}
+/* MOVIE UPLOAD */
 
 $("uploadMovieBtn").addEventListener("click",async()=>{
  setBusy("uploadMovieBtn",true,"UPLOADING...");
@@ -1187,8 +1309,14 @@ $("uploadMovieBtn").addEventListener("click",async()=>{
 
   if(!title)throw new Error("Andika izina rya Movie.");
   if(!video)throw new Error("Banza uhitemo video.");
-  if(poster&&!poster.type.startsWith("image/"))throw new Error("Poster igomba kuba ari ifoto.");
-  if(!$("movieRights").checked)throw new Error("Emeza ko ufite uburenganzira bwo gusangiza iyi film.");
+
+  if(poster&&!poster.type.startsWith("image/")){
+   throw new Error("Poster igomba kuba ari ifoto.");
+  }
+
+  if(!$("movieRights").checked){
+   throw new Error("Emeza ko ufite uburenganzira bwo gusangiza iyi film.");
+  }
 
   await getFirebaseAdminToken();
   setProgress(0);
@@ -1198,14 +1326,22 @@ $("uploadMovieBtn").addEventListener("click",async()=>{
 
   if(poster){
    showUpload("1/3: Kohereza poster...");
-   const p=await uploadFileToWorker(poster,title+" Poster",v=>setProgress(v*.1));
+
+   const p=await uploadFileToWorker(
+    poster,
+    title+" Poster",
+    v=>setProgress(v*.1)
+   );
+
    posterUrl=p.downloadUrl;
   }
 
   showUpload("2/3: Kohereza video...");
 
-  const v=await uploadFileToWorker(video,title,p=>
-   setProgress((poster?10:0)+p*(poster?.8:.9))
+  const v=await uploadFileToWorker(
+   video,
+   title,
+   p=>setProgress((poster?10:0)+p*(poster?.8:.9))
   );
 
   showUpload("3/3: Kubika amakuru muri Firestore...");
@@ -1225,19 +1361,31 @@ $("uploadMovieBtn").addEventListener("click",async()=>{
   });
 
   setProgress(100);
+
   showUpload("BYAGENZE NEZA! Movie yabitswe muri KareemMovies-Free.");
 
-  resetFields(["movieTitle","description","translatorName","posterFile","videoFile"]);
+  resetFields([
+   "movieTitle",
+   "description",
+   "translatorName",
+   "posterFile",
+   "videoFile"
+  ]);
+
   $("movieRights").checked=false;
+
   await loadMovies();
 
  }catch(e){
   console.error("Movie upload:",e);
   showUpload("Movie upload yanze: "+e.message);
+
  }finally{
   setBusy("uploadMovieBtn",false,"UPLOAD MOVIE");
  }
 });
+
+/* CREATE SERIES */
 
 $("createSeriesBtn").addEventListener("click",async()=>{
  setBusy("createSeriesBtn",true,"CREATING...");
@@ -1249,8 +1397,14 @@ $("createSeriesBtn").addEventListener("click",async()=>{
 
   if(!title)throw new Error("Andika izina rya Series.");
   if(!poster)throw new Error("Hitamo poster ya Series.");
-  if(!poster.type.startsWith("image/"))throw new Error("Poster igomba kuba ari ifoto.");
-  if(!$("seriesRights").checked)throw new Error("Emeza ko ufite uburenganzira bwo gusangiza iyi Series.");
+
+  if(!poster.type.startsWith("image/")){
+   throw new Error("Poster igomba kuba ari ifoto.");
+  }
+
+  if(!$("seriesRights").checked){
+   throw new Error("Emeza ko ufite uburenganzira bwo gusangiza iyi Series.");
+  }
 
   await getFirebaseAdminToken();
   setProgress(0);
@@ -1258,7 +1412,11 @@ $("createSeriesBtn").addEventListener("click",async()=>{
 
   showUpload("Kohereza poster ya Series...");
 
-  const p=await uploadFileToWorker(poster,title+" Series Poster",v=>setProgress(v*.85));
+  const p=await uploadFileToWorker(
+   poster,
+   title+" Series Poster",
+   v=>setProgress(v*.85)
+  );
 
   showUpload("Kubika Series muri Firestore...");
 
@@ -1274,56 +1432,99 @@ $("createSeriesBtn").addEventListener("click",async()=>{
   });
 
   setProgress(100);
+
   showUpload("BYAGENZE NEZA! Series yarakozwe. Ushobora kongeramo Episodes.");
 
-  resetFields(["seriesTitle","seriesDescription","seriesPosterFile"]);
+  resetFields([
+   "seriesTitle",
+   "seriesDescription",
+   "seriesPosterFile"
+  ]);
+
   $("seriesRights").checked=false;
 
   await loadMovies();
+
   $("uploadMode").value="episode";
   updateUploadMode();
 
  }catch(e){
   console.error("Create series:",e);
   showUpload("Create Series yanze: "+e.message);
+
  }finally{
   setBusy("createSeriesBtn",false,"CREATE SERIES");
  }
 });
+
+/* EPISODE UPLOAD */
 
 $("uploadEpisodeBtn").addEventListener("click",async()=>{
  setBusy("uploadEpisodeBtn",true,"UPLOADING...");
 
  try{
   const sid=$("seriesSelect").value;
-  const series=movies.find(s=>s.id===sid&&isSeriesParent(s));
+
+  const series=movies.find(s=>
+   s.id===sid&&isSeriesParent(s)
+  );
 
   const season=Number($("seasonNumber").value);
   const episode=Number($("episodeNumber").value);
+
   const title=$("episodeTitle").value.trim();
   const translator=$("episodeTranslator").value.trim();
   const video=$("episodeVideoFile").files[0];
 
-  if(!series)throw new Error("Hitamo Series ushaka kongeramo Episode.");
-  if(!Number.isInteger(season)||season<1)throw new Error("Andika Season number nyayo.");
-  if(!Number.isInteger(episode)||episode<1)throw new Error("Andika Episode number nyayo.");
-  if(!title)throw new Error("Andika izina rya Episode.");
-  if(!video)throw new Error("Hitamo video ya Episode.");
-  if(!$("episodeRights").checked)throw new Error("Emeza ko ufite uburenganzira bwo gusangiza iyi Episode.");
+  if(!series){
+   throw new Error("Hitamo Series ushaka kongeramo Episode.");
+  }
 
-  if(movies.some(e=>isEpisode(e)&&e.seriesId===series.id&&Number(e.seasonNumber)===season&&Number(e.episodeNumber)===episode)){
+  if(!Number.isInteger(season)||season<1){
+   throw new Error("Andika Season number nyayo.");
+  }
+
+  if(!Number.isInteger(episode)||episode<1){
+   throw new Error("Andika Episode number nyayo.");
+  }
+
+  if(!title){
+   throw new Error("Andika izina rya Episode.");
+  }
+
+  if(!video){
+   throw new Error("Hitamo video ya Episode.");
+  }
+
+  if(!$("episodeRights").checked){
+   throw new Error("Emeza ko ufite uburenganzira bwo gusangiza iyi Episode.");
+  }
+
+  if(movies.some(e=>
+   isEpisode(e)&&
+   e.seriesId===series.id&&
+   Number(e.seasonNumber)===season&&
+   Number(e.episodeNumber)===episode
+  )){
    throw new Error("Iyi Season na Episode bisanzwe biri muri iyi Series.");
   }
 
   await getFirebaseAdminToken();
+
   setProgress(0);
+
   await checkWorker();
 
-  const fullTitle=`${series.title} Season ${season} Episode ${episode} ${title}`;
+  const fullTitle=
+   `${series.title} Season ${season} Episode ${episode} ${title}`;
 
   showUpload("Kohereza video ya Episode kuri Internet Archive...");
 
-  const v=await uploadFileToWorker(video,fullTitle,p=>setProgress(p*.9));
+  const v=await uploadFileToWorker(
+   video,
+   fullTitle,
+   p=>setProgress(p*.9)
+  );
 
   showUpload("Kubika Episode muri Firestore...");
 
@@ -1347,26 +1548,40 @@ $("uploadEpisodeBtn").addEventListener("click",async()=>{
 
   setProgress(100);
 
-  showUpload(`BYAGENZE NEZA!
+  showUpload(
+   `BYAGENZE NEZA!
 Episode yongewe muri Series: ${series.title}
 Season: ${season}
-Episode: ${episode}`);
+Episode: ${episode}`
+  );
 
-  resetFields(["episodeTitle","episodeTranslator","episodeVideoFile"]);
+  resetFields([
+   "episodeTitle",
+   "episodeTranslator",
+   "episodeVideoFile"
+  ]);
+
   $("episodeRights").checked=false;
+
   await loadMovies();
 
  }catch(e){
   console.error("Episode upload:",e);
   showUpload("Episode upload yanze: "+e.message);
+
  }finally{
   setBusy("uploadEpisodeBtn",false,"UPLOAD EPISODE");
  }
 });
 
+function resetFields(ids){
+ ids.forEach(id=>$(id).value="");
+}
+
 setAdmin(false);
 updateUploadMode();
 await loadMovies();
+
 </script>
 
 </body>
