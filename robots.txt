@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://krm-alt-dev.github.io/sitemap.xml
