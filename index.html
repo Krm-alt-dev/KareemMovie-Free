@@ -206,21 +206,98 @@ async function checkWorker(){let r;try{r=await fetch(KAREEM_UPLOAD_URL,{method:"
 async function workerRequest(action,token,options={}){const u=new URL(KAREEM_UPLOAD_URL);u.searchParams.set("action",action);let r;try{r=await fetch(u,{method:"POST",mode:"cors",cache:"no-store",headers:{"Authorization":"Bearer "+token,...(options.headers||{})},body:options.body});}catch(e){throw new Error("Worker network/CORS error: "+e.message);}const raw=await r.text();let d;try{d=JSON.parse(raw);}catch{throw new Error("Worker ntiyagaruye JSON (HTTP "+r.status+").");}if(!r.ok||d.success!==true)throw new Error(d.error||d.message||"Worker error HTTP "+r.status);return d;}
 function makeId(t){const slug=String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,45);return "kareemmovies-"+(slug||"media")+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);}
 function filename(n){return String(n||"file").normalize("NFKD").replace(/[^a-zA-Z0-9._() -]/g,"_").slice(-160)||"file.bin";}
-async function uploadFile(file,title,progress){
- if(!(file instanceof File)||!file.size)throw new Error("Hitamo file ifite amakuru.");
- if(file.size>MAX_FILE_SIZE)throw new Error("File irenze umubare w'ibice 10,000.");
- const token=await adminToken(),identifier=makeId(title),name=filename(file.name),contentType=file.type||"application/octet-stream";
- const init=await workerRequest("initiate",token,{headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier,filename:name,title:String(title).slice(0,200),contentType})});
- if(!init.uploadId)throw new Error("Worker ntiyatanze Upload ID.");
- const parts=[],total=Math.ceil(file.size/PART_SIZE);
- for(let i=0;i<total;i++){const partNumber=i+1,start=i*PART_SIZE,end=Math.min(start+PART_SIZE,file.size),bytes=await file.slice(start,end).arrayBuffer();
-  const d=await workerRequest("part",token,{headers:{"Content-Type":"application/octet-stream","X-Identifier":identifier,"X-Filename":name,"X-Upload-Id":init.uploadId,"X-Part-Number":String(partNumber)},body:bytes});
-  if(!d.etag)throw new Error("Worker ntiyagaruye ETag y'igice "+partNumber);parts.push({partNumber,etag:d.etag});
-  const pct=Math.round(end/file.size*100);if(progress)progress(pct);status("Kohereza "+name+"\nIgice "+partNumber+" / "+total+"\n"+pct+"%");
+function readBlobAsArrayBuffer(blob) {
+ return new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => {
+   if (reader.result instanceof ArrayBuffer) resolve(reader.result);
+   else reject(new Error("Browser ntiyashoboye gusoma igice cya video."));
+  };
+  reader.onerror = () => reject(new Error("Telefoni yanze gusoma video. Ongera uhitemo file muri Downloads."));
+  reader.onabort = () => reject(new Error("Gusoma video byahagaritswe."));
+  reader.readAsArrayBuffer(blob);
+ });
+}
+
+async function uploadFile(file,title,progress) {
+ if (!(file instanceof File) || !file.size) {
+  throw new Error("Hitamo file ifite amakuru.");
  }
- const done=await workerRequest("complete",token,{headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier,filename:name,uploadId:init.uploadId,parts})});
- const url=safeUrl(done.downloadURL);if(!url)throw new Error("Worker ntiyagaruye downloadURL yemewe.");
- return {identifier:done.identifier||identifier,filename:done.filename||name,videoUrl:url,downloadUrl:url,itemURL:safeUrl(done.itemURL)};
+ if (file.size > MAX_FILE_SIZE) {
+  throw new Error("File irenze umubare w'ibice 10,000.");
+ }
+ const name = filename(file.name);
+ const contentType = file.type || "application/octet-stream";
+
+ // Soma igice cya mbere mbere yo gutangiza multipart upload.
+ const firstEnd = Math.min(PART_SIZE,file.size);
+ let firstChunk;
+ try {
+  firstChunk = await readBlobAsArrayBuffer(file.slice(0,firstEnd));
+ } catch (e) {
+  throw new Error("File ntishobora gusomwa: " + e.message);
+ }
+
+ const token = await adminToken();
+ const identifier = makeId(title);
+ const init = await workerRequest("initiate",token,{
+  headers: {"Content-Type":"application/json"},
+  body: JSON.stringify({
+   identifier,
+   filename:name,
+   title:String(title).slice(0,200),
+   contentType
+  })
+ });
+ if (!init.uploadId) {
+  throw new Error("Worker ntiyatanze Upload ID.");
+ }
+
+ const parts = [];
+ const total = Math.ceil(file.size/PART_SIZE);
+ for (let i=0;i<total;i++) {
+  const partNumber = i+1;
+  const start = i*PART_SIZE;
+  const end = Math.min(start+PART_SIZE,file.size);
+  let bytes;
+  try {
+   bytes = i===0 ? firstChunk : await readBlobAsArrayBuffer(file.slice(start,end));
+  } catch (e) {
+   throw new Error("Gusoma igice "+partNumber+" byanze: "+e.message);
+  }
+
+  const d = await workerRequest("part",token,{
+   headers: {
+    "Content-Type":"application/octet-stream",
+    "X-Identifier":identifier,
+    "X-Filename":name,
+    "X-Upload-Id":init.uploadId,
+    "X-Part-Number":String(partNumber)
+   },
+   body:bytes
+  });
+  if (!d.etag) {
+   throw new Error("Worker ntiyagaruye ETag y'igice "+partNumber);
+  }
+  parts.push({partNumber,etag:d.etag});
+  const pct = Math.round(end/file.size*100);
+  if (progress) progress(pct);
+  status("Kohereza "+name+"\nIgice "+partNumber+" / "+total+"\n"+pct+"%");
+ }
+
+ const done = await workerRequest("complete",token,{
+  headers: {"Content-Type":"application/json"},
+  body: JSON.stringify({identifier,filename:name,uploadId:init.uploadId,parts})
+ });
+ const url = safeUrl(done.downloadURL);
+ if (!url) throw new Error("Worker ntiyagaruye downloadURL yemewe.");
+ return {
+  identifier:done.identifier||identifier,
+  filename:done.filename||name,
+  videoUrl:url,
+  downloadUrl:url,
+  itemURL:safeUrl(done.itemURL)
+ };
 }
 async function prepare(id,label){await adminToken();await checkWorker();busy(id,true,label);setProgress(0);}
 function finish(id,label){busy(id,false,label);}
