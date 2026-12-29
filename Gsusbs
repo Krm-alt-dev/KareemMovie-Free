@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="ohp-RxRuF6REpBAQj9srQu4E0dAdVyD_gwqQ6291zic">
+<meta name="description" content="KareemMovies-Free ni urubuga rwo kureberaho no gukuramo filime na series zisobanuwe mu Kinyarwanda.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://krm-alt-dev.github.io/KareemMovie-Free/">
+<link rel="sitemap" type="application/xml" href="https://kareem-movies-seo.karimnsabimana15.workers.dev/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KareemMovies-Free">
+<meta property="og:title" content="KareemMovies-Free | Filime na Series mu Kinyarwanda">
+<meta property="og:description" content="Reba filime na series zisobanuwe mu Kinyarwanda kuri KareemMovies-Free.">
+<meta property="og:url" content="https://krm-alt-dev.github.io/KareemMovie-Free/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KareemMovies-Free | Filime na Series mu Kinyarwanda">
+<meta name="twitter:description" content="Reba filime na series zisobanuwe mu Kinyarwanda.">
+<meta name="theme-color" content="#080b12">
+<title>KareemMovies-Free | Filime na Series mu Kinyarwanda</title>
+<script type="application/ld+json" id="websiteSchema">{"@context":"https://schema.org","@type":"WebSite","name":"KareemMovies-Free","url":"https://krm-alt-dev.github.io/KareemMovie-Free/","description":"Urubuga rwo kureberaho no gukuramo filime na series zisobanuwe mu Kinyarwanda.","inLanguage":"rw"}</script>
+<style>
+:root{--bg:#080b12;--panel:#111827;--red:#ff3131;--muted:#aab4c5;--line:#283449}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{background:var(--panel);padding:15px 4%;display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:800;color:var(--red)}nav{display:flex;gap:15px;flex-wrap:wrap}a{color:#fff;text-decoration:none}nav a:hover{color:var(--red)}
+.wrap{width:min(1150px,92%);margin:24px auto}.hero{padding:30px 22px;border-radius:16px;background:linear-gradient(120deg,#202b40,#101827);margin-bottom:25px}
+.hero h1{margin:0 0 8px;font-size:clamp(25px,5vw,40px)}.muted{color:var(--muted)}
+input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0b1220;color:#fff;margin:6px 0 12px}
+input[type=file]{padding:9px}input[type=checkbox]{width:auto;margin-right:8px}
+button,.btn{display:inline-block;border:0;border-radius:8px;padding:11px 15px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.secondary{background:#334155}button:disabled{opacity:.55;cursor:not-allowed}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px}
+.movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.poster-link{display:block}.movie img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#202b40}
+.movie-info{padding:12px}.movie h3{font-size:16px;margin:0 0 7px}.movie p{font-size:13px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
+.movie-meta{font-size:12px;color:#d5ddec;line-height:1.7;margin-top:8px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.actions a{font-size:12px;padding:9px 10px;border-radius:7px;background:var(--red);font-weight:bold}.actions a.download{background:#16803c}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:20px 0}.hidden{display:none!important}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.status{padding:10px;border-radius:8px;background:#172338;color:#dce7f7;white-space:pre-wrap;font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+.progress{height:9px;background:#263449;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+footer{text-align:center;color:var(--muted);padding:30px}.rights{display:flex;align-items:flex-start;gap:5px;color:var(--muted);font-size:13px;margin:10px 0}
+.empty{color:var(--muted);padding:15px 0}.series-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.series-top{display:grid;grid-template-columns:130px 1fr;gap:15px;padding:13px}.series-top img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
+.series-info h3{margin:4px 0 8px}.season-box{border-top:1px solid var(--line);padding:13px}.season-title{font-size:16px;margin:5px 0 12px;color:#ff7777}
+.episode{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-top:1px solid #283449}
+.episode-info{min-width:150px;flex:1}.episode-info strong{display:block;margin-bottom:5px}.episode-info small{color:var(--muted);line-height:1.7}
+.episode .actions{margin:0}.small-note{font-size:12px;color:var(--muted);line-height:1.5}.part-list{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.item-seo{display:inline-block;font-size:12px;color:#9dbdff;margin-top:8px;text-decoration:underline}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0}
+.detail-head{display:grid;grid-template-columns:minmax(130px,260px) 1fr;gap:22px;align-items:start}
+.detail-poster{width:100%;max-height:390px;object-fit:cover;border-radius:12px;background:#202b40}
+.detail h1{font-size:clamp(24px,5vw,36px);margin:0 0 12px}.detail-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:18px 0}
+.meta-box{background:#0b1220;border:1px solid var(--line);padding:12px;border-radius:9px}.meta-box small{display:block;color:var(--muted);margin-bottom:5px}
+.back-link{display:inline-block;margin:4px 0 15px;color:#ff7777;font-weight:bold}.detail-description{color:#d5ddec;line-height:1.65;white-space:pre-wrap}
+.player{width:100%;max-height:65vh;background:#000;border-radius:12px;margin-top:15px}.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.detail-actions a{display:inline-block;background:var(--red);padding:12px 16px;border-radius:8px;font-weight:bold}.detail-actions a.download{background:#16803c}.detail-actions a.share{background:#334155}
+@media(max-width:600px){.detail-head{grid-template-columns:1fr}.detail-poster{max-width:230px}.series-top{grid-template-columns:95px 1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><a href="#home" style="color:inherit">KareemMovies-Free</a></div>
+<nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#admin">Admin</a></nav>
+</header>
+<main class="wrap">
+<section id="home" class="hero">
+<h1>KareemMovies-Free – Filime na Series mu Kinyarwanda</h1>
+<p class="muted">KareemMovies-Free ni urubuga rubika amakuru ya filime na series zisobanuwe mu Kinyarwanda. Ushobora gushakisha filime, kureba series, seasons na episodes, no gukoresha amahuza yo kureba cyangwa gukuramo ibiriho. Reba gusa ibyasangijwe n'ababifitiye uburenganzira cyangwa uruhushya.</p>
+<input id="searchBox" placeholder="Shakisha filime cyangwa series..." aria-label="Shakisha filime">
+</section>
+<section id="movies">
+<div class="section-head"><h2>Latest Movies</h2><span class="muted" id="movieCount">0 movies</span></div>
+<div class="grid" id="movieGrid"><p class="muted">Filime zirimo gushakishwa...</p></div>
+</section>
+<section id="series" class="panel"><h2>Series</h2><div id="seriesCount" class="muted">0 series</div><div id="seriesList"></div></section>
+<section id="detailView" class="hidden" aria-live="polite"></section>
+<section id="admin" class="panel">
+<h2>Admin Dashboard</h2>
+<div id="loginArea">
+<p class="muted">Injira ukoresheje email ya admin yemerewe.</p>
+<label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email">
+<label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
+<button id="loginBtn" type="button">LOGIN</button><button id="forgotPasswordBtn" type="button" class="secondary">FORGOT PASSWORD?</button>
+<div class="status" id="loginStatus">Tegereje kwinjira.</div>
+</div>
+<div id="adminArea" class="hidden">
+<div class="section-head"><p id="adminWelcome" class="muted">Winjiye nka admin.</p><button class="secondary" id="logoutBtn" type="button">LOG OUT</button></div>
+<h3>Upload Manager</h3><p class="muted">Video nini zoherezwa mu bice bya 25MB. Ibi bice bya upload ntibivangwa na Movie Parts A/B/C.</p>
+<label for="uploadMode">Hitamo icyo ushaka gukora</label>
+<select id="uploadMode">
+<option value="movie">Upload Movie nshya</option><option value="moviePart">Ongeramo Movie Part A, B cyangwa C</option><option value="series">Create New Series</option><option value="episode">Add Episode kuri Series isanzwe</option>
+</select>
+<div id="moviePanel" class="panel">
+<h3>Upload Movie nshya</h3><label for="movieTitle">Movie title *</label><input id="movieTitle" maxlength="180" placeholder="Movie title">
+<div class="row"><div><label for="category">Genre *</label><select id="category">
+<option value="Action">Action</option><option value="Drama">Drama</option><option value="Comedy">Comedy</option><option value="Romance">Romance</option><option value="Horror">Horror</option><option value="Documentary">Documentary</option><option value="Thriller">Thriller</option><option value="Adventure">Adventure</option><option value="Animation">Animation</option><option value="Family">Family</option><option value="Sci-Fi">Sci-Fi</option><option value="Other">Other</option>
+</select></div><div><label for="releaseYear">Release Year</label><input id="releaseYear" type="number" min="1900" max="2100" placeholder="Urugero: 2024"></div></div>
+<div class="row"><div><label for="runtime">Runtime</label><input id="runtime" maxlength="40" placeholder="Urugero: 1h 45min"></div><div><label for="translatorName">Translator name</label><input id="translatorName" placeholder="Izina ry'uwasobanuye filime"></div></div>
+<label for="description">Description</label><textarea id="description" rows="3" placeholder="Ibisobanuro bya filime"></textarea>
+<label for="posterFile">Poster image (optional)</label><input id="posterFile" type="file" accept="image/*">
+<label for="videoFile">Video file *</label><input id="videoFile" type="file" accept="video/*,.avi,.mkv,.mov,.mp4">
+<p class="small-note">File Size izabarwa na system ubwayo igihe wohereje video.</p>
+<label class="rights"><input id="movieRights" type="checkbox"><span>Nemeza ko mfite uburenganzira cyangwa uruhushya rwo kohereza no gusangiza iyi film.</span></label>
+<button id="uploadMovieBtn" type="button">UPLOAD MOVIE</button>
+</div>
+<div id="moviePartPanel" class="panel hidden"><h3>Ongeramo Movie Part</h3>
+<label for="partMovieSelect">Hitamo Movie *</label><select id="partMovieSelect"><option value="">Hitamo Movie</option></select>
+<label for="partLabel">Hitamo Part *</label><select id="partLabel"><option value="A">Part A</option><option value="B">Part B</option><option value="C">Part C</option></select>
+<label for="partVideoFile">Video ya Part *</label><input id="partVideoFile" type="file" accept="video/*,.avi,.mkv,.mov,.mp4">
+<label class="rights"><input id="partRights" type="checkbox"><span>Nemeza ko mfite uburenganzira cyangwa uruhushya rwo gusangiza iyi Part.</span></label><button id="uploadMoviePartBtn" type="button">UPLOAD MOVIE PART</button>
+</div>
+<div id="seriesPanel" class="panel hidden"><h3>Create New Series</h3>
+<label for="seriesTitle">Izina rya Series *</label><input id="seriesTitle" maxlength="180" placeholder="Urugero: Senior High">
+<label for="seriesDescription">Description</label><textarea id="seriesDescription" rows="3" placeholder="Ibisobanuro bya Series"></textarea>
+<label for="seriesPosterFile">Poster ya Series *</label><input id="seriesPosterFile" type="file" accept="image/*">
+<p class="muted">Iyi poster izakoreshwa kuri Series yose, Seasons zayo na Episodes zose.</p>
+<label class="rights"><input id="seriesRights" type="checkbox"><span>Nemeza ko mfite uburenganzira cyangwa uruhushya rwo gusangiza iyi Series.</span></label><button id="createSeriesBtn" type="button">CREATE SERIES</button>
+</div>
+<div id="episodePanel" class="panel hidden"><h3>Add Episode</h3>
+<label for="seriesSelect">Hitamo Series *</label><select id="seriesSelect"><option value="">Nta Series iraboneka</option></select>
+<div class="row"><div><label for="seasonNumber">Season number *</label><input id="seasonNumber" type="number" min="1" step="1" placeholder="Urugero: 1"></div><div><label for="episodeNumber">Episode number *</label><input id="episodeNumber" type="number" min="1" step="1" placeholder="Urugero: 1"></div></div>
+<label for="episodeTitle">Episode title *</label><input id="episodeTitle" maxlength="180" placeholder="Izina ry'iki gice">
+<label for="episodeTranslator">Translator name</label><input id="episodeTranslator" placeholder="Izina ry'uwasobanuye iki gice">
+<label for="episodeVideoFile">Video ya Episode *</label><input id="episodeVideoFile" type="file" accept="video/*,.avi,.mkv,.mov,.mp4">
+<p class="muted">Episode izakoresha poster ya Series wahisemo. File Size na Upload Date bizabikwa byikora.</p>
+<label class="rights"><input id="episodeRights" type="checkbox"><span>Nemeza ko mfite uburenganzira cyangwa uruhushya rwo gusangiza iyi Episode.</span></label><button id="uploadEpisodeBtn" type="button">UPLOAD EPISODE</button>
+</div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="status" id="uploadStatus" role="status">Witeguye kohereza filime.</div>
+<p class="small-note">Niba ubona Failed to fetch, genzura ko Worker yemera origin ya website: https://krm-alt-dev.github.io</p>
+</div>
+</section>
+</main>
+<footer>© <span id="year"></span> KareemMovies-Free</footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getFirestore,collection,getDocs,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const ADMIN_EMAIL="karimnsabimana15@gmail.com";
+const FIREBASE_ADMIN_UID="ixonVSi29NY9dp8P3N2gOga6Clo2";
+const KAREEM_UPLOAD_URL="https://kareem-upload.karimnsabimana15.workers.dev";
+const SEO_WORKER_URL="https://kareem-movies-seo.karimnsabimana15.workers.dev";
+const PART_SIZE=25*1024*1024,MAX_PARTS=10000,MAX_FILE_SIZE=PART_SIZE*MAX_PARTS;
+const firebaseConfig={apiKey:"AIzaSyCXR1iB-4w3D107ATPstRQ5kfpTBCocXL4",authDomain:"kareemmovies-304b4.firebaseapp.com",projectId:"kareemmovies-304b4",storageBucket:"kareemmovies-304b4.firebasestorage.app",messagingSenderId:"786503354959",appId:"1:786503354959:web:0435064bce805b59d6383a"};
+const $=id=>document.getElementById(id);$("year").textContent=new Date().getFullYear();
+let db=null,auth=null,movies=[],seriesDocs=[],currentAdmin=null;
+try{const app=initializeApp(firebaseConfig);db=getFirestore(app);auth=getAuth(app)}catch(e){console.error(e);$("loginStatus").textContent="Firebase initialization yanze: "+e.message}
+const placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300'%3E%3Crect width='100%25' height='100%25' fill='%23182735'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' font-size='20'%3EKM%3C/text%3E%3C/svg%3E";
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function isAdmin(u){return !!u&&u.uid===FIREBASE_ADMIN_UID&&String(u.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()}
+function isPart(m){return m.contentType==="moviePart"&&!!m.movieId}
+function isEpisode(e){return e.contentType==="episode"||!!e.seriesId}
+function isSeriesParent(s){return !isEpisode(s)&&(s.contentType==="series"||s.isSeriesParent===true||(!s.seriesId&&!s.contentType))}
+function partsFor(m){return movies.filter(p=>isPart(p)&&p.movieId===m.id).sort((a,b)=>String(a.partLabel||"").localeCompare(String(b.partLabel||"")))}
+function seoUrl(type,id){return SEO_WORKER_URL.replace(/\/$/,"")+"/"+type+"/"+encodeURIComponent(id)}
+function formatFileSize(bytes){const n=Number(bytes);if(!Number.isFinite(n)||n<0)return "Ntaboneka";if(n===0)return "0 Bytes";const units=["Bytes","KB","MB","GB","TB"],i=Math.min(Math.floor(Math.log(n)/Math.log(1024)),units.length-1);return (n/Math.pow(1024,i)).toFixed(i===0?0:2)+" "+units[i]}
+function formatUploadDate(value){if(!value)return "Ntaboneka";let d=null;if(value instanceof Date)d=value;else if(typeof value==="string"||typeof value==="number"){const x=new Date(value);if(!Number.isNaN(x.getTime()))d=x}else if(value&&typeof value.toDate==="function")d=value.toDate();else if(value&&typeof value.seconds==="number")d=new Date(value.seconds*1000);return !d||Number.isNaN(d.getTime())?"Ntaboneka":new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric"}).format(d)}
+function getUploadDate(x){return x.uploadDate||x.createdAt||x.timestamp||null}
+function byId(list,id){return list.find(x=>x.id===id)}
+function detailHref(type,id){return "#"+type+"/"+encodeURIComponent(id)}
+function actions(url,download,label){return `${url?`<a href="${url}" target="_blank" rel="noopener noreferrer">▶ ${label||"WATCH"}</a>`:""}${download?`<a class="download" href="${download}" target="_blank" rel="noopener noreferrer">DOWNLOAD</a>`:""}`}
+function movieCard(m){
+ const title=safe(m.title||"Untitled"),poster=safeUrl(m.imageUrl),parts=partsFor(m);
+ const genre=safe(m.genre||m.category||"Not specified");
+ return `<article class="movie">
+ <a class="poster-link" href="${detailHref("movie",m.id)}"><img src="${poster||placeholder}" alt="${title}" loading="lazy"></a>
+ <div class="movie-info"><h3><a href="${detailHref("movie",m.id)}">${title}</a></h3><p>Genre: ${genre}</p>
+ <p>Translator: ${safe(m.translatorName||"Not specified")}</p><p>${safe(m.description||"")}</p>
+ <div class="movie-meta"><div>Release Year: ${safe(m.releaseYear||m.year||"Not specified")}</div><div>Runtime: ${safe(m.runtime||"Not specified")}</div><div>File Size: ${safe(formatFileSize(m.fileSize||m.fileSizeBytes||m.size))}</div><div>Upload Date: ${safe(formatUploadDate(getUploadDate(m)))}</div></div>
+ <div class="actions"><a href="${detailHref("movie",m.id)}">VIEW DETAILS</a></div>
+ ${parts.length?`<div class="part-list"><p class="muted">Movie Parts</p>${parts.map(p=>`<div class="actions"><span class="muted">Part ${safe(p.partLabel||"?")} · ${safe(formatFileSize(p.fileSize||p.fileSizeBytes))}</span><a href="${detailHref("movie",m.id)}">VIEW</a></div>`).join("")}</div>`:""}
+ <a class="item-seo" href="${seoUrl("movie",m.id)}" target="_blank" rel="noopener">SEO page</a></div></article>`
+}
+function episodeRow(ep){
+ return `<div class="episode"><div class="episode-info"><strong><a href="${detailHref("episode",ep.id)}">Episode ${safe(ep.episodeNumber||"?")}: ${safe(ep.title||"Episode")}</a></strong>
+ <small>Translator: ${safe(ep.translatorName||"Not specified")}<br>File Size: ${safe(formatFileSize(ep.fileSize||ep.fileSizeBytes))}<br>Upload Date: ${safe(formatUploadDate(getUploadDate(ep)))}</small></div>
+ <div class="actions"><a href="${detailHref("episode",ep.id)}">WATCH</a></div></div>`
+}
+function renderSeries(term=""){
+ const q=term.toLowerCase(),parents=seriesDocs.filter(isSeriesParent);
+ const visible=parents.filter(s=>{const eps=seriesDocs.filter(e=>isEpisode(e)&&e.seriesId===s.id);return !q||(`${s.title||""} ${s.description||""}`).toLowerCase().includes(q)||eps.some(e=>`${e.title||""} ${e.translatorName||""} ${e.seasonNumber||""} ${e.episodeNumber||""}`.toLowerCase().includes(q))});
+ $("seriesCount").textContent=visible.length+" series";
+ if(!visible.length){$("seriesList").innerHTML='<p class="empty">Nta Series ziraboneka ubu.</p>';return}
+ $("seriesList").innerHTML=visible.map(s=>{
+  const eps=seriesDocs.filter(e=>isEpisode(e)&&e.seriesId===s.id),seasons=[...new Set(eps.map(e=>Number(e.seasonNumber||1)))].sort((a,b)=>a-b);
+  const seasonHtml=seasons.map(n=>`<div class="season-box"><h4 class="season-title">Season ${n}</h4>${eps.filter(e=>Number(e.seasonNumber||1)===n).sort((a,b)=>Number(a.episodeNumber||0)-Number(b.episodeNumber||0)).map(episodeRow).join("")}</div>`).join("");
+  return `<article class="series-card"><div class="series-top"><a href="${detailHref("series",s.id)}"><img src="${safeUrl(s.imageUrl)||placeholder}" alt="${safe(s.title)}" loading="lazy"></a>
+  <div class="series-info"><h3><a href="${detailHref("series",s.id)}">${safe(s.title||"Untitled")}</a></h3><p class="muted">${safe(s.description||"")}</p><p class="muted">${eps.length} Episodes</p>
+  <a class="btn" href="${detailHref("series",s.id)}">VIEW SERIES</a> <a class="item-seo" href="${seoUrl("series",s.id)}" target="_blank" rel="noopener">SEO page</a></div></div>
+  ${seasonHtml||'<div class="season-box muted">Nta Episode zirashyirwaho.</div>'}</article>`
+ }).join("")
+}
+function render(term=""){
+ const q=term.toLowerCase(),visible=movies.filter(m=>!isPart(m)&&(!q||`${m.title||""} ${m.category||""} ${m.genre||""} ${m.translatorName||""} ${m.description||""} ${m.releaseYear||""}`.toLowerCase().includes(q)));
+ $("movieCount").textContent=visible.length+" movies";
+ $("movieGrid").innerHTML=visible.length?visible.map(movieCard).join(""):'<p class="empty">Nta filime zihuye n’ibyo ushakisha.</p>';
+ renderSeries(term)
+}
+function showDetail(){
+ const hash=location.hash.replace(/^#/,"");
+ const [type,rawId]=hash.split("/");
+ if(!["movie","series","episode"].includes(type)||!rawId){
+  $("detailView").classList.add("hidden");
+  $("home").classList.remove("hidden");
+  $("movies").classList.remove("hidden");
+  $("series").classList.remove("hidden");
+  return;
+ }
+ const id=decodeURIComponent(rawId);
+ $("home").classList.add("hidden");
+ $("movies").classList.add("hidden");
+ $("series").classList.add("hidden");
+ $("detailView").classList.remove("hidden");
+
+ let html="";
+ if(type==="movie"){
+  const m=byId(movies,id);
+  if(!m||isPart(m)){html='<div class="detail"><p>Movie ntiyabonetse.</p><a class="back-link" href="#movies">← Back to Movies</a></div>'}
+  else{
+   const parts=partsFor(m);
+   const video=safeUrl(m.videoUrl||m.watchUrl);
+   const download=safeUrl(m.downloadUrl||m.videoUrl);
+   html=`<div class="detail">
+   <a class="back-link" href="#movies">← Back to Movies</a>
+   <div class="detail-head">
+   <img class="detail-poster" src="${safeUrl(m.imageUrl)||placeholder}" alt="${safe(m.title)}">
+   <div><h1>${safe(m.title)}</h1>
+   <p class="detail-description">${safe(m.description||"Nta bisobanuro birashyirwaho.")}</p>
+   <div class="detail-meta">
+   <div class="meta-box"><small>Genre</small>${safe(m.genre||m.category||"Ntabwo izwi")}</div>
+   <div class="meta-box"><small>Release Year</small>${safe(m.releaseYear||m.year||"Ntabwo izwi")}</div>
+   <div class="meta-box"><small>Runtime</small>${safe(m.runtime||"Ntabwo izwi")}</div>
+   <div class="meta-box"><small>File Size</small>${safe(formatFileSize(m.fileSize||m.fileSizeBytes||m.size))}</div>
+   <div class="meta-box"><small>Uploaded Date</small>${safe(formatUploadDate(getUploadDate(m)))}</div>
+   </div>
+   <p class="muted">Translator: ${safe(m.translatorName||"Ntabwo izwi")}</p>
+   <div class="detail-actions">${actions(video,download,"WATCH")}<a class="share" href="#" onclick="return false" data-share="${safe(seoUrl("movie",m.id))}">SHARE</a></div>
+   </div></div>
+   ${parts.length?`<h2>Movie Parts</h2>${parts.map(p=>`<div class="episode"><div class="episode-info"><strong>Part ${safe(p.partLabel||"?")}</strong><small>File Size: ${safe(formatFileSize(p.fileSize||p.fileSizeBytes))}</small></div><div class="actions">${actions(safeUrl(p.videoUrl||p.watchUrl),safeUrl(p.downloadUrl||p.videoUrl),"WATCH")}</div></div>`).join("")}`:""}
+   </div>`;
+  }
+ }
+ if(type==="series"){
+  const s=byId(seriesDocs,id);
+  if(!s||!isSeriesParent(s)){html='<div class="detail"><p>Series ntiyabonetse.</p><a class="back-link" href="#series">← Back to Series</a></div>'}
+  else{
+   const eps=seriesDocs.filter(e=>isEpisode(e)&&e.seriesId===s.id);
+   const seasons=[...new Set(eps.map(e=>Number(e.seasonNumber||1)))].sort((a,b)=>a-b);
+   html=`<div class="detail">
+   <a class="back-link" href="#series">← Back to Series</a>
+   <div class="detail-head"><img class="detail-poster" src="${safeUrl(s.imageUrl)||placeholder}" alt="${safe(s.title)}">
+   <div><h1>${safe(s.title)}</h1><p class="detail-description">${safe(s.description||"Nta bisobanuro birashyirwaho.")}</p>
+   <div class="detail-meta"><div class="meta-box"><small>Episodes</small>${eps.length}</div><div class="meta-box"><small>Seasons</small>${seasons.length}</div><div class="meta-box"><small>Uploaded Date</small>${safe(formatUploadDate(getUploadDate(s)))}</div></div>
+   <div class="detail-actions"><a class="share" href="#" onclick="return false" data-share="${safe(seoUrl("series",s.id))}">SHARE SERIES</a></div>
+   </div></div>
+   <h2>Seasons & Episodes</h2>
+   ${seasons.map(n=>`<div class="season-box"><h3 class="season-title">Season ${n}</h3>${eps.filter(e=>Number(e.seasonNumber||1)===n).sort((a,b)=>Number(a.episodeNumber||0)-Number(b.episodeNumber||0)).map(episodeRow).join("")}</div>`).join("")||'<p class="empty">Nta Episodes zirashyirwaho.</p>'}
+   </div>`;
+  }
+ }
+ if(type==="episode"){
+  const ep=byId(seriesDocs,id);
+  if(!ep||!isEpisode(ep)){html='<div class="detail"><p>Episode ntiyabonetse.</p><a class="back-link" href="#series">← Back to Series</a></div>'}
+  else{
+   const parent=byId(seriesDocs,ep.seriesId);
+   const video=safeUrl(ep.videoUrl||ep.watchUrl);
+   const download=safeUrl(ep.downloadUrl||ep.videoUrl);
+   html=`<div class="detail">
+   <a class="back-link" href="${parent?detailHref("series",parent.id):"#series"}">← Back to ${safe(parent?.title||"Series")}</a>
+   <div class="detail-head"><img class="detail-poster" src="${safeUrl(ep.imageUrl||parent?.imageUrl)||placeholder}" alt="${safe(ep.title)}">
+   <div><h1>${safe(ep.title||"Episode")}</h1>
+   <p class="muted">${safe(parent?.title||ep.seriesTitle||"Series")} · Season ${safe(ep.seasonNumber||1)} · Episode ${safe(ep.episodeNumber||"?")}</p>
+   <div class="detail-meta">
+   <div class="meta-box"><small>File Size</small>${safe(formatFileSize(ep.fileSize||ep.fileSizeBytes))}</div>
+   <div class="meta-box"><small>Uploaded Date</small>${safe(formatUploadDate(getUploadDate(ep)))}</div>
+   <div class="meta-box"><small>Season</small>${safe(ep.seasonNumber||1)}</div>
+   <div class="meta-box"><small>Episode</small>${safe(ep.episodeNumber||"?")}</div>
+   </div>
+   <p class="muted">Translator: ${safe(ep.translatorName||"Not specified")}</p>
+   <div class="detail-actions">${actions(video,download,"WATCH")}<a class="share" href="#" onclick="return false" data-share="${safe(seoUrl("series",ep.seriesId||ep.id))}">SHARE</a></div>
+   </div></div>
+   ${video?`<h2>Watch Episode</h2><video class="player" controls playsinline preload="metadata" src="${video}">Your browser does not support video playback.</video>`:""}
+   </div>`;
+  }
+ }
+ $("detailView").innerHTML=html;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("hashchange",showDetail);
+$("detailView").addEventListener("click",async e=>{
+ const link=e.target.closest("[data-share]");
+ if(!link)return;
+ e.preventDefault();
+ const url=link.dataset.share;
+ try{
+  if(navigator.share)await navigator.share({title:"KareemMovies-Free",url});
+  else if(navigator.clipboard){await navigator.clipboard.writeText(location.origin+location.pathname+"#"+url.split("#").pop());alert("Link yandukuwe!");}
+  else alert("Copy iyi link: "+url);
+ }catch(err){if(err.name!=="AbortError")alert("Ntibyashobotse gusangiza link.");}
+});
+$("searchBox").addEventListener("input",e=>{
+ const q=e.target.value;
+ render(q);
+});
+async function loadContent(){
+ try{
+  const [movieSnap,seriesSnap]=await Promise.all([
+   getDocs(collection(db,"movies")),
+   getDocs(collection(db,"series"))
+  ]);
+  movies=movieSnap.docs.map(d=>({id:d.id,...d.data()}));
+  seriesDocs=seriesSnap.docs.map(d=>({id:d.id,...d.data()}));
+  render($("searchBox").value||"");
+  showDetail();
+ }catch(err){
+  console.error(err);
+  $("movieGrid").innerHTML='<p class="empty">Ntibyashobotse kuzana Movies. Ongera ugerageze nyuma.</p>';
+  $("seriesList").innerHTML='<p class="empty">Ntibyashobotse kuzana Series.</p>';
+ }
+}
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("adminEmail").value.trim();
+ const password=$("adminPassword").value;
+ if(!email||!password){$("loginStatus").textContent="Shyiramo email na password.";return}
+ try{
+  $("loginBtn").disabled=true;
+  $("loginStatus").textContent="Turimo kugenzura amakuru...";
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  if(!isAdmin(result.user)){
+   await signOut(auth);
+   $("loginStatus").textContent="Iyi account ntabwo yemerewe gukoresha Admin Dashboard.";
+   return;
+  }
+  $("loginStatus").textContent="Winjiye neza.";
+ }catch(err){
+  $("loginStatus").textContent="Login yanze: "+err.message;
+ }finally{
+  $("loginBtn").disabled=false;
+ }
+});
+$("forgotPasswordBtn").addEventListener("click",async()=>{
+ const email=$("adminEmail").value.trim();
+ if(!email){$("loginStatus").textContent="Banza wandike email yawe.";return}
+ try{
+  await sendPasswordResetEmail(auth,email);
+  $("loginStatus").textContent="Password reset email yoherejwe. Reba inbox yawe.";
+ }catch(err){$("loginStatus").textContent="Reset yanze: "+err.message}
+});
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,user=>{
+ currentAdmin=user;
+ const allowed=isAdmin(user);
+ $("loginArea").classList.toggle("hidden",allowed);
+ $("adminArea").classList.toggle("hidden",!allowed);
+ if(allowed){
+  $("adminWelcome").textContent="Winjiye nka "+user.email;
+  populateSelects();
+ }else if(user){
+  $("loginStatus").textContent="Account ntabwo yemerewe kuba admin.";
+ }
+});
+function populateSelects(){
+ const parents=seriesDocs.filter(isSeriesParent);
+ $("seriesSelect").innerHTML='<option value="">Hitamo Series</option>'+parents.map(s=>`<option value="${safe(s.id)}">${safe(s.title)}</option>`).join("");
+ const movieParents=movies.filter(m=>!isPart(m));
+ $("partMovieSelect").innerHTML='<option value="">Hitamo Movie</option>'+movieParents.map(m=>`<option value="${safe(m.id)}">${safe(m.title)}</option>`).join("");
+}
+$("uploadMode").addEventListener("change",()=>{
+ const mode=$("uploadMode").value;
+ $("moviePanel").classList.toggle("hidden",mode!=="movie");
+ $("moviePartPanel").classList.toggle("hidden",mode!=="moviePart");
+ $("seriesPanel").classList.toggle("hidden",mode!=="series");
+ $("episodePanel").classList.toggle("hidden",mode!=="episode");
+});
+function setStatus(message,percent){
+ $("uploadStatus").textContent=message;
+ if(typeof percent==="number")$("progressBar").style.width=Math.max(0,Math.min(100,percent))+"%";
+}
+function checkAdmin(){
+ if(!isAdmin(auth.currentUser))throw new Error("Ugomba kubanza kwinjira nka admin.");
+}
+function checkRights(id){
+ if(!$(id).checked)throw new Error("Ugomba kwemeza ko ufite uburenganzira cyangwa uruhushya rwo gusangiza iyi file.");
+}
+function requiredValue(id,label){
+ const v=$(id).value.trim();
+ if(!v)throw new Error("Shyiramo "+label+".");
+ return v;
+}
+function fileSize(file){
+ if(!file||!Number.isFinite(file.size)||file.size<=0)throw new Error("Hitamo video file iboneka.");
+ if(file.size>MAX_FILE_SIZE)throw new Error("File irenze umubare wa parts wemerewe.");
+ return file.size;
+}
+function disableUploadButtons(disabled){
+ ["uploadMovieBtn","uploadMoviePartBtn","createSeriesBtn","uploadEpisodeBtn"].forEach(id=>$(id).disabled=disabled);
+}
+async function workerRequest(action,payload){
+ const response=await fetch(KAREEM_UPLOAD_URL,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({action,...payload})
+ });
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||data.success===false){
+  throw new Error(data.error||data.message||"Upload Worker request yanze: HTTP "+response.status);
+ }
+ return data;
+}
+async function uploadVideo(file,metadata){
+ fileSize(file);
+ const totalParts=Math.ceil(file.size/PART_SIZE);
+ if(totalParts>MAX_PARTS)throw new Error("Video ifite parts nyinshi cyane.");
+ setStatus("Turimo gutegura upload...",0);
+ const init=await workerRequest("initiate",{
+  filename:file.name,
+  contentType:file.type||"video/mp4",
+  fileSize:file.size,
+  metadata
+ });
+ const uploadId=init.uploadId||init.upload_id;
+ const identifier=init.identifier||init.itemIdentifier||init.item_id;
+ if(!uploadId||!identifier)throw new Error("Worker ntiyagaruye uploadId cyangwa identifier.");
+ const uploadedParts=[];
+ for(let i=0;i<totalParts;i++){
+  const start=i*PART_SIZE;
+  const end=Math.min(start+PART_SIZE,file.size);
+  const blob=file.slice(start,end);
+  const form=new FormData();
+  form.append("action","part");
+  form.append("identifier",identifier);
+  form.append("uploadId",uploadId);
+  form.append("partNumber",String(i+1));
+  form.append("file",blob,file.name+".part"+(i+1));
+  const response=await fetch(KAREEM_UPLOAD_URL,{method:"POST",body:form});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.success===false){
+   throw new Error(result.error||result.message||"Upload part "+(i+1)+" yanze.");
+  }
+  const etag=result.etag||result.ETag||result.part?.etag;
+  if(!etag)throw new Error("Worker ntiyagaruye ETag ya part "+(i+1));
+  uploadedParts.push({PartNumber:i+1,ETag:etag});
+  const percent=Math.round((end/file.size)*100);
+  setStatus("Video iri koherezwa: Part "+(i+1)+" / "+totalParts+" ("+percent+"%)",percent);
+ }
+ setStatus("Parts zose zoherejwe. Turimo kurangiza upload...",99);
+ const complete=await workerRequest("complete",{
+  identifier,
+  uploadId,
+  parts:uploadedParts
+ });
+ const videoUrl=complete.url||complete.videoUrl||complete.downloadUrl||"https://archive.org/details/"+identifier;
+ const downloadUrl=complete.downloadUrl||videoUrl;
+ setStatus("Upload irangiye. Turimo kubika amakuru...",100);
+ return {identifier,videoUrl,downloadUrl,fileSize:file.size};
+}
+function uploadError(error){
+ console.error(error);
+ setStatus("Upload yanze: "+(error?.message||String(error)));
+}
+async function saveMovie(){
+ checkAdmin();
+ checkRights("movieRights");
+ const title=requiredValue("movieTitle","Movie title");
+ const category=$("category").value;
+ const file=$("videoFile").files[0];
+ const size=fileSize(file);
+ const poster=$("posterFile").files[0];
+ disableUploadButtons(true);
+ try{
+  let imageUrl="";
+  if(poster){
+   imageUrl=await imageToDataUrl(poster);
+  }
+  const uploaded=await uploadVideo(file,{title,category});
+  await addDoc(collection(db,"movies"),{
+   title,
+   description:$("description").value.trim(),
+   category,
+   genre:category,
+   releaseYear:$("releaseYear").value.trim(),
+   runtime:$("runtime").value.trim(),
+   translatorName:$("translatorName").value.trim(),
+   contentType:"movie",
+   imageUrl,
+   videoUrl:uploaded.videoUrl,
+   watchUrl:uploaded.videoUrl,
+   downloadUrl:uploaded.downloadUrl,
+   archiveIdentifier:uploaded.identifier,
+   fileSize:size,
+   fileSizeBytes:size,
+   uploadDate:new Date().toISOString(),
+   createdAt:serverTimestamp()
+  });
+  setStatus("Movie yashyizwe kuri website neza!",100);
+  $("movieTitle").value="";
+  $("description").value="";
+  $("videoFile").value="";
+  $("posterFile").value="";
+  $("movieRights").checked=false;
+  await loadContent();
+  populateSelects();
+ }catch(err){uploadError(err)}
+ finally{disableUploadButtons(false)}
+}
+async function imageToDataUrl(file){
+ if(!file)return "";
+ if(!file.type.startsWith("image/"))throw new Error("Poster igomba kuba ari image.");
+ if(file.size>5*1024*1024)throw new Error("Poster ntigomba kurenza 5 MB.");
+ return await new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(String(reader.result));
+  reader.onerror=()=>reject(new Error("Poster ntiyasomwe."));
+  reader.readAsDataURL(file);
+ });
+}
+$("uploadMovieBtn").addEventListener("click",saveMovie);async function createSeries(){
+ checkAdmin();
+ checkRights("seriesRights");
+ const title=requiredValue("seriesTitle","izina rya Series");
+ const poster=$("seriesPosterFile").files[0];
+ if(!poster)throw new Error("Hitamo poster ya Series.");
+ disableUploadButtons(true);
+ try{
+  const imageUrl=await imageToDataUrl(poster);
+  await addDoc(collection(db,"series"),{
+   title,
+   description:$("seriesDescription").value.trim(),
+   imageUrl,
+   contentType:"series",
+   isSeriesParent:true,
+   createdAt:serverTimestamp(),
+   uploadDate:new Date().toISOString()
+  });
+  setStatus("Series yashyizweho neza!",100);
+  $("seriesTitle").value="";
+  $("seriesDescription").value="";
+  $("seriesPosterFile").value="";
+  $("seriesRights").checked=false;
+  await loadContent();
+  populateSelects();
+ }catch(err){uploadError(err)}
+ finally{disableUploadButtons(false)}
+}
+$("createSeriesBtn").addEventListener("click",createSeries);
+
+async function uploadEpisode(){
+ checkAdmin();
+ checkRights("episodeRights");
+ const seriesId=requiredValue("seriesSelect","Series");
+ const parent=byId(seriesDocs,seriesId);
+ if(!parent||!isSeriesParent(parent))throw new Error("Series wahisemo ntiyabonetse.");
+ const seasonNumber=Number(requiredValue("seasonNumber","Season number"));
+ const episodeNumber=Number(requiredValue("episodeNumber","Episode number"));
+ if(!Number.isInteger(seasonNumber)||seasonNumber<1)throw new Error("Season number igomba kuba nibura 1.");
+ if(!Number.isInteger(episodeNumber)||episodeNumber<1)throw new Error("Episode number igomba kuba nibura 1.");
+ const title=requiredValue("episodeTitle","Episode title");
+ const file=$("episodeVideoFile").files[0];
+ const size=fileSize(file);
+ disableUploadButtons(true);
+ try{
+  const uploaded=await uploadVideo(file,{title,seriesTitle:parent.title,seasonNumber,episodeNumber});
+  await addDoc(collection(db,"series"),{
+   title,
+   contentType:"episode",
+   seriesId,
+   seriesTitle:parent.title,
+   seasonNumber,
+   episodeNumber,
+   translatorName:$("episodeTranslator").value.trim(),
+   imageUrl:parent.imageUrl||"",
+   videoUrl:uploaded.videoUrl,
+   watchUrl:uploaded.videoUrl,
+   downloadUrl:uploaded.downloadUrl,
+   archiveIdentifier:uploaded.identifier,
+   fileSize:size,
+   fileSizeBytes:size,
+   uploadDate:new Date().toISOString(),
+   createdAt:serverTimestamp()
+  });
+  setStatus("Episode yashyizwe muri Series neza!",100);
+  $("episodeTitle").value="";
+  $("episodeTranslator").value="";
+  $("episodeVideoFile").value="";
+  $("episodeRights").checked=false;
+  await loadContent();
+  populateSelects();
+ }catch(err){uploadError(err)}
+ finally{disableUploadButtons(false)}
+}
+$("uploadEpisodeBtn").addEventListener("click",uploadEpisode);
+
+async function uploadMoviePart(){
+ checkAdmin();
+ checkRights("partRights");
+ const movieId=requiredValue("partMovieSelect","Movie");
+ const parent=byId(movies,movieId);
+ if(!parent||isPart(parent))throw new Error("Movie wahisemo ntiyabonetse.");
+ const partLabel=requiredValue("partLabel","Movie Part");
+ const file=$("partVideoFile").files[0];
+ const size=fileSize(file);
+ disableUploadButtons(true);
+ try{
+  const uploaded=await uploadVideo(file,{title:parent.title,partLabel});
+  await addDoc(collection(db,"movies"),{
+   title:parent.title+" - Part "+partLabel,
+   contentType:"moviePart",
+   movieId,
+   movieTitle:parent.title,
+   partLabel,
+   videoUrl:uploaded.videoUrl,
+   watchUrl:uploaded.videoUrl,
+   downloadUrl:uploaded.downloadUrl,
+   archiveIdentifier:uploaded.identifier,
+   fileSize:size,
+   fileSizeBytes:size,
+   uploadDate:new Date().toISOString(),
+   createdAt:serverTimestamp()
+  });
+  setStatus("Movie Part "+partLabel+" yashyizweho neza!",100);
+  $("partVideoFile").value="";
+  $("partRights").checked=false;
+  await loadContent();
+  populateSelects();
+ }catch(err){uploadError(err)}
+ finally{disableUploadButtons(false)}
+}
+$("uploadMoviePartBtn").addEventListener("click",uploadMoviePart);async function initializeWebsite(){
+ try{
+  setStatus("Website iri gutangira...",0);
+  await loadContent();
+  populateSelects();
+  showDetail();
+  setStatus("KareemMovies-Free iri gukora neza.",100);
+ }catch(error){
+  console.error(error);
+  setStatus("Website initialization yanze: "+error.message);
+ }
+}
+
+window.addEventListener("load",()=>{
+ initializeWebsite();
+});
+
+window.addEventListener("hashchange",()=>{
+ showDetail();
+});
+
+if(auth){
+ onAuthStateChanged(auth,user=>{
+  currentAdmin=user;
+  const allowed=isAdmin(user);
+  $("loginArea").classList.toggle("hidden",allowed);
+  $("adminArea").classList.toggle("hidden",!allowed);
+  if(allowed){
+   $("adminWelcome").textContent="Winjiye nka "+user.email;
+   populateSelects();
+  }
+ });
+}
+
+</script>
+</body>
+</html>
