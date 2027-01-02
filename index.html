@@ -429,6 +429,7 @@ footer{
    <option value="moviePart">Ongeramo Movie Part A, B cyangwa C</option>
    <option value="series">Create New Series</option>
    <option value="episode">Add Episode kuri Series isanzwe</option>
+   <option value="editSeries">Change Existing Series Poster</option>
   </select>
 
   <div id="moviePanel" class="panel">
@@ -582,6 +583,31 @@ footer{
    <button id="uploadEpisodeBtn" type="button">UPLOAD EPISODE</button>
   </div>
 
+  <!-- NEW: CHANGE EXISTING SERIES POSTER -->
+  <div id="editSeriesPanel" class="panel hidden">
+   <h3>Change Existing Series Poster</h3>
+
+   <label for="editSeriesSelect">Hitamo Series ushaka guhindurira Poster *</label>
+   <select id="editSeriesSelect">
+    <option value="">Hitamo Series</option>
+   </select>
+
+   <label for="editSeriesPosterFile">Hitamo Poster nshya *</label>
+   <input id="editSeriesPosterFile" type="file" accept="image/*">
+
+   <p class="muted">
+    Poster nshya izahita ikoreshwa kuri Series wahisemo no kuri Episodes zayo.
+    Nta Episode cyangwa andi makuru azasibwa.
+   </p>
+
+   <label class="rights">
+    <input id="editSeriesRights" type="checkbox">
+    <span>Nemeza ko mfite uburenganzira cyangwa uruhushya rwo gukoresha iyi Poster.</span>
+   </label>
+
+   <button id="updateSeriesPosterBtn" type="button">UPDATE SERIES POSTER</button>
+  </div>
+
   <div class="progress">
    <span id="progressBar"></span>
   </div>
@@ -618,6 +644,8 @@ import {
  collection,
  getDocs,
  addDoc,
+ doc,
+ writeBatch,
  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -1657,6 +1685,12 @@ function populateSelects(){
    `<option value="${safe(s.id)}">${safe(s.title)}</option>`
   ).join("");
 
+ $("editSeriesSelect").innerHTML=
+  '<option value="">Hitamo Series</option>'+
+  parents.map(s=>
+   `<option value="${safe(s.id)}">${safe(s.title)}</option>`
+  ).join("");
+
  const movieParents=movies.filter(m=>!isPart(m));
 
  $("partMovieSelect").innerHTML=
@@ -1683,6 +1717,8 @@ $("uploadMode").addEventListener("change",()=>{
  $("seriesPanel").classList.toggle("hidden",mode!=="series");
 
  $("episodePanel").classList.toggle("hidden",mode!=="episode");
+
+ $("editSeriesPanel").classList.toggle("hidden",mode!=="editSeries");
 
 });
 
@@ -1764,7 +1800,8 @@ function disableUploadButtons(disabled){
   "uploadMovieBtn",
   "uploadMoviePartBtn",
   "createSeriesBtn",
-  "uploadEpisodeBtn"
+  "uploadEpisodeBtn",
+  "updateSeriesPosterBtn"
  ].forEach(id=>$(id).disabled=disabled);
 
 }
@@ -2107,11 +2144,122 @@ async function imageToDataUrl(file){
 
  });
 
+
 }
 
 
 /* =========================================
-   20. SAVE NEW MOVIE
+   20. UPDATE EXISTING SERIES POSTER
+========================================= */
+
+async function updateSeriesPoster(){
+
+ disableUploadButtons(true);
+
+ try{
+
+  checkAdmin();
+
+  checkRights("editSeriesRights");
+
+  const seriesId=requiredValue(
+   "editSeriesSelect",
+   "Series ushaka guhindurira Poster"
+  );
+
+  const parent=byId(seriesDocs,seriesId);
+
+  if(!parent||!isSeriesParent(parent)){
+
+   throw new Error("Series wahisemo ntiyabonetse.");
+
+  }
+
+  const poster=$("editSeriesPosterFile").files[0];
+
+  if(!poster){
+
+   throw new Error("Hitamo Poster nshya.");
+
+  }
+
+  setStatus("Turimo gutegura Poster nshya...",10);
+
+  const imageUrl=await imageToDataUrl(poster);
+
+  const episodes=seriesDocs.filter(
+   e=>isEpisode(e)&&e.seriesId===seriesId
+  );
+
+  const updates=[
+   {id:parent.id},
+   ...episodes.map(ep=>({id:ep.id}))
+  ];
+
+  const total=updates.length;
+
+  for(let i=0;i<updates.length;i+=500){
+
+   const batch=writeBatch(db);
+
+   const group=updates.slice(i,i+500);
+
+   group.forEach(item=>{
+
+    batch.update(
+     doc(db,"series",item.id),
+     {imageUrl}
+    );
+
+   });
+
+   await batch.commit();
+
+   const completed=Math.min(i+group.length,total);
+
+   const percent=Math.round(completed/total*90);
+
+   setStatus(
+    "Poster iri kuvugururwa... "+completed+" / "+total,
+    percent
+   );
+
+  }
+
+  $("editSeriesPosterFile").value="";
+
+  $("editSeriesRights").checked=false;
+
+  await loadContent();
+
+  populateSelects();
+
+  setStatus(
+   "Poster ya "+parent.title+
+   " yahinduwe neza! Series na Episodes zayo zikoresha Poster nshya.",
+   100
+  );
+
+ }catch(err){
+
+  uploadError(err);
+
+ }finally{
+
+  disableUploadButtons(false);
+
+ }
+
+}
+
+$("updateSeriesPosterBtn").addEventListener(
+ "click",
+ updateSeriesPoster
+);
+
+
+/* =========================================
+   21. SAVE NEW MOVIE
 ========================================= */
 
 async function saveMovie(){
@@ -2220,7 +2368,7 @@ $("uploadMovieBtn").addEventListener("click",saveMovie);
 
 
 /* =========================================
-   21. CREATE SERIES
+   22. CREATE SERIES
 ========================================= */
 
 async function createSeries(){
@@ -2293,7 +2441,7 @@ $("createSeriesBtn").addEventListener("click",createSeries);
 
 
 /* =========================================
-   22. UPLOAD EPISODE
+   23. UPLOAD EPISODE
 ========================================= */
 
 async function uploadEpisode(){
@@ -2420,7 +2568,7 @@ $("uploadEpisodeBtn").addEventListener("click",uploadEpisode);
 
 
 /* =========================================
-   23. UPLOAD MOVIE PART A/B/C
+   24. UPLOAD MOVIE PART A/B/C
 ========================================= */
 
 async function uploadMoviePart(){
@@ -2513,7 +2661,7 @@ $("uploadMoviePartBtn").addEventListener("click",uploadMoviePart);
 
 
 /* =========================================
-   24. WEBSITE INITIALIZATION
+   25. WEBSITE INITIALIZATION
 ========================================= */
 
 async function initializeWebsite(){
